@@ -214,6 +214,13 @@ class _FarmScreenState extends State<FarmScreen> {
           ),
         );
         if (field.cycleHistory.isEmpty) children.add(Text(l.emptyHistory));
+        children.add(
+          OutlinedButton(
+            onPressed: () =>
+                _open('$path/cycles${writable ? '' : '?readonly=1'}'),
+            child: Text(l.cycleHistory),
+          ),
+        );
         for (final cycle in field.cycleHistory) {
           children.add(
             Text(

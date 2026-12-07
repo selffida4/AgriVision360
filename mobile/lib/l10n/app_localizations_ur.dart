@@ -10,6 +10,101 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
+  String get newCycle => 'فصل کا دور بنائیں';
+
+  @override
+  String get editCycle => 'فصل کے دور میں ترمیم';
+
+  @override
+  String get cropName => 'فصل کا نام';
+
+  @override
+  String get varietyName => 'قسم';
+
+  @override
+  String get seasonName => 'موسم';
+
+  @override
+  String get sowingDateLabel => 'بوائی کی تاریخ';
+
+  @override
+  String get expectedDate => 'کٹائی کی متوقع تاریخ';
+
+  @override
+  String get expectedQuantity => 'متوقع پیداوار';
+
+  @override
+  String get cropUnit => 'پیداوار کی اکائی';
+
+  @override
+  String get unitKg => 'کلوگرام';
+
+  @override
+  String get unitMaund => 'من';
+
+  @override
+  String get planBudget => 'منصوبہ بند بجٹ (روپے)';
+
+  @override
+  String get startGrowing => 'زیر کاشت نشان زد کریں';
+
+  @override
+  String get finishHarvest => 'کٹائی مکمل نشان زد کریں';
+
+  @override
+  String get planStatus => 'فصل کے دور کی حالت';
+
+  @override
+  String get noRecorded =>
+      'درج شدہ پیداوار اور اخراجات ان کے ریکارڈ دستیاب ہونے پر ظاہر ہوں گے۔';
+
+  @override
+  String get notRecorded => 'درج نہیں';
+
+  @override
+  String get cycleUpdated => 'فصل کا دور اپ ڈیٹ ہو گیا۔';
+
+  @override
+  String get staleCycle =>
+      'فصل کے دور کی حالت بدل گئی ہے۔ موجودہ ریکارڈ دیکھیں۔';
+
+  @override
+  String get wheatCrop => 'گندم';
+
+  @override
+  String get riceCrop => 'چاول';
+
+  @override
+  String get cottonCrop => 'کپاس';
+
+  @override
+  String get maizeCrop => 'مکئی';
+
+  @override
+  String get sugarcaneCrop => 'گنا';
+
+  @override
+  String get potatoCrop => 'آلو';
+
+  @override
+  String get onionCrop => 'پیاز';
+
+  @override
+  String get tomatoCrop => 'ٹماٹر';
+
+  @override
+  String get mangoCrop => 'آم';
+
+  @override
+  String get citrusCrop => 'ترشاوہ پھل';
+
+  @override
+  String get fodderCrop => 'چارہ';
+
+  @override
+  String get pulsesCrop => 'دالیں';
+
+  @override
   String get farmCreate => 'فارم بنائیں';
 
   @override

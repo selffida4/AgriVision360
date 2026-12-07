@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CycleController;
 use App\Http\Controllers\Api\FarmController;
 use App\Models\Farm;
 use Illuminate\Support\Facades\Route;
@@ -31,6 +32,15 @@ Route::middleware(['auth:sanctum', 'mobile.account'])->name('mobile.')->group(fu
             Route::put('/fields/{field}', 'updateField')->whereNumber('field')->name('fields.update');
             Route::post('/fields/{field}/archive', 'archive')->whereNumber('field')->name('fields.archive');
             Route::delete('/fields/{field}', 'destroy')->whereNumber('field')->name('fields.destroy');
+            Route::prefix('fields/{field}/cycles')->whereNumber('field')->controller(CycleController::class)->group(function (): void {
+                Route::get('/', 'index')->name('cycles.index');
+                Route::post('/', 'save')->name('cycles.store');
+                Route::put('/{cycle}', 'save')->whereNumber('cycle')->name('cycles.update');
+                Route::post('/{cycle}/archive', 'archive')->whereNumber('cycle')->name('cycles.archive');
+                Route::get('/{cycle}', 'show')->whereNumber('cycle')->name('cycles.show');
+                Route::post('/{cycle}/start', 'progress')->whereNumber('cycle')->name('cycles.start');
+                Route::post('/{cycle}/harvest-complete', 'progress')->whereNumber('cycle')->name('cycles.harvest');
+            });
         });
     });
 });

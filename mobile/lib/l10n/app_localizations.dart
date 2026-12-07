@@ -95,6 +95,192 @@ abstract class AppLocalizations {
     Locale('ur'),
   ];
 
+  /// No description provided for @newCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create crop cycle'**
+  String get newCycle;
+
+  /// No description provided for @editCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit crop cycle'**
+  String get editCycle;
+
+  /// No description provided for @cropName.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop name'**
+  String get cropName;
+
+  /// No description provided for @varietyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Variety'**
+  String get varietyName;
+
+  /// No description provided for @seasonName.
+  ///
+  /// In en, this message translates to:
+  /// **'Season'**
+  String get seasonName;
+
+  /// No description provided for @sowingDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sowing date'**
+  String get sowingDateLabel;
+
+  /// No description provided for @expectedDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected harvest date'**
+  String get expectedDate;
+
+  /// No description provided for @expectedQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected harvest quantity'**
+  String get expectedQuantity;
+
+  /// No description provided for @cropUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop quantity unit'**
+  String get cropUnit;
+
+  /// No description provided for @unitKg.
+  ///
+  /// In en, this message translates to:
+  /// **'kg'**
+  String get unitKg;
+
+  /// No description provided for @unitMaund.
+  ///
+  /// In en, this message translates to:
+  /// **'maund'**
+  String get unitMaund;
+
+  /// No description provided for @planBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned operating budget (PKR)'**
+  String get planBudget;
+
+  /// No description provided for @startGrowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as growing'**
+  String get startGrowing;
+
+  /// No description provided for @finishHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark harvesting complete'**
+  String get finishHarvest;
+
+  /// No description provided for @planStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle status'**
+  String get planStatus;
+
+  /// No description provided for @noRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded harvest and expenses will appear when those records are available.'**
+  String get noRecorded;
+
+  /// No description provided for @notRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not recorded'**
+  String get notRecorded;
+
+  /// No description provided for @cycleUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop cycle updated.'**
+  String get cycleUpdated;
+
+  /// No description provided for @staleCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'The cycle state changed. Review the current record.'**
+  String get staleCycle;
+
+  /// No description provided for @wheatCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat'**
+  String get wheatCrop;
+
+  /// No description provided for @riceCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Rice'**
+  String get riceCrop;
+
+  /// No description provided for @cottonCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Cotton'**
+  String get cottonCrop;
+
+  /// No description provided for @maizeCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Maize'**
+  String get maizeCrop;
+
+  /// No description provided for @sugarcaneCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugarcane'**
+  String get sugarcaneCrop;
+
+  /// No description provided for @potatoCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Potato'**
+  String get potatoCrop;
+
+  /// No description provided for @onionCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Onion'**
+  String get onionCrop;
+
+  /// No description provided for @tomatoCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomato'**
+  String get tomatoCrop;
+
+  /// No description provided for @mangoCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Mango'**
+  String get mangoCrop;
+
+  /// No description provided for @citrusCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Citrus'**
+  String get citrusCrop;
+
+  /// No description provided for @fodderCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Fodder'**
+  String get fodderCrop;
+
+  /// No description provided for @pulsesCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Pulses'**
+  String get pulsesCrop;
+
   /// No description provided for @farmCreate.
   ///
   /// In en, this message translates to:

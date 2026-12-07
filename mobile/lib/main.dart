@@ -31,6 +31,7 @@ void main() {
     MultiProvider(
       providers: [
         Provider<AuthRepository>.value(value: auth),
+        Provider<ApiClient>.value(value: api),
         Provider<FarmsRepository>(create: (_) => FarmsRepository(api)),
         ChangeNotifierProvider<SessionController>(
           create: (_) {

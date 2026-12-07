@@ -66,3 +66,13 @@ Validation returns 422 with field keys. A missing or revoked token returns 401. 
 5. Switch the profile language to Urdu. Repeat the journey, checking the RTL dialog, the units, long names and keyboard visibility. Report the screen, language, steps, expected and observed outcome, and a screenshot with private information covered. Keep tokens and passwords out of reports.
 
 The signed debug APK uses the verified local ARM64 engine cache. Android's signature verifier passed the v2 signature check. The device was disconnected at the last check. Release signing, physical Increment A visual review and the complete Stage 2 device journey remain outstanding.
+
+## Increment B · Crop cycles and budget
+
+M09 and M10 are reached from an owned field’s crop cycles. The additive migration `2026_12_08_000001_add_crop_planning_to_cycles` keeps existing cycle identities. Unknown estimates and budgets stay null. Crop, season and sowing date are required. Variety, expected harvest date, quantity with its unit, and the single operating budget may be filled later. The twelve Punjab suggestions coexist with free-text names.
+
+The API collection is `/api/v1/farms/{farm}/fields/{field}/cycles`. GET returns paginated rows, crop suggestions and the parent archive flag. POST creates a plan. GET or PUT on `/{cycle}` reads or replaces its planning fields. Use `crop`, `season`, `sowing_date`, `variety`, `expected_harvest_date`, `expected_quantity`, `quantity_unit` and `budget_pkr`. Dates use YYYY-MM-DD. Omit optional fields or send null when unknown. On PUT, omitted optional fields are cleared. Responses preserve the original quantity string and its unit, return exact `expected_kg` at three decimals and PKR at two decimals. Laravel rejects unrepresentable kg precision and invalid date order with field-specific 422s.
+
+POST `/{cycle}/start` moves planned to growing. POST `/{cycle}/harvest-complete` moves growing to harvested, even with zero recorded harvests. POST `/{cycle}/archive` accepts only completed cycles. Invalid transitions return 409. Marking harvesting complete alone does not calculate final profit or yield difference. Full AT-27 and AT-28 await the harvest and expense modules.
+
+For handset verification, choose an owned field, open its crop cycles and save a plan with just its three required fields. Reopen the editor, add an expected quantity of 2.000025 maunds and a budget of PKR 15000.10. Restart the app and check those exact values. Repeat in Urdu, try an expected date before sowing, then correct it. Confirm the plan can move from planned to growing and then harvested without a recorded harvest. The Vivo run is pending device availability.

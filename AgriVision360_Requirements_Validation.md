@@ -207,6 +207,8 @@ All 28 source checks map below. Coverage in this index means a trace exists. It 
 
 ### Approved corrections and binding product decisions
 
+**FR-014 and FR-020 · Crop planning.** Crop, season and sowing date are required to save a planned cycle. Variety, expected harvest information and the single PKR operating budget may be entered later. Show missing figures explicitly. Only a completed crop cycle may be archived.
+
 **FR-031 · Stage 2 owner clarification.** Use native Android alarms and notifications through a Flutter platform channel, requesting exact-alarm access where required. Give localized feedback when permission is denied. If an activity is saved or rescheduled after 08:00 and its planned date is today on the device, notify immediately once.
 
 **FR-014 and FR-015 · Stage 2 owner clarification.** A Farmer may mark a growing cycle harvested with zero recorded harvests. The separate AT-27 yield comparison still requires actual harvest records. Use seven activity types in the calendar and editor: field preparation, planting, irrigation, fertilizer application, pest management, harvesting and other.

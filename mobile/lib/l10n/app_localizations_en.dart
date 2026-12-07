@@ -10,6 +10,101 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get newCycle => 'Create crop cycle';
+
+  @override
+  String get editCycle => 'Edit crop cycle';
+
+  @override
+  String get cropName => 'Crop name';
+
+  @override
+  String get varietyName => 'Variety';
+
+  @override
+  String get seasonName => 'Season';
+
+  @override
+  String get sowingDateLabel => 'Sowing date';
+
+  @override
+  String get expectedDate => 'Expected harvest date';
+
+  @override
+  String get expectedQuantity => 'Expected harvest quantity';
+
+  @override
+  String get cropUnit => 'Crop quantity unit';
+
+  @override
+  String get unitKg => 'kg';
+
+  @override
+  String get unitMaund => 'maund';
+
+  @override
+  String get planBudget => 'Planned operating budget (PKR)';
+
+  @override
+  String get startGrowing => 'Mark as growing';
+
+  @override
+  String get finishHarvest => 'Mark harvesting complete';
+
+  @override
+  String get planStatus => 'Cycle status';
+
+  @override
+  String get noRecorded =>
+      'Recorded harvest and expenses will appear when those records are available.';
+
+  @override
+  String get notRecorded => 'Not recorded';
+
+  @override
+  String get cycleUpdated => 'Crop cycle updated.';
+
+  @override
+  String get staleCycle =>
+      'The cycle state changed. Review the current record.';
+
+  @override
+  String get wheatCrop => 'Wheat';
+
+  @override
+  String get riceCrop => 'Rice';
+
+  @override
+  String get cottonCrop => 'Cotton';
+
+  @override
+  String get maizeCrop => 'Maize';
+
+  @override
+  String get sugarcaneCrop => 'Sugarcane';
+
+  @override
+  String get potatoCrop => 'Potato';
+
+  @override
+  String get onionCrop => 'Onion';
+
+  @override
+  String get tomatoCrop => 'Tomato';
+
+  @override
+  String get mangoCrop => 'Mango';
+
+  @override
+  String get citrusCrop => 'Citrus';
+
+  @override
+  String get fodderCrop => 'Fodder';
+
+  @override
+  String get pulsesCrop => 'Pulses';
+
+  @override
   String get farmCreate => 'Create farm';
 
   @override

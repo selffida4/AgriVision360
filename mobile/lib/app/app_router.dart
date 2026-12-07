@@ -11,6 +11,11 @@ import '../features/auth/presentation/login_screen.dart';
 import '../features/auth/presentation/password_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/farms/data/farms_repository.dart';
+import '../core/network/api_client.dart';
+import '../features/cycles/data/cycles_repository.dart';
+import '../features/cycles/presentation/cycles_view_model.dart';
+import '../features/cycles/presentation/cycle_screen.dart';
+import '../features/cycles/presentation/cycle_editor.dart';
 import '../features/farms/presentation/farm_editor.dart';
 import '../features/farms/presentation/farm_screens.dart';
 import '../features/farms/presentation/farms_view_model.dart';
@@ -41,6 +46,37 @@ GoRouter createRouter(SessionController session) => GoRouter(
     return null;
   },
   routes: [
+    for (final suffix in ['', '/new', '/:cycleId/edit', '/:cycleId'])
+      GoRoute(
+        path: '/farm/:farmId/fields/:fieldId/cycles$suffix',
+        builder: (context, state) {
+          final f = int.tryParse(state.pathParameters['farmId']!);
+          final p = int.tryParse(state.pathParameters['fieldId']!);
+          final raw = state.pathParameters['cycleId'],
+              id = int.tryParse(raw ?? '');
+          if (f == null || p == null || (raw != null && id == null)) {
+            return Scaffold(
+              body: Center(
+                child: Text(AppLocalizations.of(context).checkFarmValue),
+              ),
+            );
+          }
+          final path = '/farm/$f/fields/$p/cycles';
+          return ChangeNotifierProvider(
+            create: (c) => CyclesViewModel(
+              CyclesRepository(c.read<ApiClient>(), f, p),
+              c.read<SessionController>().handleProtectedFailure,
+            ),
+            child: suffix.endsWith('/edit') || suffix == '/new'
+                ? CycleEditor(id: id)
+                : CycleScreen(
+                    path: path,
+                    id: id,
+                    readOnly: state.uri.queryParameters['readonly'] == '1',
+                  ),
+          );
+        },
+      ),
     GoRoute(path: '/session', builder: (_, _) => const _SessionScreen()),
     GoRoute(path: '/login', builder: (_, _) => _form(const LoginScreen())),
     GoRoute(path: '/register', builder: (_, _) => _form(const AccountScreen())),
