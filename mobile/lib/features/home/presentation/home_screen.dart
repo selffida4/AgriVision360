@@ -116,6 +116,11 @@ class HomeScreen extends StatelessWidget {
                 leading: Icon(icon),
                 title: Text(label),
                 subtitle: Text(l10n.stageOneEmpty),
+                onTap:
+                    account.role == AccountRole.farmer &&
+                        label == l10n.dueActivities
+                    ? () => context.push('/activities')
+                    : null,
               ),
             ),
         ],

@@ -95,6 +95,204 @@ abstract class AppLocalizations {
     Locale('ur'),
   ];
 
+  /// No description provided for @activityStatusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity status'**
+  String get activityStatusLabel;
+
+  /// No description provided for @calendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity calendar'**
+  String get calendarTitle;
+
+  /// No description provided for @scheduleActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule activity'**
+  String get scheduleActivity;
+
+  /// No description provided for @activityType.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity type'**
+  String get activityType;
+
+  /// No description provided for @plannedDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned date'**
+  String get plannedDate;
+
+  /// No description provided for @completedDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion date'**
+  String get completedDate;
+
+  /// No description provided for @activityDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get activityDescription;
+
+  /// No description provided for @anyDate.
+  ///
+  /// In en, this message translates to:
+  /// **'All dates'**
+  String get anyDate;
+
+  /// No description provided for @anyStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'All statuses'**
+  String get anyStatus;
+
+  /// No description provided for @scheduledLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get scheduledLabel;
+
+  /// No description provided for @overdueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get overdueLabel;
+
+  /// No description provided for @postponedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Postponed'**
+  String get postponedLabel;
+
+  /// No description provided for @cancelledLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get cancelledLabel;
+
+  /// No description provided for @completeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark completed'**
+  String get completeAction;
+
+  /// No description provided for @postponeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Postpone'**
+  String get postponeAction;
+
+  /// No description provided for @cancelActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel activity'**
+  String get cancelActivity;
+
+  /// No description provided for @activityEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No activities match these filters.'**
+  String get activityEmpty;
+
+  /// No description provided for @typePrep.
+  ///
+  /// In en, this message translates to:
+  /// **'Field preparation'**
+  String get typePrep;
+
+  /// No description provided for @typePlant.
+  ///
+  /// In en, this message translates to:
+  /// **'Planting'**
+  String get typePlant;
+
+  /// No description provided for @typeWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Irrigation'**
+  String get typeWater;
+
+  /// No description provided for @typeFeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fertilizer application'**
+  String get typeFeed;
+
+  /// No description provided for @typePest.
+  ///
+  /// In en, this message translates to:
+  /// **'Pest management'**
+  String get typePest;
+
+  /// No description provided for @typeHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvesting'**
+  String get typeHarvest;
+
+  /// No description provided for @typeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get typeOther;
+
+  /// No description provided for @reminderBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Device notifications are turned off. Your activities remain in the calendar.'**
+  String get reminderBlocked;
+
+  /// No description provided for @alarmBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow exact alarms to receive reminders at 08:00.'**
+  String get alarmBlocked;
+
+  /// No description provided for @reminderUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Device reminders could not be updated. Your activity records are still available.'**
+  String get reminderUnavailable;
+
+  /// No description provided for @managePermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder permissions'**
+  String get managePermissions;
+
+  /// No description provided for @activitySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity saved.'**
+  String get activitySaved;
+
+  /// No description provided for @staleActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'This activity changed. Review its latest state.'**
+  String get staleActivity;
+
+  /// No description provided for @editActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit activity'**
+  String get editActivity;
+
+  /// No description provided for @todayLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'08:00 · device local time'**
+  String get todayLocal;
+
+  /// No description provided for @laterDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a later planned date.'**
+  String get laterDate;
+
   /// No description provided for @newCycle.
   ///
   /// In en, this message translates to:

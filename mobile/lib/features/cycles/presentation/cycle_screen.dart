@@ -160,6 +160,12 @@ class _CycleScreenState extends State<CycleScreen> {
         ),
         row(l.planBudget, r.budget ?? l.notRecorded),
         Text(l.noRecorded),
+        OutlinedButton(
+          onPressed: () => open(
+            '${widget.path}/${r.id}/calendar${widget.readOnly || r.parentArchived || r.status == 'archived' || r.status == 'completed' ? '?readonly=1' : ''}',
+          ),
+          child: Text(l.calendarTitle),
+        ),
       ]);
       if (!widget.readOnly && !r.parentArchived) {
         if (r.status != 'completed' && r.status != 'archived') {

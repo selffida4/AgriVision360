@@ -12,6 +12,10 @@ import '../features/auth/presentation/password_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/farms/data/farms_repository.dart';
 import '../core/network/api_client.dart';
+import '../features/activities/data/activities_repository.dart';
+import '../features/activities/data/reminder_coordinator.dart';
+import '../features/activities/presentation/activities_view_model.dart';
+import '../features/activities/presentation/activity_screens.dart';
 import '../features/cycles/data/cycles_repository.dart';
 import '../features/cycles/presentation/cycles_view_model.dart';
 import '../features/cycles/presentation/cycle_screen.dart';
@@ -39,13 +43,59 @@ GoRouter createRouter(SessionController session) => GoRouter(
       return path == '/change-password' ? null : '/change-password';
     }
     if (path == '/session' || public.contains(path)) return '/home';
-    if ((path == '/farm' || path.startsWith('/farm/')) &&
+    if ((path == '/farm' ||
+            path.startsWith('/farm/') ||
+            path == '/activities' ||
+            path.startsWith('/activities/')) &&
         session.account!.role != AccountRole.farmer) {
       return '/home';
     }
     return null;
   },
   routes: [
+    GoRoute(
+      path: '/activities',
+      builder: (_, _) => _activityView(const ActivityCalendar()),
+    ),
+    GoRoute(
+      path: '/activities/:activity',
+      builder: (c, s) {
+        final id = int.tryParse(s.pathParameters['activity']!);
+        return id == null
+            ? Scaffold(
+                body: Center(
+                  child: Text(AppLocalizations.of(c).checkFarmValue),
+                ),
+              )
+            : _activityView(ActivityScreen(id: id));
+      },
+    ),
+    for (final create in [true, false])
+      GoRoute(
+        path:
+            '/farm/:farmId/fields/:fieldId/cycles/:cycleId/calendar${create ? '/new' : ''}',
+        builder: (c, s) {
+          final f = int.tryParse(s.pathParameters['farmId']!),
+              p = int.tryParse(s.pathParameters['fieldId']!),
+              id = int.tryParse(s.pathParameters['cycleId']!);
+          if (f == null || p == null || id == null) {
+            return Scaffold(
+              body: Center(child: Text(AppLocalizations.of(c).checkFarmValue)),
+            );
+          }
+          final path = '/farm/$f/fields/$p/cycles/$id/calendar/new';
+          return _activityView(
+            create
+                ? ActivityScreen(farm: f, field: p, cycle: id)
+                : ActivityCalendar(
+                    cycle: id,
+                    createPath: s.uri.queryParameters['readonly'] == '1'
+                        ? null
+                        : path,
+                  ),
+          );
+        },
+      ),
     for (final suffix in ['', '/new', '/:cycleId/edit', '/:cycleId'])
       GoRoute(
         path: '/farm/:farmId/fields/:fieldId/cycles$suffix',
@@ -159,6 +209,15 @@ Widget _farmRoute(GoRouterState state, Widget Function(int, int?) build) {
   }
   return _farmView(build(farmId, fieldId));
 }
+
+Widget _activityView(Widget screen) => ChangeNotifierProvider(
+  create: (c) => ActivitiesViewModel(
+    c.read<ActivitiesRepository>(),
+    c.read<ReminderCoordinator>(),
+    c.read<SessionController>().handleProtectedFailure,
+  ),
+  child: screen,
+);
 
 Widget _farmView(Widget screen) => ChangeNotifierProvider(
   create: (context) => FarmsViewModel(

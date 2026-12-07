@@ -10,6 +10,108 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get activityStatusLabel => 'Activity status';
+
+  @override
+  String get calendarTitle => 'Activity calendar';
+
+  @override
+  String get scheduleActivity => 'Schedule activity';
+
+  @override
+  String get activityType => 'Activity type';
+
+  @override
+  String get plannedDate => 'Planned date';
+
+  @override
+  String get completedDate => 'Completion date';
+
+  @override
+  String get activityDescription => 'Description';
+
+  @override
+  String get anyDate => 'All dates';
+
+  @override
+  String get anyStatus => 'All statuses';
+
+  @override
+  String get scheduledLabel => 'Scheduled';
+
+  @override
+  String get overdueLabel => 'Overdue';
+
+  @override
+  String get postponedLabel => 'Postponed';
+
+  @override
+  String get cancelledLabel => 'Cancelled';
+
+  @override
+  String get completeAction => 'Mark completed';
+
+  @override
+  String get postponeAction => 'Postpone';
+
+  @override
+  String get cancelActivity => 'Cancel activity';
+
+  @override
+  String get activityEmpty => 'No activities match these filters.';
+
+  @override
+  String get typePrep => 'Field preparation';
+
+  @override
+  String get typePlant => 'Planting';
+
+  @override
+  String get typeWater => 'Irrigation';
+
+  @override
+  String get typeFeed => 'Fertilizer application';
+
+  @override
+  String get typePest => 'Pest management';
+
+  @override
+  String get typeHarvest => 'Harvesting';
+
+  @override
+  String get typeOther => 'Other';
+
+  @override
+  String get reminderBlocked =>
+      'Device notifications are turned off. Your activities remain in the calendar.';
+
+  @override
+  String get alarmBlocked =>
+      'Allow exact alarms to receive reminders at 08:00.';
+
+  @override
+  String get reminderUnavailable =>
+      'Device reminders could not be updated. Your activity records are still available.';
+
+  @override
+  String get managePermissions => 'Reminder permissions';
+
+  @override
+  String get activitySaved => 'Activity saved.';
+
+  @override
+  String get staleActivity => 'This activity changed. Review its latest state.';
+
+  @override
+  String get editActivity => 'Edit activity';
+
+  @override
+  String get todayLocal => '08:00 · device local time';
+
+  @override
+  String get laterDate => 'Choose a later planned date.';
+
+  @override
   String get newCycle => 'Create crop cycle';
 
   @override

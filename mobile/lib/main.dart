@@ -11,6 +11,9 @@ import 'core/auth/token_storage.dart';
 import 'core/network/api_client.dart';
 import 'features/auth/data/auth_repository.dart';
 import 'features/farms/data/farms_repository.dart';
+import 'core/device/activity_reminders.dart';
+import 'features/activities/data/activities_repository.dart';
+import 'features/activities/data/reminder_coordinator.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -32,6 +35,15 @@ void main() {
       providers: [
         Provider<AuthRepository>.value(value: auth),
         Provider<ApiClient>.value(value: api),
+        Provider<ActivitiesRepository>(
+          create: (_) => ActivitiesRepository(api),
+        ),
+        ChangeNotifierProvider<ReminderCoordinator>(
+          create: (c) => ReminderCoordinator(
+            c.read<ActivitiesRepository>(),
+            ActivityReminders(),
+          ),
+        ),
         Provider<FarmsRepository>(create: (_) => FarmsRepository(api)),
         ChangeNotifierProvider<SessionController>(
           create: (_) {

@@ -1,6 +1,6 @@
 # Stage 2 implementation and verification
 
-The Farmer journey starts at My Farm and ends with a saved activity and its device reminder. Increment A implements My Farm, the farm editor, and field detail and editing. The [layout preview](layout-preview.html) uses illustrative data for owner review.
+The seven Stage 2 screens cover farms and fields (A), crop cycles and budgets (B), and activities and reminders (C). Automated checks cover all three increments. Handset acceptance includes the full Farmer journey, actual reminder delivery and cancellation, and owner review in English and Urdu. The [layout preview](layout-preview.html) uses illustrative data.
 
 ## Increment plan
 
@@ -31,7 +31,10 @@ The Farmer journey starts at My Farm and ends with a saved activity and its devi
 | Increment A backend and integration | PASS | `php artisan test` passed 10 tests and 141 assertions on isolated MySQL. These include cross-Farmer and Service Provider denials, path/parent injection, archive rules, stale counts, archived history, rollback after a child delete and an actual two-connection InnoDB race with a concurrent cycle insert. A live loopback Sanctum test created a farm and field, read back `1.125000 kanal`, verified the count and deleted only its temporary fixture. |
 | Increment A Android build | PASS | `flutter build apk --no-pub` completed the standard release assembly in 46.4 seconds. Release signing is unconfigured. |
 | Increment A handset and owner visual review | NOT RUN | Last USB check showed no connected Vivo. The Stage 1 device run covered authentication only. |
-| Increment B, Increment C and full Stage 2 acceptance | NOT RUN | Await the preceding increment checkpoint. Full AT-27 and AT-28 are deferred to later stages. |
+| Increment B automated verification | PASS | Flutter analysis was clean, 18 Flutter tests passed, the standard release APK built, and the isolated MySQL suite passed 12 tests with 173 assertions. |
+| Increment C automated verification | PASS | Flutter analysis was clean and all 23 Flutter tests passed. The isolated MySQL suite passed 13 tests with 206 assertions, including activity permissions, state transitions, version conflicts and the closed-cycle reminder projection. The standard Android release assembly succeeded. |
+| Stage 2 handset build | PASS | Android's signature verifier confirmed the v2 signature of the ARM64 debug build on 8 December 2026. Manifest inspection confirmed minimum API 24, the activity reminder receiver and the notification and exact-alarm permissions. The local Laravel health endpoint returned HTTP 200. |
+| Full Stage 2 physical-device acceptance | NOT RUN | Requires the Vivo, observed delivery and cancellation, and owner review. Full AT-27 and AT-28 are deferred to later stages. |
 
 The first local commit captures Stage 1 and Increment A together on feature/stage-2-farm-management. No original Stage 1-only snapshot was found. The owner approved a local repository with no remote.
 
@@ -76,3 +79,32 @@ The API collection is `/api/v1/farms/{farm}/fields/{field}/cycles`. GET returns 
 POST `/{cycle}/start` moves planned to growing. POST `/{cycle}/harvest-complete` moves growing to harvested, even with zero recorded harvests. POST `/{cycle}/archive` accepts only completed cycles. Invalid transitions return 409. Marking harvesting complete alone does not calculate final profit or yield difference. Full AT-27 and AT-28 await the harvest and expense modules.
 
 For handset verification, choose an owned field, open its crop cycles and save a plan with just its three required fields. Reopen the editor, add an expected quantity of 2.000025 maunds and a budget of PKR 15000.10. Restart the app and check those exact values. Repeat in Urdu, try an expected date before sowing, then correct it. Confirm the plan can move from planned to growing and then harvested without a recorded harvest. The Vivo run is pending device availability.
+
+## Increment C · Activity calendar and device reminders
+
+The Farmer dashboard opens a calendar across owned cycles. Opening the calendar from a crop cycle provides a context for scheduling. M12 filters by planned date and status. M13 creates, edits, postpones, completes or cancels a scheduled activity. Overdue is derived from the device-local day and persisted status. A completed or cancelled activity is historical. The approved seven activity types are field preparation, planting, irrigation, fertilizer application, pest management, harvesting and other.
+
+### API contract
+
+All reads and writes use Sanctum and the Farmer role under `/api/v1`. Supply `offset_minutes` from the device so that Laravel determines the local calendar day. The migration `2026_12_08_000002_create_activities` adds an indexed activity table and a restrictive foreign key to its crop cycle.
+
+| Request | Result |
+|---|---|
+| GET `/activities` | Paginated owned activities. Optional filters are `date`, `status` and `cycle`. Status accepts scheduled, postponed, completed, cancelled or derived overdue. |
+| GET `/activities/{id}` | Record with parent IDs, type, planned date, optional description and completion date, state, overdue flag, read-only flag and version. |
+| POST `/farms/{farm}/fields/{field}/cycles/{cycle}/activities` | Create after checking all parent relationships. Submit `type`, `planned_date` (YYYY-MM-DD) and optional `description`. |
+| PUT `/activities/{id}` | Edit the type, planned date or description. Send the version read by the editor. |
+| POST `/activities/{id}/postpone`, `/complete` or `/cancel` | Send the current version, plus a later `planned_date` for postponement. Laravel locks and checks the activity and returns the confirmed state with an incremented version. |
+| GET `/activities/reminders` | Current owned, due-today or future scheduled/postponed activities in open cycles. Reconcile the device from this result on session restoration, foreground entry and calendar refresh. |
+
+Invalid input returns 422 with a field key. Ownership is checked for every activity and parent. A stale version, final activity state or closed/archived hierarchy returns 409. The calendar preserves activity history on financial closure. A connected device clears local reminders when it receives the updated projection. Future M11 closure must request that synchronization immediately after success. An offline device must reconnect to learn about a change made elsewhere.
+
+### Vivo acceptance checklist
+
+1. Follow the setup and signed debug APK instructions above. Sign in as a Farmer, open a crop cycle, open its calendar and schedule an activity. Verify the date and filter, then reopen it through the Farmer dashboard calendar.
+2. Follow **Reminder permissions** if prompted. Enable app notifications and, on Android versions that require it, **Alarms & reminders** access. If either permission is denied, verify that the confirmed activity still appears after restarting the app and the calendar explains the limitation.
+3. Schedule a disposable activity for today after the device's 08:00. Observe one immediate notification. Refresh and relaunch. Check that no duplicate appears. Tap the notification and verify that the correct account and activity open.
+4. Before a later day's 08:00, schedule three disposable activities for that date. Leave one scheduled, postpone the second to a later date and cancel the third. At 08:00 local time observe which notifications actually arrive. Complete the postponed activity before its replacement time and verify its reminder is cleared. Record actual times, permission settings, device model and Android version. Pending-alarm inspection alone cannot establish delivery.
+5. Repeat the navigation and edit checks in Urdu. Compare dates, status text and direction. Use the existing profile language setting to switch back. Include a redacted screenshot, action sequence, device time and observed outcome in bug reports.
+
+The native integration uses Android AlarmManager through a Flutter method channel. Pending intents use stable activity identities. The receiver reschedules upon boot, time-zone or clock change, and exact-alarm access being granted. The device stores delivery state to suppress a duplicate for the same activity and date. See the [Android AlarmManager reference](https://developer.android.com/reference/android/app/AlarmManager).

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\ActivityController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CycleController;
 use App\Http\Controllers\Api\FarmController;
@@ -20,6 +21,15 @@ Route::middleware(['auth:sanctum', 'mobile.account'])->name('mobile.')->group(fu
         ->middleware('throttle:recovery')->name('password.change');
 
     Route::middleware('can:viewAny,'.Farm::class)->controller(FarmController::class)->group(function (): void {
+        Route::controller(ActivityController::class)->group(function (): void {
+            Route::get('/activities', 'index')->name('activities.index');
+            Route::get('/activities/reminders', 'reminders')->name('activities.reminders');
+            Route::get('/activities/{activity}', 'show')->whereNumber('activity')->name('activities.show');
+            Route::put('/activities/{activity}', 'change')->whereNumber('activity')->name('activities.update');
+            foreach (['postpone', 'complete', 'cancel'] as $action) {
+                Route::post('/activities/{activity}/'.$action, 'change')->whereNumber('activity')->name('activities.'.$action);
+            }
+        });
         Route::get('/farms', 'index')->name('farms.index');
         Route::post('/farms', 'store')->name('farms.store');
         Route::prefix('farms/{farm}')->whereNumber('farm')->middleware('can:manage,farm')->group(function (): void {
@@ -37,6 +47,7 @@ Route::middleware(['auth:sanctum', 'mobile.account'])->name('mobile.')->group(fu
                 Route::post('/', 'save')->name('cycles.store');
                 Route::put('/{cycle}', 'save')->whereNumber('cycle')->name('cycles.update');
                 Route::post('/{cycle}/archive', 'archive')->whereNumber('cycle')->name('cycles.archive');
+                Route::post('/{cycle}/activities', [ActivityController::class, 'store'])->whereNumber('cycle')->name('activities.store');
                 Route::get('/{cycle}', 'show')->whereNumber('cycle')->name('cycles.show');
                 Route::post('/{cycle}/start', 'progress')->whereNumber('cycle')->name('cycles.start');
                 Route::post('/{cycle}/harvest-complete', 'progress')->whereNumber('cycle')->name('cycles.harvest');

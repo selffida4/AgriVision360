@@ -1,6 +1,6 @@
 # AgriVision360
 
-AgriVision360 is a Flutter Android app backed by Laravel, Sanctum and MySQL. The current implementation covers Stage 1 authentication, profile settings and dashboard shells, plus Stage 2 Increment A farm and field management. The [approved UI/UX plan](AgriVision360_UI_UX_Implementation_Plan.md) specifies when the remaining screens and dashboard data are delivered.
+AgriVision360 is a Flutter Android app backed by Laravel, Sanctum and MySQL. The implementation includes Stage 1 authentication, profile settings and dashboard shells, plus Stage 2 farms, fields, crop planning, operating budgets, activities and native Android reminders. Stage 2 awaits physical-device and owner verification. The [approved UI/UX plan](AgriVision360_UI_UX_Implementation_Plan.md) specifies when the remaining screens and dashboard data are delivered.
 
 The [Stage 2 implementation and verification record](docs/stage-2/implementation.md) tracks the Android readiness gate and the three increments. The [screen-layout preview](docs/stage-2/layout-preview.html) shows proposed farm, crop cycle and Urdu activity screens.
 

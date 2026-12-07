@@ -1,0 +1,7 @@
+<resources>
+    <string name="reminder_channel">Crop activities · فصل کی سرگرمیاں</string>
+    <string name="activity_title">Crop activity reminder</string>
+    <string name="activity_body">Open your calendar to view today’s planned activity.</string>
+    <string name="activity_title_ur">فصل کی سرگرمی کی یاد دہانی</string>
+    <string name="activity_body_ur">آج کی طے شدہ سرگرمی دیکھنے کے لیے کیلنڈر کھولیں۔</string>
+</resources>

@@ -10,6 +10,109 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
+  String get activityStatusLabel => 'سرگرمی کی حالت';
+
+  @override
+  String get calendarTitle => 'سرگرمیوں کا کیلنڈر';
+
+  @override
+  String get scheduleActivity => 'سرگرمی طے کریں';
+
+  @override
+  String get activityType => 'سرگرمی کی قسم';
+
+  @override
+  String get plannedDate => 'مقررہ تاریخ';
+
+  @override
+  String get completedDate => 'تکمیل کی تاریخ';
+
+  @override
+  String get activityDescription => 'تفصیل';
+
+  @override
+  String get anyDate => 'تمام تاریخیں';
+
+  @override
+  String get anyStatus => 'تمام حالتیں';
+
+  @override
+  String get scheduledLabel => 'طے شدہ';
+
+  @override
+  String get overdueLabel => 'تاخیر کا شکار';
+
+  @override
+  String get postponedLabel => 'ملتوی';
+
+  @override
+  String get cancelledLabel => 'منسوخ';
+
+  @override
+  String get completeAction => 'مکمل نشان زد کریں';
+
+  @override
+  String get postponeAction => 'ملتوی کریں';
+
+  @override
+  String get cancelActivity => 'سرگرمی منسوخ کریں';
+
+  @override
+  String get activityEmpty => 'ان فلٹرز کے مطابق کوئی سرگرمی نہیں ہے۔';
+
+  @override
+  String get typePrep => 'زمین کی تیاری';
+
+  @override
+  String get typePlant => 'بوائی';
+
+  @override
+  String get typeWater => 'آبپاشی';
+
+  @override
+  String get typeFeed => 'کھاد کا استعمال';
+
+  @override
+  String get typePest => 'کیڑوں کا تدارک';
+
+  @override
+  String get typeHarvest => 'کٹائی';
+
+  @override
+  String get typeOther => 'دیگر';
+
+  @override
+  String get reminderBlocked =>
+      'فون کی اطلاعات بند ہیں۔ آپ کی سرگرمیاں کیلنڈر میں محفوظ ہیں۔';
+
+  @override
+  String get alarmBlocked =>
+      'صبح ۸ بجے یاد دہانی کے لیے عین وقت کے الارم کی اجازت دیں۔';
+
+  @override
+  String get reminderUnavailable =>
+      'فون کی یاد دہانیاں اپ ڈیٹ نہیں ہو سکیں۔ سرگرمیوں کا ریکارڈ محفوظ ہے۔';
+
+  @override
+  String get managePermissions => 'یاد دہانی کی اجازتیں';
+
+  @override
+  String get activitySaved => 'سرگرمی محفوظ ہو گئی۔';
+
+  @override
+  String get staleActivity =>
+      'اس سرگرمی میں تبدیلی ہو چکی ہے۔ تازہ حالت دیکھیں۔';
+
+  @override
+  String get editActivity => 'سرگرمی میں ترمیم';
+
+  @override
+  String get todayLocal => '۰۸:۰۰ · فون کا مقامی وقت';
+
+  @override
+  String get laterDate => 'بعد کی تاریخ منتخب کریں۔';
+
+  @override
   String get newCycle => 'فصل کا دور بنائیں';
 
   @override
