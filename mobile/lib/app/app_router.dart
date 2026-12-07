@@ -1,0 +1,166 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+
+import '../features/auth/data/auth_repository.dart';
+import '../features/auth/models/account.dart';
+import '../features/auth/presentation/account_screen.dart';
+import '../features/auth/presentation/form_elements.dart';
+import '../features/auth/presentation/form_view_model.dart';
+import '../features/auth/presentation/login_screen.dart';
+import '../features/auth/presentation/password_screen.dart';
+import '../features/home/presentation/home_screen.dart';
+import '../features/farms/data/farms_repository.dart';
+import '../features/farms/presentation/farm_editor.dart';
+import '../features/farms/presentation/farm_screens.dart';
+import '../features/farms/presentation/farms_view_model.dart';
+import '../l10n/app_localizations.dart';
+import 'session_controller.dart';
+
+GoRouter createRouter(SessionController session) => GoRouter(
+  initialLocation: '/session',
+  refreshListenable: session,
+  redirect: (_, state) {
+    final path = state.uri.path;
+    if (session.status == SessionStatus.checking ||
+        session.status == SessionStatus.offline) {
+      return path == '/session' ? null : '/session';
+    }
+    const public = {'/login', '/register', '/recovery'};
+    if (session.status == SessionStatus.signedOut) {
+      return public.contains(path) ? null : '/login';
+    }
+    if (session.account!.mustChangePassword) {
+      return path == '/change-password' ? null : '/change-password';
+    }
+    if (path == '/session' || public.contains(path)) return '/home';
+    if ((path == '/farm' || path.startsWith('/farm/')) &&
+        session.account!.role != AccountRole.farmer) {
+      return '/home';
+    }
+    return null;
+  },
+  routes: [
+    GoRoute(path: '/session', builder: (_, _) => const _SessionScreen()),
+    GoRoute(path: '/login', builder: (_, _) => _form(const LoginScreen())),
+    GoRoute(path: '/register', builder: (_, _) => _form(const AccountScreen())),
+    GoRoute(
+      path: '/recovery',
+      builder: (_, _) => _form(const PasswordScreen(recovery: true)),
+    ),
+    GoRoute(
+      path: '/change-password',
+      builder: (_, _) => _form(const PasswordScreen()),
+    ),
+    ShellRoute(
+      builder: (_, state, child) =>
+          DashboardScaffold(currentPath: state.uri.path, child: child),
+      routes: [
+        GoRoute(path: '/home', builder: (_, _) => const HomeScreen()),
+        GoRoute(
+          path: '/farm',
+          builder: (_, _) => _farmView(const FarmScreen()),
+        ),
+        for (final path in ['/marketplace', '/listings', '/knowledge'])
+          GoRoute(path: path, builder: (_, _) => const DashboardEmpty()),
+        GoRoute(
+          path: '/profile',
+          builder: (context, _) {
+            final account = context.read<SessionController>().account;
+            if (account == null) return const SizedBox.shrink();
+            return _form(
+              AccountScreen(key: ValueKey(account.id), account: account),
+            );
+          },
+        ),
+      ],
+    ),
+    GoRoute(
+      path: '/farm/new',
+      builder: (_, _) => _farmView(const FarmEditor()),
+    ),
+    GoRoute(
+      path: '/farm/:farmId',
+      builder: (_, s) => _farmRoute(s, (f, _) => FarmScreen(farmId: f)),
+    ),
+    GoRoute(
+      path: '/farm/:farmId/edit',
+      builder: (_, s) => _farmRoute(s, (f, _) => FarmEditor(farmId: f)),
+    ),
+    GoRoute(
+      path: '/farm/:farmId/fields/new',
+      builder: (_, s) =>
+          _farmRoute(s, (f, _) => FarmEditor(farmId: f, isField: true)),
+    ),
+    GoRoute(
+      path: '/farm/:farmId/fields/:fieldId',
+      builder: (_, s) =>
+          _farmRoute(s, (f, p) => FarmScreen(farmId: f, fieldId: p)),
+    ),
+    GoRoute(
+      path: '/farm/:farmId/fields/:fieldId/edit',
+      builder: (_, s) => _farmRoute(
+        s,
+        (f, p) => FarmEditor(farmId: f, fieldId: p, isField: true),
+      ),
+    ),
+  ],
+);
+
+Widget _farmRoute(GoRouterState state, Widget Function(int, int?) build) {
+  final farmId = int.tryParse(state.pathParameters['farmId'] ?? '');
+  final rawField = state.pathParameters['fieldId'];
+  final fieldId = int.tryParse(rawField ?? '');
+  if (farmId == null ||
+      farmId <= 0 ||
+      (rawField != null && (fieldId == null || fieldId <= 0))) {
+    return Builder(
+      builder: (context) => Scaffold(
+        appBar: AppBar(),
+        body: Center(child: Text(AppLocalizations.of(context).checkFarmValue)),
+      ),
+    );
+  }
+  return _farmView(build(farmId, fieldId));
+}
+
+Widget _farmView(Widget screen) => ChangeNotifierProvider(
+  create: (context) => FarmsViewModel(
+    context.read<FarmsRepository>(),
+    context.read<SessionController>().handleProtectedFailure,
+  ),
+  child: screen,
+);
+
+Widget _form(Widget child) => ChangeNotifierProvider<FormViewModel>(
+  create: (context) => FormViewModel(
+    context.read<SessionController>(),
+    context.read<AuthRepository>(),
+  ),
+  child: child,
+);
+
+class _SessionScreen extends StatelessWidget {
+  const _SessionScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    final session = context.watch<SessionController>();
+    final l10n = AppLocalizations.of(context);
+    final failure = session.restoreError;
+    return Scaffold(
+      appBar: AppBar(title: const Text('AgriVision360')),
+      body: FormColumn(
+        children: [
+          if (failure == null) ...[
+            const LinearProgressIndicator(),
+            Text(l10n.connecting),
+          ] else ...[
+            Text(requestError(l10n, failure)),
+            FilledButton(onPressed: session.restore, child: Text(l10n.retry)),
+          ],
+        ],
+      ),
+    );
+  }
+}

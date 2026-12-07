@@ -1,0 +1,36 @@
+<?php
+
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\FarmController;
+use App\Models\Farm;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/service-categories', [AuthController::class, 'categories'])->middleware('throttle:60,1');
+Route::post('/auth/register', [AuthController::class, 'register'])->middleware('throttle:registration')->name('mobile.register');
+Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:sign-in');
+Route::post('/auth/password/recovery', [AuthController::class, 'requestReset'])->middleware('throttle:recovery');
+Route::post('/auth/password/reset', [AuthController::class, 'reset'])->middleware('throttle:recovery');
+
+Route::middleware(['auth:sanctum', 'mobile.account'])->name('mobile.')->group(function (): void {
+    Route::get('/me', [AuthController::class, 'me'])->name('me');
+    Route::put('/profile', [AuthController::class, 'profile'])->name('profile');
+    Route::post('/auth/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::post('/auth/password/change', [AuthController::class, 'changePassword'])
+        ->middleware('throttle:recovery')->name('password.change');
+
+    Route::middleware('can:viewAny,'.Farm::class)->controller(FarmController::class)->group(function (): void {
+        Route::get('/farms', 'index')->name('farms.index');
+        Route::post('/farms', 'store')->name('farms.store');
+        Route::prefix('farms/{farm}')->whereNumber('farm')->middleware('can:manage,farm')->group(function (): void {
+            Route::get('/', 'show')->name('farms.show');
+            Route::put('/', 'update')->name('farms.update');
+            Route::post('/archive', 'archive')->name('farms.archive');
+            Route::delete('/', 'destroy')->name('farms.destroy');
+            Route::post('/fields', 'storeField')->name('fields.store');
+            Route::get('/fields/{field}', 'showField')->whereNumber('field')->name('fields.show');
+            Route::put('/fields/{field}', 'updateField')->whereNumber('field')->name('fields.update');
+            Route::post('/fields/{field}/archive', 'archive')->whereNumber('field')->name('fields.archive');
+            Route::delete('/fields/{field}', 'destroy')->whereNumber('field')->name('fields.destroy');
+        });
+    });
+});

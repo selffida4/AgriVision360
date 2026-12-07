@@ -1,0 +1,46 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:http/http.dart' as http;
+import 'package:provider/provider.dart';
+
+import 'app/app.dart';
+import 'app/session_controller.dart';
+import 'core/auth/token_storage.dart';
+import 'core/network/api_client.dart';
+import 'features/auth/data/auth_repository.dart';
+import 'features/farms/data/farms_repository.dart';
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  final tokens = TokenStorage();
+  final client = http.Client();
+  const apiBase = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: kDebugMode ? 'http://127.0.0.1:8000/api/v1' : '',
+  );
+  final api = ApiClient(
+    baseUrl: apiBase,
+    client: client,
+    token: () => tokens.token,
+  );
+  final auth = AuthRepository(api);
+
+  runApp(
+    MultiProvider(
+      providers: [
+        Provider<AuthRepository>.value(value: auth),
+        Provider<FarmsRepository>(create: (_) => FarmsRepository(api)),
+        ChangeNotifierProvider<SessionController>(
+          create: (_) {
+            final session = SessionController(auth, tokens);
+            unawaited(session.restore());
+            return session;
+          },
+        ),
+      ],
+      child: const AgriVisionApp(),
+    ),
+  );
+}

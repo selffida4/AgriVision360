@@ -1,0 +1,370 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get farmCreate => 'Create farm';
+
+  @override
+  String get farmEdit => 'Edit farm';
+
+  @override
+  String get fieldCreate => 'Add field';
+
+  @override
+  String get fieldEdit => 'Edit field';
+
+  @override
+  String get farmName => 'Farm name';
+
+  @override
+  String get fieldName => 'Field name';
+
+  @override
+  String get farmLocation => 'Location description';
+
+  @override
+  String get landArea => 'Recorded area';
+
+  @override
+  String get landUnit => 'Area unit';
+
+  @override
+  String get acreUnit => 'Acre';
+
+  @override
+  String get kanalUnit => 'Kanal';
+
+  @override
+  String get soilNotes => 'Soil notes (optional)';
+
+  @override
+  String get waterNotes => 'Water notes (optional)';
+
+  @override
+  String get farmSave => 'Save';
+
+  @override
+  String get farmSaved => 'Record saved.';
+
+  @override
+  String get farmArchived => 'Archived';
+
+  @override
+  String get farmArchive => 'Archive';
+
+  @override
+  String get farmDelete => 'Delete permanently';
+
+  @override
+  String get farmCancel => 'Cancel';
+
+  @override
+  String get farmCount => 'Fields';
+
+  @override
+  String get fieldList => 'Fields';
+
+  @override
+  String get cycleHistory => 'Crop cycles';
+
+  @override
+  String get emptyFarms =>
+      'Your farms will appear here. Create your first farm to add a field.';
+
+  @override
+  String get emptyFields => 'This farm has no fields yet.';
+
+  @override
+  String get emptyHistory => 'No crop cycles recorded for this field.';
+
+  @override
+  String get farmDeleteWarning =>
+      'Deletion is permanent. All affected fields will also be deleted.';
+
+  @override
+  String get fieldDeleteWarning => 'This field will be permanently deleted.';
+
+  @override
+  String get archiveWarning =>
+      'Archiving preserves the history and makes the record read-only.';
+
+  @override
+  String get hasFarmHistory =>
+      'Linked history prevents deletion. You can archive the record once active cycles finish.';
+
+  @override
+  String get hasActiveCycles =>
+      'Finish the active crop cycles before archiving.';
+
+  @override
+  String get farmReadOnly => 'Archived records are read-only.';
+
+  @override
+  String get fieldCountChanged =>
+      'The field count changed. Review the updated count and confirm again.';
+
+  @override
+  String get farmDeleted => 'Record deleted.';
+
+  @override
+  String get farmArchivedSuccess => 'Record archived.';
+
+  @override
+  String get badArea => 'Enter a positive area with up to six decimal places.';
+
+  @override
+  String get checkFarmValue => 'Check this value.';
+
+  @override
+  String get nextPageLabel => 'Next page';
+
+  @override
+  String get prevPageLabel => 'Previous page';
+
+  @override
+  String get cropPlanned => 'Planned';
+
+  @override
+  String get cropGrowing => 'Growing';
+
+  @override
+  String get cropHarvested => 'Harvested';
+
+  @override
+  String get cropCompleted => 'Completed';
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get createAccount => 'Create account';
+
+  @override
+  String get accountCreated => 'Account created. Sign in to continue.';
+
+  @override
+  String get phoneEmail => 'Phone number or email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get passwordConfirm => 'Confirm password';
+
+  @override
+  String get currentPassword => 'Current password';
+
+  @override
+  String get newPassword => 'New password';
+
+  @override
+  String get forgotPassword => 'Forgot password?';
+
+  @override
+  String get passwordRecovery => 'Password recovery';
+
+  @override
+  String get recoveryHelp =>
+      'Enter the email on your account. If your account has no email, contact an administrator and verify your registered phone number.';
+
+  @override
+  String get sendReset => 'Send reset link';
+
+  @override
+  String get resetSent => 'If an account matches, a reset link will be sent.';
+
+  @override
+  String get changePassword => 'Change password';
+
+  @override
+  String get temporaryPassword =>
+      'Replace your temporary password before continuing.';
+
+  @override
+  String get passwordChanged => 'Password updated. Sign in again.';
+
+  @override
+  String get farmer => 'Farmer';
+
+  @override
+  String get serviceProvider => 'Service Provider';
+
+  @override
+  String get role => 'Account type';
+
+  @override
+  String get fullName => 'Full name';
+
+  @override
+  String get phone => 'Phone number';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get optionalEmail => 'Email (optional)';
+
+  @override
+  String get district => 'District';
+
+  @override
+  String get serviceArea => 'Service area';
+
+  @override
+  String get categories => 'Service categories';
+
+  @override
+  String get machinerySales => 'Machinery sales';
+
+  @override
+  String get machineryRental => 'Machinery rental';
+
+  @override
+  String get labour => 'Labour';
+
+  @override
+  String get agriculturalServices => 'Agricultural services';
+
+  @override
+  String get noCategories => 'No service categories are available.';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get farmerHome => 'Farmer dashboard';
+
+  @override
+  String get providerHome => 'Service Provider dashboard';
+
+  @override
+  String get myFarm => 'My Farm';
+
+  @override
+  String get marketplace => 'Marketplace';
+
+  @override
+  String get myListings => 'My Listings';
+
+  @override
+  String get knowledge => 'Knowledge';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get dueActivities => 'Due activities';
+
+  @override
+  String get budget => 'Crop budget';
+
+  @override
+  String get harvest => 'Available harvest';
+
+  @override
+  String get offers => 'Offers';
+
+  @override
+  String get cropDiscovery => 'Crop discovery';
+
+  @override
+  String get stageOneEmpty =>
+      'This section will show data when its feature is available.';
+
+  @override
+  String get visibility => 'Contact visibility';
+
+  @override
+  String get hidden => 'Hidden';
+
+  @override
+  String get dealContacts => 'Deal contacts';
+
+  @override
+  String get allSignedIn => 'All signed-in users';
+
+  @override
+  String get visibilityHelp =>
+      'Your contact details are never shown on the public website.';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get save => 'Save changes';
+
+  @override
+  String get saved => 'Profile saved.';
+
+  @override
+  String get retry => 'Try again';
+
+  @override
+  String get connecting => 'Checking your session…';
+
+  @override
+  String get connectionFailed => 'Unable to connect. Try again.';
+
+  @override
+  String get invalidCredentials => 'The sign-in details are incorrect.';
+
+  @override
+  String get genericError => 'The request could not be completed. Try again.';
+
+  @override
+  String get tooMany => 'Too many attempts. Please try again later.';
+
+  @override
+  String get requiredField => 'This field is required.';
+
+  @override
+  String get invalidField => 'Check this value and try again.';
+
+  @override
+  String get invalidPhone => 'Enter a valid phone number.';
+
+  @override
+  String get alreadyUsed => 'This value is already in use.';
+
+  @override
+  String get invalidEmail => 'Enter a valid email address.';
+
+  @override
+  String get passwordLength =>
+      'Use 8 to 72 characters without exceeding 72 bytes.';
+
+  @override
+  String get passwordMismatch => 'The passwords do not match.';
+
+  @override
+  String get wrongPassword => 'Check your current password.';
+
+  @override
+  String get differentPassword => 'Choose a different password.';
+
+  @override
+  String get selectCategory => 'Select at least one service category.';
+
+  @override
+  String get forbidden => 'This action is unavailable for your account.';
+
+  @override
+  String get sessionExpired => 'Your session has ended. Please sign in again.';
+
+  @override
+  String get configurationError => 'A valid API address is required.';
+
+  @override
+  String get accountSection => 'Account';
+}

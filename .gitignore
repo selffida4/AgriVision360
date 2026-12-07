@@ -1,0 +1,28 @@
+# Local credentials and signing material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+key.properties
+auth.json
+local.properties
+
+# Local databases, tools, generated builds and reports
+*.sqlite
+*.sqlite3
+*.apk
+*.aab
+*.log
+.idea/
+.gradle/
+.dart_tool/
+node_modules/
+vendor/
+/mobile/build/
+/backend/bootstrap/cache/*.php
+/backend/public/build/
+.vscode/
+.codex/

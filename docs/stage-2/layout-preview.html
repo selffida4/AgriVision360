@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgriVision360 · Stage 2 layout preview</title>
+<style>
+  :root {
+    --primary: #2e7d32; --primary-dark: #1b5e20; --green-surface: #e8f5e9;
+    --app-background: #eff3ee; --ink: #1b3a1d; --secondary: #44543f;
+    --faint: #8a9a87; --white: #fff; --warning-surface: #fff8e1;
+    color-scheme: light; font: 14px/1.5 system-ui, sans-serif; color: var(--ink);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; }
+  main { max-width: 1260px; margin-inline: auto; padding: 32px 24px; }
+  h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
+  h1 { font-size: clamp(24px, 3vw, 32px); line-height: 1.2; font-weight: 650; }
+  .intro { margin-top: 8px; color: var(--secondary); max-width: 75ch; }
+  .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; margin-top: 24px; }
+  figcaption { margin-bottom: 8px; color: var(--secondary); font-weight: 600; }
+  .screen { background: var(--app-background); border: 1px solid var(--faint); border-radius: 18px; overflow: hidden; min-height: 660px; }
+  .appbar { display: flex; align-items: center; min-height: 60px; padding-inline: 6px 16px; gap: 8px; }
+  .appbar h2 { font-size: 20px; font-weight: 600; line-height: 1.4; }
+  .toolbar-icon { width: 48px; min-height: 48px; display: grid; place-items: center; font-size: 26px; }
+  .hamburger { display: inline-block; width: 18px; height: 14px; position: relative; border-block: 2px solid; }
+  .hamburger::after { content: ''; position: absolute; inset-inline: 0; top: 4px; border-top: 2px solid; }
+  .content { padding: 12px 20px 24px; }
+  .content > * + * { margin-block-start: 16px; }
+  h3, h4, dt, .button { font-weight: 600; }
+  h3 { font-size: 16px; }
+  h4 { font-size: 14px; }
+  .crop { font-size: 22px; font-weight: 600; }
+  .card { padding: 16px; border-radius: 14px; background: var(--white); }
+  .card + .card { margin-top: 8px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .card p, .context, dt { color: var(--secondary); }
+  .button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 8px 12px; min-height: 48px; border-radius: 12px; text-align: center;
+    border: 1px solid var(--primary); color: var(--primary); background: var(--white);
+  }
+  .primary { background: var(--primary); color: var(--white); }
+  .wide { width: 100%; }
+  .chevron { font-size: 24px; color: var(--secondary); }
+  .detail { margin-top: 8px; color: var(--secondary); }
+  .pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 12px; background: var(--green-surface); color: var(--primary-dark); }
+  .warning { background: var(--warning-surface); color: var(--ink); }
+  dl { display: grid; gap: 12px; }
+  dt { font-size: 12px; font-weight: 400; }
+  dd { font-weight: 600; font-size: 15px; overflow-wrap: anywhere; }
+  .amount { font-size: 17px; font-variant-numeric: tabular-nums; }
+  .rtl { font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif; line-height: 1.9; }
+  .rtl .appbar h2 { line-height: 1.9; }
+  .rtl bdi { unicode-bidi: isolate; }
+  .filter { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--white); min-height: 48px; border: 1px solid var(--faint); padding-inline: 12px; border-radius: 12px; }
+  .week { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); margin-top: 8px; text-align: center; color: var(--secondary); }
+  .week span { padding-block: 4px; font-size: 12px; }
+  .week strong { display: block; font-size: 14px; color: var(--ink); }
+  .rtl .card h4 { font-size: 16px; }
+  @media(max-width: 980px) {
+    .board { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%),1fr)); }
+    figure { max-width: 440px; width: 100%; justify-self: center; }
+  }
+  @media(max-width: 480px) {
+    main { padding: 20px 12px; }
+    .screen { min-height: 0; }
+  }
+  @media print {
+    main { max-width: none; padding: 0; }
+    .board { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+    figure { break-inside: avoid; }
+    .screen { min-height: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Stage 2 layout preview</h1>
+  <p class="intro">Three proposed views of the Farmer workflow. Sample records and dates are illustrative. Controls are shown for layout review.</p>
+  <div class="board">
+    <figure>
+      <figcaption>Increment A · M06 · My Farm</figcaption>
+      <section class="screen" aria-labelledby="farm-title">
+        <header class="appbar"><span class="toolbar-icon" aria-hidden="true"><span class="hamburger"></span></span><h2 id="farm-title">My Farm</h2></header>
+        <div class="content">
+          <div class="row"><h3>My farms</h3><span class="button primary">Create farm</span></div>
+          <div>
+            <article class="card">
+              <div class="row"><div><h3>Chak 45 Farm</h3><p>Vehari, Punjab</p></div><span class="chevron" aria-hidden="true">›</span></div>
+              <p class="detail">2 fields</p>
+            </article>
+            <article class="card">
+              <div class="row"><div><h3>Canal Road Farm</h3><p>Canal Road, Vehari</p></div><span class="chevron" aria-hidden="true">›</span></div>
+              <p class="detail">1 field</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </figure>
+    <figure>
+      <figcaption>Increment B · M09 · Crop cycle detail</figcaption>
+      <section class="screen" aria-labelledby="cycle-title">
+        <header class="appbar"><span class="toolbar-icon" aria-hidden="true">←</span><h2 id="cycle-title">Crop cycle</h2></header>
+        <div class="content">
+          <div><p class="context">Chak 45 Farm / North Plot</p><h3 class="crop">Wheat</h3><p>Rabi 2026–27</p></div>
+          <article class="card">
+            <dl>
+              <div><dt>Sowing date</dt><dd>15 Nov 2026</dd></div>
+              <div><dt>Expected harvest date</dt><dd>15 Apr 2027</dd></div>
+              <div><dt>Expected harvest quantity</dt><dd class="amount">100 maunds</dd></div>
+            </dl>
+          </article>
+          <article class="card"><dl><div><dt>Planned operating budget</dt><dd class="amount">PKR 180,000.00</dd></div></dl></article>
+          <span class="button primary wide">Edit crop cycle</span>
+          <span class="button wide">View activities</span>
+        </div>
+      </section>
+    </figure>
+    <figure>
+      <figcaption>Increment C · M12 · Activity calendar</figcaption>
+      <section class="screen rtl" lang="ur" dir="rtl" aria-labelledby="calendar-title">
+        <header class="appbar"><span class="toolbar-icon" aria-hidden="true">→</span><h2 id="calendar-title">سرگرمیوں کا کیلنڈر</h2></header>
+        <div class="content">
+          <div class="row"><p>گندم · شمالی کھیت</p><span class="button primary">سرگرمی شامل کریں</span></div>
+          <div class="card">
+            <h3>۷ تا ۱۳ دسمبر ۲۰۲۶</h3>
+            <div class="week">
+              <span>پیر<strong>۷</strong></span><span>منگل<strong>۸</strong></span><span>بدھ<strong>۹</strong></span>
+              <span>جمعرات<strong>۱۰</strong></span><span>جمعہ<strong>۱۱</strong></span><span>ہفتہ<strong>۱۲</strong></span><span>اتوار<strong>۱۳</strong></span>
+            </div>
+          </div>
+          <div class="filter"><span>حالت</span><strong>تمام حالتیں</strong></div>
+          <div>
+            <article class="card">
+              <div class="row"><h4>کھیت کا معائنہ</h4><span class="pill warning">تاخیر کا شکار</span></div>
+              <p>مقررہ تاریخ · ۷ دسمبر ۲۰۲۶</p>
+            </article>
+            <article class="card">
+              <div class="row"><h4>آبپاشی</h4><span class="pill">طے شدہ</span></div>
+              <p>مقررہ تاریخ · ۱۰ دسمبر ۲۰۲۶</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </figure>
+  </div>
+</main>
+</body>
+</html>

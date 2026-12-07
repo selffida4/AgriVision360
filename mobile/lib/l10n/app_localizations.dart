@@ -1,0 +1,827 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_ur.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegates.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('ur'),
+  ];
+
+  /// No description provided for @farmCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create farm'**
+  String get farmCreate;
+
+  /// No description provided for @farmEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit farm'**
+  String get farmEdit;
+
+  /// No description provided for @fieldCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add field'**
+  String get fieldCreate;
+
+  /// No description provided for @fieldEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit field'**
+  String get fieldEdit;
+
+  /// No description provided for @farmName.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm name'**
+  String get farmName;
+
+  /// No description provided for @fieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Field name'**
+  String get fieldName;
+
+  /// No description provided for @farmLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location description'**
+  String get farmLocation;
+
+  /// No description provided for @landArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded area'**
+  String get landArea;
+
+  /// No description provided for @landUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Area unit'**
+  String get landUnit;
+
+  /// No description provided for @acreUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Acre'**
+  String get acreUnit;
+
+  /// No description provided for @kanalUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Kanal'**
+  String get kanalUnit;
+
+  /// No description provided for @soilNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil notes (optional)'**
+  String get soilNotes;
+
+  /// No description provided for @waterNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Water notes (optional)'**
+  String get waterNotes;
+
+  /// No description provided for @farmSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get farmSave;
+
+  /// No description provided for @farmSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Record saved.'**
+  String get farmSaved;
+
+  /// No description provided for @farmArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get farmArchived;
+
+  /// No description provided for @farmArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get farmArchive;
+
+  /// No description provided for @farmDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete permanently'**
+  String get farmDelete;
+
+  /// No description provided for @farmCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get farmCancel;
+
+  /// No description provided for @farmCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Fields'**
+  String get farmCount;
+
+  /// No description provided for @fieldList.
+  ///
+  /// In en, this message translates to:
+  /// **'Fields'**
+  String get fieldList;
+
+  /// No description provided for @cycleHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop cycles'**
+  String get cycleHistory;
+
+  /// No description provided for @emptyFarms.
+  ///
+  /// In en, this message translates to:
+  /// **'Your farms will appear here. Create your first farm to add a field.'**
+  String get emptyFarms;
+
+  /// No description provided for @emptyFields.
+  ///
+  /// In en, this message translates to:
+  /// **'This farm has no fields yet.'**
+  String get emptyFields;
+
+  /// No description provided for @emptyHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No crop cycles recorded for this field.'**
+  String get emptyHistory;
+
+  /// No description provided for @farmDeleteWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletion is permanent. All affected fields will also be deleted.'**
+  String get farmDeleteWarning;
+
+  /// No description provided for @fieldDeleteWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This field will be permanently deleted.'**
+  String get fieldDeleteWarning;
+
+  /// No description provided for @archiveWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Archiving preserves the history and makes the record read-only.'**
+  String get archiveWarning;
+
+  /// No description provided for @hasFarmHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked history prevents deletion. You can archive the record once active cycles finish.'**
+  String get hasFarmHistory;
+
+  /// No description provided for @hasActiveCycles.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish the active crop cycles before archiving.'**
+  String get hasActiveCycles;
+
+  /// No description provided for @farmReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived records are read-only.'**
+  String get farmReadOnly;
+
+  /// No description provided for @fieldCountChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The field count changed. Review the updated count and confirm again.'**
+  String get fieldCountChanged;
+
+  /// No description provided for @farmDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Record deleted.'**
+  String get farmDeleted;
+
+  /// No description provided for @farmArchivedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Record archived.'**
+  String get farmArchivedSuccess;
+
+  /// No description provided for @badArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a positive area with up to six decimal places.'**
+  String get badArea;
+
+  /// No description provided for @checkFarmValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Check this value.'**
+  String get checkFarmValue;
+
+  /// No description provided for @nextPageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get nextPageLabel;
+
+  /// No description provided for @prevPageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get prevPageLabel;
+
+  /// No description provided for @cropPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get cropPlanned;
+
+  /// No description provided for @cropGrowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Growing'**
+  String get cropGrowing;
+
+  /// No description provided for @cropHarvested.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvested'**
+  String get cropHarvested;
+
+  /// No description provided for @cropCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get cropCompleted;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signIn;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccount;
+
+  /// No description provided for @accountCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created. Sign in to continue.'**
+  String get accountCreated;
+
+  /// No description provided for @phoneEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number or email'**
+  String get phoneEmail;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @passwordConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get passwordConfirm;
+
+  /// No description provided for @currentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get currentPassword;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get newPassword;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPassword;
+
+  /// No description provided for @passwordRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Password recovery'**
+  String get passwordRecovery;
+
+  /// No description provided for @recoveryHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the email on your account. If your account has no email, contact an administrator and verify your registered phone number.'**
+  String get recoveryHelp;
+
+  /// No description provided for @sendReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reset link'**
+  String get sendReset;
+
+  /// No description provided for @resetSent.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account matches, a reset link will be sent.'**
+  String get resetSent;
+
+  /// No description provided for @changePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get changePassword;
+
+  /// No description provided for @temporaryPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace your temporary password before continuing.'**
+  String get temporaryPassword;
+
+  /// No description provided for @passwordChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Password updated. Sign in again.'**
+  String get passwordChanged;
+
+  /// No description provided for @farmer.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer'**
+  String get farmer;
+
+  /// No description provided for @serviceProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Service Provider'**
+  String get serviceProvider;
+
+  /// No description provided for @role.
+  ///
+  /// In en, this message translates to:
+  /// **'Account type'**
+  String get role;
+
+  /// No description provided for @fullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get fullName;
+
+  /// No description provided for @phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number'**
+  String get phone;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @optionalEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email (optional)'**
+  String get optionalEmail;
+
+  /// No description provided for @district.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get district;
+
+  /// No description provided for @serviceArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Service area'**
+  String get serviceArea;
+
+  /// No description provided for @categories.
+  ///
+  /// In en, this message translates to:
+  /// **'Service categories'**
+  String get categories;
+
+  /// No description provided for @machinerySales.
+  ///
+  /// In en, this message translates to:
+  /// **'Machinery sales'**
+  String get machinerySales;
+
+  /// No description provided for @machineryRental.
+  ///
+  /// In en, this message translates to:
+  /// **'Machinery rental'**
+  String get machineryRental;
+
+  /// No description provided for @labour.
+  ///
+  /// In en, this message translates to:
+  /// **'Labour'**
+  String get labour;
+
+  /// No description provided for @agriculturalServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Agricultural services'**
+  String get agriculturalServices;
+
+  /// No description provided for @noCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'No service categories are available.'**
+  String get noCategories;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get home;
+
+  /// No description provided for @farmerHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer dashboard'**
+  String get farmerHome;
+
+  /// No description provided for @providerHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Service Provider dashboard'**
+  String get providerHome;
+
+  /// No description provided for @myFarm.
+  ///
+  /// In en, this message translates to:
+  /// **'My Farm'**
+  String get myFarm;
+
+  /// No description provided for @marketplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Marketplace'**
+  String get marketplace;
+
+  /// No description provided for @myListings.
+  ///
+  /// In en, this message translates to:
+  /// **'My Listings'**
+  String get myListings;
+
+  /// No description provided for @knowledge.
+  ///
+  /// In en, this message translates to:
+  /// **'Knowledge'**
+  String get knowledge;
+
+  /// No description provided for @profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
+
+  /// No description provided for @dueActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'Due activities'**
+  String get dueActivities;
+
+  /// No description provided for @budget.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop budget'**
+  String get budget;
+
+  /// No description provided for @harvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Available harvest'**
+  String get harvest;
+
+  /// No description provided for @offers.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers'**
+  String get offers;
+
+  /// No description provided for @cropDiscovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop discovery'**
+  String get cropDiscovery;
+
+  /// No description provided for @stageOneEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This section will show data when its feature is available.'**
+  String get stageOneEmpty;
+
+  /// No description provided for @visibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact visibility'**
+  String get visibility;
+
+  /// No description provided for @hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get hidden;
+
+  /// No description provided for @dealContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Deal contacts'**
+  String get dealContacts;
+
+  /// No description provided for @allSignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'All signed-in users'**
+  String get allSignedIn;
+
+  /// No description provided for @visibilityHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your contact details are never shown on the public website.'**
+  String get visibilityHelp;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get save;
+
+  /// No description provided for @saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile saved.'**
+  String get saved;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retry;
+
+  /// No description provided for @connecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your session…'**
+  String get connecting;
+
+  /// No description provided for @connectionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to connect. Try again.'**
+  String get connectionFailed;
+
+  /// No description provided for @invalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'The sign-in details are incorrect.'**
+  String get invalidCredentials;
+
+  /// No description provided for @genericError.
+  ///
+  /// In en, this message translates to:
+  /// **'The request could not be completed. Try again.'**
+  String get genericError;
+
+  /// No description provided for @tooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Please try again later.'**
+  String get tooMany;
+
+  /// No description provided for @requiredField.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required.'**
+  String get requiredField;
+
+  /// No description provided for @invalidField.
+  ///
+  /// In en, this message translates to:
+  /// **'Check this value and try again.'**
+  String get invalidField;
+
+  /// No description provided for @invalidPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid phone number.'**
+  String get invalidPhone;
+
+  /// No description provided for @alreadyUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'This value is already in use.'**
+  String get alreadyUsed;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get invalidEmail;
+
+  /// No description provided for @passwordLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 8 to 72 characters without exceeding 72 bytes.'**
+  String get passwordLength;
+
+  /// No description provided for @passwordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords do not match.'**
+  String get passwordMismatch;
+
+  /// No description provided for @wrongPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your current password.'**
+  String get wrongPassword;
+
+  /// No description provided for @differentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a different password.'**
+  String get differentPassword;
+
+  /// No description provided for @selectCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one service category.'**
+  String get selectCategory;
+
+  /// No description provided for @forbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'This action is unavailable for your account.'**
+  String get forbidden;
+
+  /// No description provided for @sessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has ended. Please sign in again.'**
+  String get sessionExpired;
+
+  /// No description provided for @configurationError.
+  ///
+  /// In en, this message translates to:
+  /// **'A valid API address is required.'**
+  String get configurationError;
+
+  /// No description provided for @accountSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get accountSection;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'ur'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'ur':
+      return AppLocalizationsUr();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

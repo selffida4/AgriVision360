@@ -1,0 +1,371 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Urdu (`ur`).
+class AppLocalizationsUr extends AppLocalizations {
+  AppLocalizationsUr([String locale = 'ur']) : super(locale);
+
+  @override
+  String get farmCreate => 'فارم بنائیں';
+
+  @override
+  String get farmEdit => 'فارم میں ترمیم';
+
+  @override
+  String get fieldCreate => 'کھیت شامل کریں';
+
+  @override
+  String get fieldEdit => 'کھیت میں ترمیم';
+
+  @override
+  String get farmName => 'فارم کا نام';
+
+  @override
+  String get fieldName => 'کھیت کا نام';
+
+  @override
+  String get farmLocation => 'مقام کی تفصیل';
+
+  @override
+  String get landArea => 'درج شدہ رقبہ';
+
+  @override
+  String get landUnit => 'رقبے کی اکائی';
+
+  @override
+  String get acreUnit => 'ایکڑ';
+
+  @override
+  String get kanalUnit => 'کنال';
+
+  @override
+  String get soilNotes => 'مٹی کی تفصیل (اختیاری)';
+
+  @override
+  String get waterNotes => 'پانی کی تفصیل (اختیاری)';
+
+  @override
+  String get farmSave => 'محفوظ کریں';
+
+  @override
+  String get farmSaved => 'ریکارڈ محفوظ ہو گیا۔';
+
+  @override
+  String get farmArchived => 'محفوظ شدہ';
+
+  @override
+  String get farmArchive => 'آرکائیو کریں';
+
+  @override
+  String get farmDelete => 'مستقل حذف کریں';
+
+  @override
+  String get farmCancel => 'منسوخ کریں';
+
+  @override
+  String get farmCount => 'کھیتوں کی تعداد';
+
+  @override
+  String get fieldList => 'کھیت';
+
+  @override
+  String get cycleHistory => 'فصلوں کے دور';
+
+  @override
+  String get emptyFarms =>
+      'آپ کے فارم یہاں نظر آئیں گے۔ کھیت شامل کرنے کے لیے پہلا فارم بنائیں۔';
+
+  @override
+  String get emptyFields => 'اس فارم میں ابھی کوئی کھیت نہیں ہے۔';
+
+  @override
+  String get emptyHistory => 'اس کھیت میں ابھی کسی فصل کا دور درج نہیں ہوا۔';
+
+  @override
+  String get farmDeleteWarning =>
+      'حذف کرنا مستقل ہے۔ متعلقہ کھیت بھی حذف ہو جائیں گے۔';
+
+  @override
+  String get fieldDeleteWarning => 'یہ کھیت مستقل طور پر حذف ہو جائے گا۔';
+
+  @override
+  String get archiveWarning =>
+      'آرکائیو کرنے کے بعد سابقہ ریکارڈ دستیاب رہے گا اور اسے صرف پڑھا جا سکے گا۔';
+
+  @override
+  String get hasFarmHistory =>
+      'منسلک ریکارڈ کی وجہ سے حذف نہیں کیا جا سکتا۔ جاری فصلوں کے دور مکمل ہونے پر آرکائیو کر سکتے ہیں۔';
+
+  @override
+  String get hasActiveCycles =>
+      'آرکائیو کرنے سے پہلے جاری فصلوں کے دور مکمل کریں۔';
+
+  @override
+  String get farmReadOnly => 'آرکائیو شدہ ریکارڈ میں تبدیلی نہیں کی جا سکتی۔';
+
+  @override
+  String get fieldCountChanged =>
+      'کھیتوں کی تعداد بدل گئی ہے۔ نئی تعداد دیکھ کر دوبارہ تصدیق کریں۔';
+
+  @override
+  String get farmDeleted => 'ریکارڈ حذف ہو گیا۔';
+
+  @override
+  String get farmArchivedSuccess => 'ریکارڈ آرکائیو ہو گیا۔';
+
+  @override
+  String get badArea =>
+      'مثبت رقبہ درج کریں، اعشاریے کے بعد زیادہ سے زیادہ چھ ہندسے۔';
+
+  @override
+  String get checkFarmValue => 'یہ قدر چیک کریں۔';
+
+  @override
+  String get nextPageLabel => 'اگلا صفحہ';
+
+  @override
+  String get prevPageLabel => 'پچھلا صفحہ';
+
+  @override
+  String get cropPlanned => 'منصوبہ بند';
+
+  @override
+  String get cropGrowing => 'زیر کاشت';
+
+  @override
+  String get cropHarvested => 'کٹائی ہو چکی';
+
+  @override
+  String get cropCompleted => 'مکمل';
+
+  @override
+  String get signIn => 'سائن ان کریں';
+
+  @override
+  String get createAccount => 'اکاؤنٹ بنائیں';
+
+  @override
+  String get accountCreated => 'اکاؤنٹ بن گیا۔ جاری رکھنے کے لیے سائن ان کریں۔';
+
+  @override
+  String get phoneEmail => 'فون نمبر یا ای میل';
+
+  @override
+  String get password => 'پاس ورڈ';
+
+  @override
+  String get passwordConfirm => 'پاس ورڈ کی تصدیق';
+
+  @override
+  String get currentPassword => 'موجودہ پاس ورڈ';
+
+  @override
+  String get newPassword => 'نیا پاس ورڈ';
+
+  @override
+  String get forgotPassword => 'پاس ورڈ بھول گئے؟';
+
+  @override
+  String get passwordRecovery => 'پاس ورڈ کی بازیابی';
+
+  @override
+  String get recoveryHelp =>
+      'اپنے اکاؤنٹ کی ای میل درج کریں۔ اگر ای میل نہیں ہے تو ایڈمن سے رابطہ کریں اور اپنے رجسٹرڈ فون نمبر کی تصدیق کریں۔';
+
+  @override
+  String get sendReset => 'ری سیٹ لنک بھیجیں';
+
+  @override
+  String get resetSent => 'اگر اکاؤنٹ موجود ہے تو ری سیٹ لنک بھیجا جائے گا۔';
+
+  @override
+  String get changePassword => 'پاس ورڈ بدلیں';
+
+  @override
+  String get temporaryPassword =>
+      'جاری رکھنے سے پہلے اپنا عارضی پاس ورڈ تبدیل کریں۔';
+
+  @override
+  String get passwordChanged => 'پاس ورڈ تبدیل ہو گیا۔ دوبارہ سائن ان کریں۔';
+
+  @override
+  String get farmer => 'کسان';
+
+  @override
+  String get serviceProvider => 'خدمت فراہم کنندہ';
+
+  @override
+  String get role => 'اکاؤنٹ کی قسم';
+
+  @override
+  String get fullName => 'پورا نام';
+
+  @override
+  String get phone => 'فون نمبر';
+
+  @override
+  String get email => 'ای میل';
+
+  @override
+  String get optionalEmail => 'ای میل (اختیاری)';
+
+  @override
+  String get district => 'ضلع';
+
+  @override
+  String get serviceArea => 'خدمت کا علاقہ';
+
+  @override
+  String get categories => 'خدمات کی اقسام';
+
+  @override
+  String get machinerySales => 'مشینری کی فروخت';
+
+  @override
+  String get machineryRental => 'مشینری کا کرایہ';
+
+  @override
+  String get labour => 'مزدوری';
+
+  @override
+  String get agriculturalServices => 'زرعی خدمات';
+
+  @override
+  String get noCategories => 'کوئی خدمت کی قسم دستیاب نہیں۔';
+
+  @override
+  String get language => 'زبان';
+
+  @override
+  String get home => 'مرکزی صفحہ';
+
+  @override
+  String get farmerHome => 'کسان کا ڈیش بورڈ';
+
+  @override
+  String get providerHome => 'خدمت فراہم کنندہ کا ڈیش بورڈ';
+
+  @override
+  String get myFarm => 'میرا کھیت';
+
+  @override
+  String get marketplace => 'بازار';
+
+  @override
+  String get myListings => 'میری فہرستیں';
+
+  @override
+  String get knowledge => 'معلومات';
+
+  @override
+  String get profile => 'پروفائل';
+
+  @override
+  String get dueActivities => 'واجب سرگرمیاں';
+
+  @override
+  String get budget => 'فصل کا بجٹ';
+
+  @override
+  String get harvest => 'دستیاب پیداوار';
+
+  @override
+  String get offers => 'پیشکشیں';
+
+  @override
+  String get cropDiscovery => 'فصلیں تلاش کریں';
+
+  @override
+  String get stageOneEmpty =>
+      'یہ حصہ متعلقہ سہولت دستیاب ہونے پر معلومات دکھائے گا۔';
+
+  @override
+  String get visibility => 'رابطے کی نمائش';
+
+  @override
+  String get hidden => 'پوشیدہ';
+
+  @override
+  String get dealContacts => 'معاملے کے رابطے';
+
+  @override
+  String get allSignedIn => 'تمام سائن ان صارفین';
+
+  @override
+  String get visibilityHelp =>
+      'آپ کے رابطے کی معلومات عوامی ویب سائٹ پر کبھی نہیں دکھائی جاتیں۔';
+
+  @override
+  String get signOut => 'سائن آؤٹ';
+
+  @override
+  String get save => 'تبدیلیاں محفوظ کریں';
+
+  @override
+  String get saved => 'پروفائل محفوظ ہو گیا۔';
+
+  @override
+  String get retry => 'دوبارہ کوشش کریں';
+
+  @override
+  String get connecting => 'آپ کے سیشن کی جانچ ہو رہی ہے…';
+
+  @override
+  String get connectionFailed => 'رابطہ نہیں ہو سکا۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get invalidCredentials => 'سائن ان کی معلومات درست نہیں ہیں۔';
+
+  @override
+  String get genericError => 'درخواست مکمل نہیں ہو سکی۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get tooMany => 'بہت زیادہ کوششیں ہوئیں۔ کچھ دیر بعد دوبارہ کوشش کریں۔';
+
+  @override
+  String get requiredField => 'یہ خانہ ضروری ہے۔';
+
+  @override
+  String get invalidField => 'اس معلومات کی جانچ کر کے دوبارہ کوشش کریں۔';
+
+  @override
+  String get invalidPhone => 'درست فون نمبر درج کریں۔';
+
+  @override
+  String get alreadyUsed => 'یہ معلومات پہلے سے استعمال ہو رہی ہیں۔';
+
+  @override
+  String get invalidEmail => 'درست ای میل درج کریں۔';
+
+  @override
+  String get passwordLength =>
+      '۸ سے ۷۲ حروف استعمال کریں، زیادہ سے زیادہ ۷۲ بائٹس۔';
+
+  @override
+  String get passwordMismatch => 'پاس ورڈ ایک جیسے نہیں ہیں۔';
+
+  @override
+  String get wrongPassword => 'اپنا موجودہ پاس ورڈ چیک کریں۔';
+
+  @override
+  String get differentPassword => 'مختلف پاس ورڈ منتخب کریں۔';
+
+  @override
+  String get selectCategory => 'کم از کم ایک خدمت کی قسم منتخب کریں۔';
+
+  @override
+  String get forbidden => 'یہ عمل آپ کے اکاؤنٹ کے لیے دستیاب نہیں ہے۔';
+
+  @override
+  String get sessionExpired => 'آپ کا سیشن ختم ہو گیا۔ دوبارہ سائن ان کریں۔';
+
+  @override
+  String get configurationError => 'درست اے پی آئی پتہ ضروری ہے۔';
+
+  @override
+  String get accountSection => 'اکاؤنٹ';
+}
