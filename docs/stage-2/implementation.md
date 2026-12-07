@@ -34,7 +34,25 @@ The seven Stage 2 screens cover farms and fields (A), crop cycles and budgets (B
 | Increment B automated verification | PASS | Flutter analysis was clean, 18 Flutter tests passed, the standard release APK built, and the isolated MySQL suite passed 12 tests with 173 assertions. |
 | Increment C automated verification | PASS | Flutter analysis was clean and all 23 Flutter tests passed. The isolated MySQL suite passed 13 tests with 206 assertions, including activity permissions, state transitions, version conflicts and the closed-cycle reminder projection. The standard Android release assembly succeeded. |
 | Stage 2 handset build | PASS | Android's signature verifier confirmed the v2 signature of the ARM64 debug build on 8 December 2026. Manifest inspection confirmed minimum API 24, the activity reminder receiver and the notification and exact-alarm permissions. The local Laravel health endpoint returned HTTP 200. |
-| Full Stage 2 physical-device acceptance | NOT RUN | Requires the Vivo, observed delivery and cancellation, and owner review. Full AT-27 and AT-28 are deferred to later stages. |
+| Full Stage 2 physical-device acceptance | IN PROGRESS | See the 8 December Vivo checkpoint below. The overnight observation and owner visual review are pending. Full AT-27 and AT-28 are deferred to later stages. |
+
+## Vivo checkpoint · 8 December 2026
+
+Testing paused at the owner's request. The connected Android 12 Vivo 1907_19 ran the signed Stage 2 debug APK from local implementation commit `0063de6`. The local API was healthy and USB reverse forwarding worked. The app is signed in to the local Farmer test account in Urdu. Preserve that session and its activity data for the overnight observation.
+
+| Verified on the handset | Observation |
+|---|---|
+| Access and farm records | The restored Service Provider drawer had no My Farm entry. Signed in as the Farmer, created Vivo Farm in Multan and added North Field. The phone displayed 1.125000 kanal. |
+| Crop planning and persistence | Created a Wheat cycle for Rabi with sowing date 8 December, expected quantity 2.000025 maund and planned budget PKR 15000.10. After restarting the app and switching to Urdu, the crop detail showed the same quantity and budget. The last observed cycle status was planned. |
+| Immediate reminder and navigation | Scheduled irrigation for 8 December after 08:00 local time. Android posted the app notification. Tapping it in the system notification shade opened the correct irrigation activity. |
+| Postponement and cancellation | Postponed irrigation to 9 December. Android registered an exact 08:00 alarm. Confirming cancellation changed the record to Cancelled and reduced the app's pending wakeup alarms from one to zero. |
+| Urdu activities and completion | Navigated the farm, field, cycle and calendar in RTL. Scheduled planting and pest management for 9 December. Completing pest management in Urdu displayed the local completion date and cleared its reminder. The [Urdu calendar screenshot](vivo-calendar-ur.png) is from the physical handset. |
+
+**Resume here.** With owner approval the Vivo has one test reminder scheduled for **9 December 2026 at 08:00 Vivo local time** for **Planting (بوائی)**, activity 2. Android showed the exact trigger and the app's reminder store contained only that activity. Irrigation (activity 1) is cancelled. Pest management (activity 3) is completed. The phone was last on the completed pest-management detail. Keep the Farmer signed in, leave notifications enabled, and avoid force-stopping or reinstalling the app before the observation. USB can be disconnected.
+
+1. Record whether one planting notification arrived, its time, and whether either cancelled or completed activity produced another notification. Ask for the owner's observation if the handset was disconnected. A pending alarm alone establishes scheduling. If the result is unknown, leave overnight delivery unverified.
+2. Reconnect the Vivo when testing resumes. Continue outstanding checks in the handset checklists below, including denied permissions, repeat refresh without duplicate delivery, crop lifecycle transitions, and farm deletion/archive confirmations using a separate disposable farm. Preserve the overnight fixture.
+3. Obtain the owner's English and Urdu visual review and update the acceptance table. Stage 2 remains open.
 
 The first local commit captures Stage 1 and Increment A together on feature/stage-2-farm-management. No original Stage 1-only snapshot was found. The owner approved a local repository with no remote.
 
