@@ -10,6 +10,37 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get hasActivities => 'Activities on this date';
+
+  @override
+  String get expectedHarvestLabel => 'Expected harvest';
+
+  @override
+  String get budgetHeading => 'Planned operating budget';
+
+  @override
+  String get expensesUnavailable => 'Expense records not yet available';
+
+  @override
+  String seasonCaption(String season) {
+    return '$season season';
+  }
+
+  @override
+  String originalEntry(String value) {
+    return 'Entered: $value';
+  }
+
+  @override
+  String get cropOverview => 'Crop details';
+
+  @override
+  String get cropDetails => 'Crop information';
+
+  @override
+  String get rupeePrefix => 'Rs';
+
+  @override
   String get activityStatusLabel => 'Activity status';
 
   @override

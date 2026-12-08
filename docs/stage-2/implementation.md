@@ -30,13 +30,28 @@ The seven Stage 2 screens cover farms and fields (A), crop cycles and budgets (B
 | Increment A application regression | PASS | `flutter analyze --no-pub` reported no issues. `flutter test --no-pub --reporter expanded` passed 14 tests. The tests cover pagination, duplicate taps, draft retention, English and Urdu lists and editors, both detail screens and permanent-deletion confirmation/cancellation. |
 | Increment A backend and integration | PASS | `php artisan test` passed 10 tests and 141 assertions on isolated MySQL. These include cross-Farmer and Service Provider denials, path/parent injection, archive rules, stale counts, archived history, rollback after a child delete and an actual two-connection InnoDB race with a concurrent cycle insert. A live loopback Sanctum test created a farm and field, read back `1.125000 kanal`, verified the count and deleted only its temporary fixture. |
 | Increment A Android build | PASS | `flutter build apk --no-pub` completed the standard release assembly in 46.4 seconds. Release signing is unconfigured. |
-| Increment A handset and owner visual review | NOT RUN | Last USB check showed no connected Vivo. The Stage 1 device run covered authentication only. |
+| Increment A handset and owner visual review | IN PROGRESS | The December 8 Vivo checks below cover farm and field persistence, deletion and archiving. The owner requested visual refinement before final acceptance. |
 | Increment B automated verification | PASS | Flutter analysis was clean, 18 Flutter tests passed, the standard release APK built, and the isolated MySQL suite passed 12 tests with 173 assertions. |
 | Increment C automated verification | PASS | Flutter analysis was clean and all 23 Flutter tests passed. The isolated MySQL suite passed 13 tests with 206 assertions, including activity permissions, state transitions, version conflicts and the closed-cycle reminder projection. The standard Android release assembly succeeded. |
 | Stage 2 handset build | PASS | Android's signature verifier confirmed the v2 signature of the ARM64 debug build on 8 December 2026. Manifest inspection confirmed minimum API 24, the activity reminder receiver and the notification and exact-alarm permissions. The local Laravel health endpoint returned HTTP 200. |
 | Full Stage 2 physical-device acceptance | IN PROGRESS | See the 8 December Vivo checkpoint below. The overnight observation and owner visual review are pending. Full AT-27 and AT-28 are deferred to later stages. |
 
 ## Vivo checkpoint · 8 December 2026
+
+### Latest visual review · revised M09 and M12
+
+The owner rejected the original visual layouts and supplied two reference mockups. The revised Flutter layouts are ready for owner review on the Stage 2 branch. M09 reads the existing Laravel `expected_kg` decimal string and displays the original entry alongside it. Approved crop actions are in the detail menu. M12 groups confirmed activities by date, retains the all-dates and status filters, and shows date dots for records on the loaded page. The [proposed reusable standards](design-system.md) describe the two screens.
+
+| Physical Vivo capture | English | Urdu |
+|---|---|---|
+| M09 crop details | [Overview](visual-review/crop-en.png) · [lower information](visual-review/crop-information-en.png) | [Overview](visual-review/crop-ur.png) · [lower information](visual-review/crop-information-ur.png) |
+| M12 activity calendar | [Agenda](visual-review/agenda-en.png) | [Agenda](visual-review/agenda-ur.png) |
+| Empty date selection | [Empty](visual-review/empty-en.png) | [Empty](visual-review/empty-ur.png) |
+| Interrupted API connection | [Retry](visual-review/error-en.png) | [Retry](visual-review/error-ur.png) |
+
+The [Vivo screen recording](visual-review/navigation.mp4) follows crop details → calendar → date selection → all dates → crop details. Physical tests used the separate Android package `com.agrivision.agrivision360.stage2review` and the local Farmer's records. Interrupting only the review app's USB forwarding produced the error screens. Restoring the connection and tapping Retry recovered the selected date. The original app retained one exact alarm for 9 December at 08:00. The test ended with the review instance stopped and the Farmer's language restored to Urdu.
+
+Flutter analysis was clean. The suite passed 31 tests, including both languages at 320 dp and 160% text scaling, preserving exact decimals, date filtering, reset, and error recovery. The MySQL-backed Laravel suite passed 13 tests (206 assertions). The standard Android release assembly succeeded. The owner reviews the two revised layouts before the patterns are applied to M06, M07, M08, M10 and M13. Overnight delivery is a separate pending check.
 
 Testing paused at the owner's request. The connected Android 12 Vivo 1907_19 ran the signed Stage 2 debug APK from local implementation commit `0063de6`. The local API was healthy and USB reverse forwarding worked. The app is signed in to the local Farmer test account in Urdu. Preserve that session and its activity data for the overnight observation.
 

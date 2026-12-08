@@ -61,6 +61,7 @@ class CyclesRepository {
     sowingDate: data['sowing_date'] as String?,
     expectedDate: data['expected_harvest_date'] as String?,
     quantity: data['expected_quantity'] as String?,
+    expectedKg: data['expected_kg'] as String?,
     unit: data['quantity_unit'] as String?,
     budget: data['budget_pkr'] as String?,
   );

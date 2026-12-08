@@ -10,6 +10,37 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
+  String get hasActivities => 'اس تاریخ کو سرگرمیاں درج ہیں';
+
+  @override
+  String get expectedHarvestLabel => 'متوقع پیداوار';
+
+  @override
+  String get budgetHeading => 'منصوبہ بند بجٹ';
+
+  @override
+  String get expensesUnavailable => 'اخراجات کا ریکارڈ ابھی دستیاب نہیں';
+
+  @override
+  String seasonCaption(String season) {
+    return 'موسم · $season';
+  }
+
+  @override
+  String originalEntry(String value) {
+    return 'درج شدہ مقدار · $value';
+  }
+
+  @override
+  String get cropOverview => 'فصل کی تفصیل';
+
+  @override
+  String get cropDetails => 'فصل کی معلومات';
+
+  @override
+  String get rupeePrefix => 'روپے';
+
+  @override
   String get activityStatusLabel => 'سرگرمی کی حالت';
 
   @override

@@ -95,6 +95,60 @@ abstract class AppLocalizations {
     Locale('ur'),
   ];
 
+  /// No description provided for @hasActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'Activities on this date'**
+  String get hasActivities;
+
+  /// No description provided for @expectedHarvestLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected harvest'**
+  String get expectedHarvestLabel;
+
+  /// No description provided for @budgetHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned operating budget'**
+  String get budgetHeading;
+
+  /// No description provided for @expensesUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense records not yet available'**
+  String get expensesUnavailable;
+
+  /// No description provided for @seasonCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'{season} season'**
+  String seasonCaption(String season);
+
+  /// No description provided for @originalEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Entered: {value}'**
+  String originalEntry(String value);
+
+  /// No description provided for @cropOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop details'**
+  String get cropOverview;
+
+  /// No description provided for @cropDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop information'**
+  String get cropDetails;
+
+  /// No description provided for @rupeePrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Rs'**
+  String get rupeePrefix;
+
   /// No description provided for @activityStatusLabel.
   ///
   /// In en, this message translates to:

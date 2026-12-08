@@ -1,5 +1,8 @@
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
+
+import '../../../core/ui/farm_design.dart';
+import 'crop_overview.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -94,13 +97,19 @@ class _CycleScreenState extends State<CycleScreen> {
     final l = AppLocalizations.of(context),
         vm = context.watch<CyclesViewModel>();
     final r = vm.record, p = vm.page;
-    String date(String? value) => value == null
-        ? l.notRecorded
-        : DateFormat.yMMMd(l.localeName).format(DateTime.parse(value));
-    Widget row(String label, String value) =>
-        ListTile(title: Text(label), subtitle: Text(value));
+
     final children = <Widget>[
-      FarmFeedback(busy: vm.busy, error: vm.error, retry: reload),
+      if (widget.id == null)
+        FarmFeedback(busy: vm.busy, error: vm.error, retry: reload)
+      else if (vm.error != null)
+        FarmNotice(
+          requestError(l, vm.error!),
+          icon: Icons.cloud_off_outlined,
+          action: l.retry,
+          onAction: reload,
+        )
+      else if (vm.busy)
+        const LinearProgressIndicator(),
     ];
     if (widget.id == null && p != null) {
       if (!widget.readOnly && !p.parentArchived) {
@@ -146,60 +155,60 @@ class _CycleScreenState extends State<CycleScreen> {
         );
       }
     } else if (r != null) {
-      children.addAll([
-        row(l.planStatus, cycleStatus(l, r.status)),
-        row(l.varietyName, r.variety ?? l.notRecorded),
-        row(l.seasonName, r.season ?? l.notRecorded),
-        row(l.sowingDateLabel, date(r.sowingDate)),
-        row(l.expectedDate, date(r.expectedDate)),
-        row(
-          l.expectedQuantity,
-          r.quantity == null
-              ? l.notRecorded
-              : '${r.quantity} ${r.unit == 'kg' ? l.unitKg : l.unitMaund}',
-        ),
-        row(l.planBudget, r.budget ?? l.notRecorded),
-        Text(l.noRecorded),
-        OutlinedButton(
-          onPressed: () => open(
-            '${widget.path}/${r.id}/calendar${widget.readOnly || r.parentArchived || r.status == 'archived' || r.status == 'completed' ? '?readonly=1' : ''}',
-          ),
-          child: Text(l.calendarTitle),
-        ),
-      ]);
-      if (!widget.readOnly && !r.parentArchived) {
-        if (r.status != 'completed' && r.status != 'archived') {
-          children.add(
-            OutlinedButton(
-              onPressed: vm.busy
-                  ? null
-                  : () => open('${widget.path}/${r.id}/edit'),
-              child: Text(l.editCycle),
-            ),
-          );
-        }
-        final (action, label) = switch (r.status) {
-          'planned' => ('start', l.startGrowing),
-          'growing' => ('harvest-complete', l.finishHarvest),
-          'completed' => ('archive', l.farmArchive),
-          _ => ('', ''),
-        };
-        if (action.isNotEmpty) {
-          children.add(
-            FilledButton(
-              onPressed: vm.busy ? null : () => change(action, label),
-              child: Text(label),
-            ),
-          );
-        }
+      children.add(
+        FarmReveal(child: CropOverview(r, key: ValueKey((r.id, r.status)))),
+      );
+    }
+    final actions = <String, String>{};
+    if (r != null && !widget.readOnly && !r.parentArchived) {
+      if (r.status != 'completed' && r.status != 'archived') {
+        actions['edit'] = l.editCycle;
+      }
+      switch (r.status) {
+        case 'planned':
+          actions['start'] = l.startGrowing;
+        case 'growing':
+          actions['harvest-complete'] = l.finishHarvest;
+        case 'completed':
+          actions['archive'] = l.farmArchive;
       }
     }
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          r == null ? l.cycleHistory : cropLabel(l, r.crop ?? l.cycleHistory),
-        ),
-      ),
+    final screen = Scaffold(
+      appBar: widget.id == null
+          ? AppBar(title: Text(l.cycleHistory))
+          : farmBar(
+              context,
+              l.cropOverview,
+              actions: [
+                if (actions.isNotEmpty)
+                  PopupMenuButton<String>(
+                    enabled: !vm.busy,
+                    onSelected: (key) {
+                      if (key == 'edit') {
+                        open('${widget.path}/${r!.id}/edit');
+                      } else {
+                        change(key, actions[key]!);
+                      }
+                    },
+                    itemBuilder: (_) => [
+                      for (final action in actions.entries)
+                        PopupMenuItem(
+                          value: action.key,
+                          child: Text(action.value),
+                        ),
+                    ],
+                  ),
+              ],
+            ),
+      bottomNavigationBar: r == null
+          ? null
+          : FarmPrimaryAction(
+              l.calendarTitle,
+              icon: Icons.calendar_today_outlined,
+              onPressed: () => open(
+                '${widget.path}/${r.id}/calendar${widget.readOnly || r.parentArchived || r.status == 'archived' || r.status == 'completed' ? '?readonly=1' : ''}',
+              ),
+            ),
       body: SafeArea(
         child: ListView.separated(
           padding: const EdgeInsets.all(16),
@@ -209,5 +218,6 @@ class _CycleScreenState extends State<CycleScreen> {
         ),
       ),
     );
+    return widget.id == null ? screen : FarmDesign(child: screen);
   }
 }

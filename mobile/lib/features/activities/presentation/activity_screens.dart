@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../../core/ui/farm_design.dart';
+import 'agenda_widgets.dart';
 import '../../auth/presentation/form_elements.dart';
 import '../../farms/presentation/farm_screens.dart';
 import '../data/reminder_coordinator.dart';
@@ -113,103 +115,119 @@ class _CalendarState extends State<ActivityCalendar> {
     final vm = c.watch<ActivitiesViewModel>(),
         l = AppLocalizations.of(c),
         p = vm.page;
-    return Scaffold(
-      appBar: AppBar(title: Text(l.calendarTitle)),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            FarmFeedback(busy: vm.busy, error: vm.error, retry: reload),
-            const ReminderFeedback(),
-            if (widget.createPath != null)
-              FilledButton.icon(
+    final days = <String, List<CropActivity>>{};
+    for (final item in p?.items ?? <CropActivity>[]) {
+      (days[item.date] ??= []).add(item);
+    }
+    final agenda = <Widget>[];
+    if (vm.error != null) {
+      agenda.add(
+        FarmNotice(
+          requestError(l, vm.error!),
+          icon: Icons.cloud_off_outlined,
+          action: l.retry,
+          onAction: reload,
+        ),
+      );
+    } else if (vm.busy || p == null) {
+      agenda.add(
+        Semantics(label: l.connecting, child: const LinearProgressIndicator()),
+      );
+    } else if (days.isEmpty) {
+      agenda.add(
+        FarmNotice(l.activityEmpty, icon: Icons.event_available_outlined),
+      );
+    } else {
+      for (final day in days.keys) {
+        agenda.add(
+          Padding(
+            padding: const EdgeInsetsDirectional.only(top: 8, bottom: 4),
+            child: Text(
+              (l.localeName == 'en'
+                      ? DateFormat('d MMMM', 'en')
+                      : DateFormat.MMMMd(l.localeName))
+                  .format(DateTime.parse(day)),
+              style: Theme.of(c).textTheme.titleMedium,
+            ),
+          ),
+        );
+        for (final a in days[day]!) {
+          agenda.add(
+            Padding(
+              padding: const EdgeInsets.only(top: 4, bottom: 4),
+              child: AgendaEntry(a, open: () => open('/activities/${a.id}')),
+            ),
+          );
+        }
+      }
+    }
+    return FarmDesign(
+      child: Scaffold(
+        appBar: farmBar(c, l.calendarTitle),
+        bottomNavigationBar: widget.createPath == null
+            ? null
+            : FarmPrimaryAction(
+                l.scheduleActivity,
+                icon: Icons.add,
                 onPressed: vm.busy ? null : () => open(widget.createPath!),
-                icon: const Icon(Icons.add),
-                label: Text(l.scheduleActivity),
               ),
-            ListTile(
-              leading: const Icon(Icons.calendar_month),
-              title: Text(l.plannedDate),
-              subtitle: Text(
-                vm.date == null ? l.anyDate : localizedDay(l, vm.date!),
-              ),
-              onTap: vm.busy
-                  ? null
-                  : () async {
-                      final date = await pickActivityDate(c, vm.date);
-                      if (date != null && mounted) {
-                        vm.date = date;
-                        await reload();
-                      }
-                    },
-              trailing: vm.date == null
-                  ? null
-                  : IconButton(
-                      tooltip: l.anyDate,
-                      icon: const Icon(Icons.clear),
-                      onPressed: vm.busy
-                          ? null
-                          : () {
-                              vm.date = null;
-                              reload();
-                            },
-                    ),
+        body: SafeArea(
+          child: ListView(
+            padding: EdgeInsets.symmetric(
+              horizontal: MediaQuery.sizeOf(c).width < 376 ? 12 : 20,
+              vertical: 4,
             ),
-            DropdownButtonFormField<String>(
-              initialValue: vm.status,
-              decoration: InputDecoration(labelText: l.activityStatusLabel),
-              items: [
-                DropdownMenuItem(value: null, child: Text(l.anyStatus)),
-                for (final k in [
-                  'scheduled',
-                  'postponed',
-                  'completed',
-                  'cancelled',
-                  'overdue',
-                ])
-                  DropdownMenuItem(value: k, child: Text(activityLabel(l, k))),
-              ],
-              onChanged: vm.busy
-                  ? null
-                  : (s) {
-                      vm.status = s;
-                      reload();
-                    },
-            ),
-            if (p != null && p.items.isEmpty)
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Text(l.activityEmpty),
+            children: [
+              const ReminderFeedback(),
+              AgendaFilters(
+                markedDays: vm.error == null && !vm.busy
+                    ? days.keys.toSet()
+                    : {},
+                date: vm.date,
+                status: vm.status,
+                enabled: !vm.busy,
+                onDate: (day) {
+                  vm.date = day;
+                  reload();
+                },
+                onStatus: (status) {
+                  vm.status = status;
+                  reload();
+                },
               ),
-            if (p != null)
-              for (final a in p.items)
-                Card(
-                  child: ListTile(
-                    title: Text(activityLabel(l, a.type)),
-                    subtitle: Text(
-                      '${localizedDay(l, a.date)} · ${activityLabel(l, a.status)}${a.overdue ? ' · ${l.overdueLabel}' : ''}',
-                    ),
-                    onTap: () => open('/activities/${a.id}'),
-                  ),
+              const SizedBox(height: 12),
+              FarmReveal(
+                child: Column(
+                  key: ValueKey((
+                    vm.busy,
+                    vm.error?.code,
+                    vm.date,
+                    vm.status,
+                    p?.page,
+                  )),
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: agenda,
                 ),
-            if (p != null && p.last > 1)
-              Wrap(
-                children: [
-                  TextButton(
-                    onPressed: !vm.busy && p.page > 1
-                        ? () => reload(p.page - 1)
-                        : null,
-                    child: Text(l.prevPageLabel),
-                  ),
-                  TextButton(
-                    onPressed: !vm.busy && p.page < p.last
-                        ? () => reload(p.page + 1)
-                        : null,
-                    child: Text(l.nextPageLabel),
-                  ),
-                ],
               ),
-          ],
+              if (p != null && p.last > 1 && vm.error == null)
+                Wrap(
+                  children: [
+                    TextButton(
+                      onPressed: !vm.busy && p.page > 1
+                          ? () => reload(p.page - 1)
+                          : null,
+                      child: Text(l.prevPageLabel),
+                    ),
+                    TextButton(
+                      onPressed: !vm.busy && p.page < p.last
+                          ? () => reload(p.page + 1)
+                          : null,
+                      child: Text(l.nextPageLabel),
+                    ),
+                  ],
+                ),
+            ],
+          ),
         ),
       ),
     );

@@ -80,8 +80,8 @@ void main() {
         await t.pumpAndSettle();
         final l = AppLocalizations.of(t.element(find.byType(CycleScreen)));
         expect(find.text(l.notRecorded), findsWidgets);
-        await t.scrollUntilVisible(find.text(l.planBudget), 180);
-        expect(find.text('15000.10'), findsOneWidget);
+        await t.scrollUntilVisible(find.text(l.budgetHeading), 180);
+        expect(find.textContaining('15,000.10'), findsOneWidget);
         expect(find.textContaining('2.000025'), findsOneWidget);
       },
     );

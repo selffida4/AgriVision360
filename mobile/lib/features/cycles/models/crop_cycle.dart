@@ -10,6 +10,7 @@ class CropCycle {
     this.sowingDate,
     this.expectedDate,
     this.quantity,
+    this.expectedKg,
     this.unit,
     this.budget,
   });
@@ -23,6 +24,7 @@ class CropCycle {
       sowingDate,
       expectedDate,
       quantity,
+      expectedKg,
       unit,
       budget;
 }

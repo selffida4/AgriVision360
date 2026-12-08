@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../core/ui/farm_design.dart';
 import '../features/auth/data/auth_repository.dart';
 import '../features/auth/models/account.dart';
 import '../features/auth/presentation/account_screen.dart';
@@ -55,7 +56,8 @@ GoRouter createRouter(SessionController session) => GoRouter(
   routes: [
     GoRoute(
       path: '/activities',
-      builder: (_, _) => _activityView(const ActivityCalendar()),
+      pageBuilder: (c, s) =>
+          _farmPage(c, s, _activityView(const ActivityCalendar())),
     ),
     GoRoute(
       path: '/activities/:activity',
@@ -74,17 +76,22 @@ GoRouter createRouter(SessionController session) => GoRouter(
       GoRoute(
         path:
             '/farm/:farmId/fields/:fieldId/cycles/:cycleId/calendar${create ? '/new' : ''}',
-        builder: (c, s) {
+        pageBuilder: (c, s) {
           final f = int.tryParse(s.pathParameters['farmId']!),
               p = int.tryParse(s.pathParameters['fieldId']!),
               id = int.tryParse(s.pathParameters['cycleId']!);
           if (f == null || p == null || id == null) {
-            return Scaffold(
-              body: Center(child: Text(AppLocalizations.of(c).checkFarmValue)),
+            return MaterialPage(
+              key: s.pageKey,
+              child: Scaffold(
+                body: Center(
+                  child: Text(AppLocalizations.of(c).checkFarmValue),
+                ),
+              ),
             );
           }
           final path = '/farm/$f/fields/$p/cycles/$id/calendar/new';
-          return _activityView(
+          final child = _activityView(
             create
                 ? ActivityScreen(farm: f, field: p, cycle: id)
                 : ActivityCalendar(
@@ -94,25 +101,31 @@ GoRouter createRouter(SessionController session) => GoRouter(
                         : path,
                   ),
           );
+          return create
+              ? MaterialPage(key: s.pageKey, child: child)
+              : _farmPage(c, s, child);
         },
       ),
     for (final suffix in ['', '/new', '/:cycleId/edit', '/:cycleId'])
       GoRoute(
         path: '/farm/:farmId/fields/:fieldId/cycles$suffix',
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final f = int.tryParse(state.pathParameters['farmId']!);
           final p = int.tryParse(state.pathParameters['fieldId']!);
           final raw = state.pathParameters['cycleId'],
               id = int.tryParse(raw ?? '');
           if (f == null || p == null || (raw != null && id == null)) {
-            return Scaffold(
-              body: Center(
-                child: Text(AppLocalizations.of(context).checkFarmValue),
+            return MaterialPage(
+              key: state.pageKey,
+              child: Scaffold(
+                body: Center(
+                  child: Text(AppLocalizations.of(context).checkFarmValue),
+                ),
               ),
             );
           }
           final path = '/farm/$f/fields/$p/cycles';
-          return ChangeNotifierProvider(
+          final child = ChangeNotifierProvider(
             create: (c) => CyclesViewModel(
               CyclesRepository(c.read<ApiClient>(), f, p),
               c.read<SessionController>().handleProtectedFailure,
@@ -125,6 +138,9 @@ GoRouter createRouter(SessionController session) => GoRouter(
                     readOnly: state.uri.queryParameters['readonly'] == '1',
                   ),
           );
+          return suffix == '/:cycleId'
+              ? _farmPage(context, state, child)
+              : MaterialPage(key: state.pageKey, child: child);
         },
       ),
     GoRoute(path: '/session', builder: (_, _) => const _SessionScreen()),
@@ -192,6 +208,20 @@ GoRouter createRouter(SessionController session) => GoRouter(
     ),
   ],
 );
+
+Page<void> _farmPage(BuildContext context, GoRouterState state, Widget child) {
+  final duration = FarmMotion.duration(context, FarmMotion.page);
+  return CustomTransitionPage<void>(
+    key: state.pageKey,
+    child: child,
+    transitionDuration: duration,
+    reverseTransitionDuration: duration,
+    transitionsBuilder: (c, animation, secondary, child) => FadeTransition(
+      opacity: animation.drive(CurveTween(curve: FarmMotion.curve)),
+      child: child,
+    ),
+  );
+}
 
 Widget _farmRoute(GoRouterState state, Widget Function(int, int?) build) {
   final farmId = int.tryParse(state.pathParameters['farmId'] ?? '');

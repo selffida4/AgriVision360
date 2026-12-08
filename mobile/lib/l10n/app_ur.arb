@@ -1,4 +1,13 @@
 {
+  "hasActivities": "اس تاریخ کو سرگرمیاں درج ہیں",
+  "expectedHarvestLabel": "متوقع پیداوار",
+  "budgetHeading": "منصوبہ بند بجٹ",
+  "expensesUnavailable": "اخراجات کا ریکارڈ ابھی دستیاب نہیں",
+  "seasonCaption": "موسم · {season}",
+  "originalEntry": "درج شدہ مقدار · {value}",
+  "cropOverview": "فصل کی تفصیل",
+  "cropDetails": "فصل کی معلومات",
+  "rupeePrefix": "روپے",
   "activityStatusLabel": "سرگرمی کی حالت",
   "calendarTitle": "سرگرمیوں کا کیلنڈر",
   "scheduleActivity": "سرگرمی طے کریں",
