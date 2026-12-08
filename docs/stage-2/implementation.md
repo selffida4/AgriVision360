@@ -65,7 +65,12 @@ Testing paused at the owner's request. The connected Android 12 Vivo 1907_19 ran
 | Permission denial and recovery | Turned off notifications for the test app in the Vivo settings. The activity editor displayed the Urdu permission explanation and saved a changed description while permission was off. Restored notifications in the same settings and verified the switch was on and Android again listed the exact planting alarm. |
 | Duplicate delivery on foreground sync | Opened a same-day Urdu reminder from the notification shade, then backgrounded and reopened the app. Android listed zero active test-app notifications after reconciliation. |
 
-At the last alarm check Android listed the 9 December 08:00 planting alarm. Timed delivery and the owner's visual acceptance remain pending. Notification settings were restored. The additional “Other” activity for 8 December is a disposable same-day test record.
+Completed the disposable “Other” activity after checking permission recovery. In English, filtering the calendar by Scheduled and 9 December returned only Planting. Restored the Farmer's Urdu language setting. Android then listed one exact alarm for 9 December at 08:00, and the app's local reminder store contained only the undelivered Urdu planting reminder. Timed delivery and the owner's visual acceptance remain pending.
+
+| Handset screenshots for owner review | English | Urdu |
+|---|---|---|
+| Crop cycle, quantity and budget | [English crop detail](vivo-cycle-en.png) | [Urdu crop detail](vivo-cycle-ur.png) |
+| Activity calendar, planned dates and statuses | [English calendar](vivo-calendar-en.png) | [Urdu calendar](vivo-calendar-ur.png) |
 
 The first local commit captures Stage 1 and Increment A together on feature/stage-2-farm-management. No original Stage 1-only snapshot was found. The owner approved a local repository with no remote.
 
