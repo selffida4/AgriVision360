@@ -95,6 +95,12 @@ abstract class AppLocalizations {
     Locale('ur'),
   ];
 
+  /// No description provided for @resetFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset filters'**
+  String get resetFilters;
+
   /// No description provided for @hasActivities.
   ///
   /// In en, this message translates to:

@@ -131,7 +131,7 @@ GoRouter createRouter(SessionController session) => GoRouter(
               c.read<SessionController>().handleProtectedFailure,
             ),
             child: suffix.endsWith('/edit') || suffix == '/new'
-                ? CycleEditor(id: id)
+                ? FarmDesign(child: CycleEditor(id: id))
                 : CycleScreen(
                     path: path,
                     id: id,
@@ -246,7 +246,7 @@ Widget _activityView(Widget screen) => ChangeNotifierProvider(
     c.read<ReminderCoordinator>(),
     c.read<SessionController>().handleProtectedFailure,
   ),
-  child: screen,
+  child: FarmDesign(child: screen),
 );
 
 Widget _farmView(Widget screen) => ChangeNotifierProvider(
@@ -254,7 +254,7 @@ Widget _farmView(Widget screen) => ChangeNotifierProvider(
     context.read<FarmsRepository>(),
     context.read<SessionController>().handleProtectedFailure,
   ),
-  child: screen,
+  child: FarmDesign(child: screen),
 );
 
 Widget _form(Widget child) => ChangeNotifierProvider<FormViewModel>(

@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Api;
 use App\Http\Requests\CyclePlanRequest;
 use App\Http\Resources\CycleResource;
 use App\Models\Farm;
+use App\Models\Field;
+use App\Models\CropCycle;
 use App\Services\CropPlanning;
 use App\Services\FarmHierarchy;
 use Illuminate\Http\Request;
@@ -26,6 +28,13 @@ class CycleController
         $parent = $farm->fields()->findOrFail($field);
 
         $record = $parent->cycles()->findOrFail($cycle);
+        return $this->detail($record, $farm, $parent);
+    }
+
+    private function detail(CropCycle $record, Farm $farm, Field $parent): CycleResource
+    {
+        $record->farm_name = $farm->name;
+        $record->field_name = $parent->name;
         $record->parent_archived = $farm->archived_at !== null || $parent->archived_at !== null;
         return new CycleResource($record);
     }
@@ -43,7 +52,7 @@ class CycleController
             $record->harvesting_complete = $harvest;
             $record->save();
 
-            return new CycleResource($record);
+            return $this->detail($record, $locked, $parent);
         });
     }
 
@@ -58,7 +67,7 @@ class CycleController
             }
             $record->forceFill($plan)->save();
 
-            return (new CycleResource($record->refresh()))->response()->setStatusCode($cycle === null ? 201 : 200);
+            return ($this->detail($record->refresh(), $locked, $parent))->response()->setStatusCode($cycle === null ? 201 : 200);
         });
     }
 
@@ -72,7 +81,7 @@ class CycleController
             $record->status = 'archived';
             $record->save();
 
-            return new CycleResource($record);
+            return $this->detail($record, $locked, $parent);
         });
     }
 }

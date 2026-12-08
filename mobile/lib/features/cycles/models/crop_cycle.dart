@@ -11,10 +11,15 @@ class CropCycle {
     this.expectedDate,
     this.quantity,
     this.expectedKg,
+    this.farmName,
+    this.fieldName,
+    this.allowedActions = const [],
     this.unit,
     this.budget,
   });
   final int id;
+  final List<String> allowedActions;
+  final String? farmName, fieldName;
   final String status;
   final bool harvestingComplete;
   final bool parentArchived;

@@ -111,6 +111,8 @@ class CropOverview extends StatelessWidget {
                 r.season == null ? l.notRecorded : l.seasonCaption(r.season!),
                 style: white,
               ),
+              if (r.farmName != null && r.fieldName != null)
+                Text('${r.farmName} · ${r.fieldName}', style: white),
               const Divider(height: 20, color: FieldPalette.leaf),
               Text(l.expectedHarvestLabel, style: white),
               Text(

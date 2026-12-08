@@ -102,9 +102,9 @@ class _CalendarState extends State<ActivityCalendar> {
     });
   }
 
-  Future<bool> reload([int page = 1]) => context
+  Future<bool> reload([int page = 1, bool syncReminders = true]) => context
       .read<ActivitiesViewModel>()
-      .list(cycle: widget.cycle, number: page);
+      .list(cycle: widget.cycle, number: page, syncReminders: syncReminders);
   Future<void> open(String path) async {
     await context.push(path);
     if (mounted) await reload();
@@ -129,15 +129,34 @@ class _CalendarState extends State<ActivityCalendar> {
           onAction: reload,
         ),
       );
-    } else if (vm.busy || p == null) {
+    } else if ((vm.busy && !vm.refreshingConfirmedPage) || p == null) {
       agenda.add(
-        Semantics(label: l.connecting, child: const LinearProgressIndicator()),
+        Semantics(
+          label: l.calendarTitle,
+          child: const Column(
+            children: [
+              LinearProgressIndicator(),
+              SizedBox(height: 8),
+              FarmPanel(child: SizedBox(height: 40, width: double.infinity)),
+            ],
+          ),
+        ),
       );
     } else if (days.isEmpty) {
       agenda.add(
-        FarmNotice(l.activityEmpty, icon: Icons.event_available_outlined),
+        FarmNotice(
+          l.activityEmpty,
+          icon: Icons.event_available_outlined,
+          action: vm.date != null || vm.status != null ? l.resetFilters : null,
+          onAction: () {
+            vm.date = null;
+            vm.status = null;
+            reload(1, false);
+          },
+        ),
       );
     } else {
+      if (vm.busy) agenda.add(const LinearProgressIndicator());
       for (final day in days.keys) {
         agenda.add(
           Padding(
@@ -180,19 +199,17 @@ class _CalendarState extends State<ActivityCalendar> {
             children: [
               const ReminderFeedback(),
               AgendaFilters(
-                markedDays: vm.error == null && !vm.busy
-                    ? days.keys.toSet()
-                    : {},
+                markedDays: vm.error == null ? vm.markedDays : {},
                 date: vm.date,
                 status: vm.status,
-                enabled: !vm.busy,
+                enabled: true,
                 onDate: (day) {
                   vm.date = day;
-                  reload();
+                  reload(1, false);
                 },
                 onStatus: (status) {
                   vm.status = status;
-                  reload();
+                  reload(1, false);
                 },
               ),
               const SizedBox(height: 12),
@@ -410,7 +427,7 @@ class _ActivityState extends State<ActivityScreen> {
               ),
               TextFormField(
                 controller: description,
-                enabled: !vm.busy,
+                enabled: true,
                 maxLines: 3,
                 decoration: InputDecoration(
                   labelText: l.activityDescription,

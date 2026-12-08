@@ -62,6 +62,10 @@ class CyclesRepository {
     expectedDate: data['expected_harvest_date'] as String?,
     quantity: data['expected_quantity'] as String?,
     expectedKg: data['expected_kg'] as String?,
+    farmName: data['farm_name'] as String?,
+    fieldName: data['field_name'] as String?,
+    allowedActions:
+        (data['allowed_actions'] as List?)?.cast<String>() ?? const [],
     unit: data['quantity_unit'] as String?,
     budget: data['budget_pkr'] as String?,
   );

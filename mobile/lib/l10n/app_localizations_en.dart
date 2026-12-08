@@ -10,6 +10,9 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get resetFilters => 'Reset filters';
+
+  @override
   String get hasActivities => 'Activities on this date';
 
   @override

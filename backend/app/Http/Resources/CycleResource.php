@@ -14,6 +14,15 @@ class CycleResource extends JsonResource
                 'expected_harvest_date', 'expected_quantity', 'quantity_unit', 'expected_kg', 'budget_pkr', 'status']),
             'harvesting_complete' => (bool) $this->harvesting_complete,
             'parent_archived' => (bool) $this->parent_archived,
+            'farm_name' => $this->whenHas('farm_name'),
+            'field_name' => $this->whenHas('field_name'),
+            'allowed_actions' => $this->when(isset($this->farm_name), fn () => $this->parent_archived ? [] : match ($this->status) {
+                'planned' => ['edit', 'start'],
+                'growing' => ['edit', 'harvest-complete'],
+                'harvested' => ['edit'],
+                'completed' => ['archive'],
+                default => [],
+            }),
         ];
     }
 }

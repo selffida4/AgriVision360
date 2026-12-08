@@ -161,16 +161,14 @@ class _CycleScreenState extends State<CycleScreen> {
     }
     final actions = <String, String>{};
     if (r != null && !widget.readOnly && !r.parentArchived) {
-      if (r.status != 'completed' && r.status != 'archived') {
-        actions['edit'] = l.editCycle;
-      }
-      switch (r.status) {
-        case 'planned':
-          actions['start'] = l.startGrowing;
-        case 'growing':
-          actions['harvest-complete'] = l.finishHarvest;
-        case 'completed':
-          actions['archive'] = l.farmArchive;
+      final labels = {
+        'edit': l.editCycle,
+        'start': l.startGrowing,
+        'harvest-complete': l.finishHarvest,
+        'archive': l.farmArchive,
+      };
+      for (final key in r.allowedActions) {
+        if (labels.containsKey(key)) actions[key] = labels[key]!;
       }
     }
     final screen = Scaffold(

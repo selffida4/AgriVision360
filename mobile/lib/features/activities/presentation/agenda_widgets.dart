@@ -38,6 +38,8 @@ class AgendaFilters extends StatelessWidget {
       focus.day - focus.weekday + 1,
     );
     final current = DateTime.now().toIso8601String().split('T').first;
+    final end = DateTime(start.year, start.month, start.day + 6);
+    final month = DateFormat.yMMMM(lang);
     Future<void> pick() async {
       final day = await pickActivityDate(c, date);
       if (day != null && c.mounted) onDate(day);
@@ -50,7 +52,9 @@ class AgendaFilters extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                DateFormat.yMMMM(lang).format(focus),
+                start.month == end.month
+                    ? month.format(start)
+                    : '${month.format(start)} – ${month.format(end)}',
                 style: Theme.of(c).textTheme.titleLarge
                     ?.copyWith(color: FieldPalette.ink),
               ),
@@ -139,14 +143,15 @@ class AgendaFilters extends StatelessWidget {
                                           ),
                                           alignment: Alignment.center,
                                           decoration: BoxDecoration(
-                                            color: highlighted
+                                            color: selected
                                                 ? FieldPalette.wash
                                                 : Colors.transparent,
                                             borderRadius: BorderRadius.circular(
                                               10,
                                             ),
                                             border: Border.all(
-                                              color: highlighted
+                                              color:
+                                                  highlighted || current == iso
                                                   ? FieldPalette.action
                                                   : Colors.transparent,
                                             ),

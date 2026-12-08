@@ -34,7 +34,6 @@ void main() {
         final requests = <Uri>[];
         final now = DateTime.now();
         final today = DateTime(now.year, now.month, now.day);
-        final filteredDay = today.toIso8601String().split('T').first;
         final records = [
           for (final (index, type, status, offset) in [
             (1, 'irrigation', 'scheduled', 0),
@@ -189,11 +188,10 @@ void main() {
           await t.pumpAndSettle();
           await t.tap(find.text('${today.day}').first);
           await t.pumpAndSettle();
+          expect(find.text(l.typePlant), findsNothing);
           expect(
-            requests
-                .lastWhere((u) => u.path.endsWith('/activities'))
-                .queryParameters['date'],
-            filteredDay,
+            requests.where((u) => u.path.endsWith('/activities')).length,
+            1,
           );
           await t.tap(find.text(l.anyDate));
           await t.pumpAndSettle();

@@ -10,6 +10,9 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
+  String get resetFilters => 'فلٹر ہٹائیں';
+
+  @override
   String get hasActivities => 'اس تاریخ کو سرگرمیاں درج ہیں';
 
   @override
