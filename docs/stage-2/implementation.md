@@ -51,8 +51,21 @@ Testing paused at the owner's request. The connected Android 12 Vivo 1907_19 ran
 **Resume here.** With owner approval the Vivo has one test reminder scheduled for **9 December 2026 at 08:00 Vivo local time** for **Planting (بوائی)**, activity 2. Android showed the exact trigger and the app's reminder store contained only that activity. Irrigation (activity 1) is cancelled. Pest management (activity 3) is completed. The phone was last on the completed pest-management detail. Keep the Farmer signed in, leave notifications enabled, and avoid force-stopping or reinstalling the app before the observation. USB can be disconnected.
 
 1. Record whether one planting notification arrived, its time, and whether either cancelled or completed activity produced another notification. Ask for the owner's observation if the handset was disconnected. A pending alarm alone establishes scheduling. If the result is unknown, leave overnight delivery unverified.
-2. Reconnect the Vivo when testing resumes. Continue outstanding checks in the handset checklists below, including denied permissions, repeat refresh without duplicate delivery, crop lifecycle transitions, and farm deletion/archive confirmations using a separate disposable farm. Preserve the overnight fixture.
+2. The resumed 8 December run below covers notification denial, foreground reconciliation, crop lifecycle transitions and farm deletion/archive confirmations. Preserve the overnight fixture.
 3. Obtain the owner's English and Urdu visual review and update the acceptance table. Stage 2 remains open.
+
+### Resumed Vivo run · 8 December, afternoon
+
+| On-device check | Observed result |
+|---|---|
+| Recovery of the planting reminder | On reconnection Android reported the app as stopped. Its local planting record still existed, but no pending app alarm appeared. Opening the app restored the exact alarm for 9 December at 08:00. The cause of the stopped state was not established. |
+| Crop lifecycle | In Urdu the Farmer confirmed planned → growing → harvested with no recorded harvest. The detail showed harvested with the original quantity, unit and budget. [Handset screenshot](vivo-cycle-ur.png). |
+| Permanent farm deletion | Created a disposable farm with a 2.250000-acre field. The Urdu dialog named the farm, counted one affected field and warned of permanent deletion. Cancelling preserved both. Confirming removed the disposable farm from My Farm. The original Vivo Farm remained. |
+| Archiving | Archived a second disposable farm. Its detail reopened with a read-only explanation and no edit or add-field control. |
+| Permission denial and recovery | Turned off notifications for the test app in the Vivo settings. The activity editor displayed the Urdu permission explanation and saved a changed description while permission was off. Restored notifications in the same settings and verified the switch was on and Android again listed the exact planting alarm. |
+| Duplicate delivery on foreground sync | Opened a same-day Urdu reminder from the notification shade, then backgrounded and reopened the app. Android listed zero active test-app notifications after reconciliation. |
+
+At the last alarm check Android listed the 9 December 08:00 planting alarm. Timed delivery and the owner's visual acceptance remain pending. Notification settings were restored. The additional “Other” activity for 8 December is a disposable same-day test record.
 
 The first local commit captures Stage 1 and Increment A together on feature/stage-2-farm-management. No original Stage 1-only snapshot was found. The owner approved a local repository with no remote.
 
