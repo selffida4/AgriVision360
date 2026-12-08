@@ -5,7 +5,9 @@ namespace Tests\Feature;
 use App\Models\Expense;
 use App\Models\Farm;
 use App\Models\User;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
@@ -59,6 +61,130 @@ class ExpenseTest extends TestCase
         $this->assertDatabaseCount('expenses', 4);
         $this->assertDatabaseCount('record_corrections', 1);
         $this->getJson($this->url)->assertJsonPath('budget.overrun_pkr', '1000.10')->assertJsonPath('budget.remaining_pkr', '-1000.10')->assertJsonPath('budget.spent_pkr', '201000.10');
+    }
+
+    public function test_shared_estimate_respects_both_crop_budgets_and_atomic_caps(): void
+    {
+        $peer = $this->field->cycles()->create();
+        $peer->forceFill(['budget_pkr' => '10000.00'])->save();
+        $peerUrl = str_replace('/cycles/'.$this->cycle->id.'/', '/cycles/'.$peer->id.'/', $this->url);
+        $id = $this->createExpense(['amount_pkr' => '15000', 'status' => 'estimated', 'is_shared' => true, 'category' => 'other', 'phase' => 'selling']);
+        $sharesUrl = $this->url.'/'.$id.'/crop-shares';
+        $rows = [['cycle_id' => $this->cycle->id, 'amount_pkr' => '9000.00'], ['cycle_id' => $peer->id, 'amount_pkr' => '4000.00']];
+        $this->putJson($sharesUrl, ['version' => 1, 'shares' => $rows])->assertOk()->assertJsonPath('data.unallocated_pkr', '2000.00');
+        $this->getJson($peerUrl)->assertJsonPath('data.0.crop_amount_pkr', '4000.00')->assertJsonPath('budget.actual_count', 0);
+        $this->getJson($this->url)->assertJsonPath('budget.spent_pkr', '0.00');
+        $confirm = $this->url.'/'.$id.'/confirm-actual';
+        $this->postJson($confirm, ['version' => 2, 'amount_pkr' => '12999.99'])->assertConflict()->assertJsonPath('code', 'share_cap');
+        $this->getJson($sharesUrl)->assertJsonPath('data.status', 'estimated')->assertJsonPath('data.version', 2);
+        $rejected = $rows;
+        $rejected[1]['amount_pkr'] = '6000.01';
+        $this->putJson($sharesUrl, ['version' => 2, 'shares' => $rejected])->assertUnprocessable()->assertJsonValidationErrors('shares.1.amount_pkr');
+        $this->putJson($sharesUrl, ['version' => 2, 'shares' => [['cycle_id' => 99999, 'amount_pkr' => '2.00']]])->assertUnprocessable()->assertJsonValidationErrors('shares.0.cycle_id');
+        $peer->forceFill(['status' => 'completed'])->save();
+        $this->postJson($confirm, ['version' => 2])->assertConflict();
+        $this->putJson($sharesUrl, ['version' => 2, 'shares' => []])->assertConflict();
+        $peer->forceFill(['status' => 'harvested'])->save();
+        $this->postJson($confirm, ['version' => 2, 'amount_pkr' => '14000'])->assertOk()->assertJsonPath('data.id', $id)
+            ->assertJsonPath('budgets.'.$peer->id.'.spent_pkr', '4000.00')->assertJsonPath('budgets.'.$this->cycle->id.'.spent_pkr', '9000.00');
+        $this->getJson($sharesUrl)->assertJsonPath('data.unallocated_pkr', '1000.00');
+        $this->postJson($confirm, ['version' => 2])->assertConflict();
+        $this->assertDatabaseCount('expenses', 1);
+        $this->assertDatabaseCount('expense_crop_shares', 2);
+        $this->putJson($sharesUrl, ['version' => 3, 'shares' => []])->assertOk()->assertJsonPath('data.unallocated_pkr', '14000.00')
+            ->assertJsonPath('budgets.'.$peer->id.'.spent_pkr', '0.00');
+        $this->getJson($peerUrl)->assertJsonCount(0, 'data');
+        $this->getJson($this->url)->assertJsonPath('budget.actual_count', 0);
+    }
+
+    public function test_converting_an_actual_direct_expense_to_shared_replaces_its_contribution(): void
+    {
+        $peer = $this->field->cycles()->create();
+        $id = $this->createExpense(['amount_pkr' => '15000']);
+        $this->getJson($this->url)->assertJsonPath('budget.spent_pkr', '15000.00');
+        $url = $this->url.'/'.$id.'/crop-shares';
+        $rows = [['cycle_id' => $this->cycle->id, 'amount_pkr' => '9000'], ['cycle_id' => $peer->id, 'amount_pkr' => '4000']];
+        $this->putJson($url, ['version' => 1, 'shares' => $rows])->assertOk()
+            ->assertJsonPath('data.allocated_pkr', '13000.00')->assertJsonPath('data.unallocated_pkr', '2000.00')
+            ->assertJsonPath('budgets.'.$this->cycle->id.'.actual_count', 1)->assertJsonPath('budgets.'.$peer->id.'.spent_pkr', '4000.00');
+        $this->putJson($url, ['version' => 1, 'shares' => []])->assertConflict();
+        $this->putJson($this->url.'/'.$id, [...$this->draft, 'version' => 2, 'amount_pkr' => '1000'])->assertConflict();
+        Sanctum::actingAs(User::create(['name' => 'Other', 'phone' => '03000000421', 'role' => User::FARMER, 'password' => 'fixture', 'account_status' => 'active']));
+        $this->getJson($url)->assertForbidden();
+        $this->putJson($url, ['version' => 2, 'shares' => []])->assertForbidden();
+    }
+
+    public function test_share_replacement_and_audit_roll_back_if_expense_update_fails(): void
+    {
+        $id = $this->createExpense(['amount_pkr' => '100.00']);
+        $url = "$this->url/$id/crop-shares";
+        $original = [['cycle_id' => $this->cycle->id, 'amount_pkr' => '40.00']];
+        $this->putJson($url, ['version' => 1, 'shares' => $original])->assertOk();
+        Expense::updating(function () {
+            throw new \RuntimeException('Injected transaction failure');
+        });
+        $this->putJson($url, ['version' => 2, 'shares' => []])->assertServerError();
+        $this->getJson($url)->assertJsonPath('data.version', 2)->assertJsonPath('data.allocated_pkr', '40.00');
+        $this->getJson($this->url)->assertJsonPath('budget.spent_pkr', '40.00');
+        $this->assertDatabaseCount('record_corrections', 1);
+    }
+
+    public function test_competing_confirmation_and_share_update_use_the_same_mysql_lock(): void
+    {
+        $db = DB::class;
+        $primary = $db::getDefaultConnection();
+        if ($db::connection()->getDriverName() !== 'mysql') {
+            $this->markTestSkipped('Requires two InnoDB connections.');
+        }
+        $settings = config('database.connections.'.$primary);
+        config(['database.connections.share_writer' => $settings, 'database.connections.confirm_writer' => $settings]);
+        $db::setDefaultConnection('share_writer');
+        $owner = User::create(['name' => 'QA', 'phone' => '03000000499', 'role' => User::FARMER, 'password' => 'fixture', 'account_status' => 'active']);
+        Sanctum::actingAs($owner);
+        $farm = Farm::forceCreate(['user_id' => $owner->id, 'name' => 'Allocation race', 'location' => 'Test']);
+        $field = $farm->fields()->create(['name' => 'West', 'location' => 'Test', 'area' => '1', 'area_unit' => 'acre']);
+        $cycle = $field->cycles()->create();
+        $path = "/api/v1/farms/$farm->id/fields/$field->id/cycles/$cycle->id/expenses";
+        $id = $this->postJson($path, [...$this->draft, 'amount_pkr' => '100.00', 'status' => 'estimated', 'submission_key' => 'race-expense-00001'])->assertCreated()->json('data.id');
+        $confirm = "$path/$id/confirm-actual";
+        $blocked = false;
+        try {
+            $db::connection('confirm_writer')->statement('SET SESSION innodb_lock_wait_timeout = 1');
+            Expense::updating(function () use ($db, $confirm, &$blocked) {
+                if ($blocked) {
+                    return;
+                }
+                $db::setDefaultConnection('confirm_writer');
+                try {
+                    $this->withoutExceptionHandling()->postJson($confirm, ['version' => 1, 'amount_pkr' => '40.00']);
+                } catch (QueryException $e) {
+                    $this->assertSame(1205, $e->errorInfo[1]);
+                    $blocked = true;
+                } finally {
+                    $this->withExceptionHandling();
+                    $db::setDefaultConnection('share_writer');
+                }
+            });
+            $this->putJson("$path/$id/crop-shares", ['version' => 1, 'shares' => [['cycle_id' => $cycle->id, 'amount_pkr' => '60.00']]])->assertOk();
+            $this->assertTrue($blocked);
+            $db::setDefaultConnection('confirm_writer');
+            $this->postJson($confirm, ['version' => 1])->assertConflict();
+            $this->postJson($confirm, ['version' => 2, 'amount_pkr' => '40.00'])->assertConflict();
+            $this->postJson($confirm, ['version' => 2, 'amount_pkr' => '65.00'])->assertOk();
+            $this->getJson($path)->assertJsonPath('budget.spent_pkr', '60.00')->assertJsonCount(1, 'data');
+        } finally {
+            $db::setDefaultConnection('share_writer');
+            $db::table('record_corrections')->where('actor_id', $owner->id)->delete();
+            $db::table('expense_crop_shares')->where('expense_id', $id)->delete();
+            Expense::whereKey($id)->delete();
+            $cycle->delete();
+            $field->delete();
+            $farm->delete();
+            $owner->delete();
+            $db::setDefaultConnection($primary);
+            $db::purge('share_writer');
+            $db::purge('confirm_writer');
+        }
     }
 
     public function test_estimates_only_and_exact_overrun_after_corrected_confirmation(): void

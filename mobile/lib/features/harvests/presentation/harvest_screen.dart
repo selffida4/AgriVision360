@@ -176,7 +176,7 @@ class HarvestSummary extends StatelessWidget {
     return FarmPanel(
       highlight: true,
       child: DefaultTextStyle(
-        style: const TextStyle(color: Colors.white, fontSize: 16),
+        style: theme.bodyMedium!.copyWith(color: Colors.white, fontSize: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

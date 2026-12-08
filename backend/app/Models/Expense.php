@@ -15,7 +15,7 @@ class Expense extends Model
         'loading_unloading' => 'selling', 'commission' => 'selling', 'other' => null,
     ];
 
-    protected $casts = ['amount_pkr' => 'decimal:2', 'version' => 'integer'];
+    protected $casts = ['amount_pkr' => 'decimal:2', 'crop_amount_pkr' => 'decimal:2', 'version' => 'integer', 'is_shared' => 'boolean'];
 
     protected $hidden = ['submission_key', 'submission_hash', 'created_at', 'updated_at'];
 }

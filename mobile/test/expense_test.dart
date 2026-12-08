@@ -3,10 +3,12 @@ import 'dart:convert';
 import 'package:agrivision360/core/network/api_client.dart';
 import 'package:agrivision360/features/expenses/data/expense_repository.dart';
 import 'package:agrivision360/features/expenses/presentation/expense_editor.dart';
+import 'package:agrivision360/features/expenses/presentation/crop_share_screen.dart';
 import 'package:agrivision360/features/expenses/presentation/expense_screen.dart';
 import 'package:agrivision360/features/expenses/presentation/expense_view_model.dart';
 import 'package:agrivision360/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
@@ -50,6 +52,113 @@ void main() {
     },
   };
   for (final locale in ['en', 'ur']) {
+    testWidgets(
+      '$locale M32 shows a row error, keeps the draft on conflict and retries with the refreshed version',
+      (t) async {
+        var version = 2, attempts = 0;
+        final api = ApiClient(
+          baseUrl: 'https://example.test/api/v1',
+          token: () => 'fixture',
+          client: MockClient((request) async {
+            if (request.url.path.endsWith('/options')) {
+              return http.Response(jsonEncode({'data': options}), 200);
+            }
+            if (request.method == 'GET') {
+              return http.Response(
+                jsonEncode({
+                  'data': {
+                    'amount_pkr': version == 2 ? '15000.00' : '14000.00',
+                    'allocated_pkr': '9000.00',
+                    'unallocated_pkr': version == 2 ? '6000.00' : '5000.00',
+                    'status': 'estimated',
+                    'version': version,
+                    'shares': [
+                      {'cycle_id': 7, 'amount_pkr': '9000.00'},
+                    ],
+                  },
+                }),
+                200,
+              );
+            }
+            final body = jsonDecode(request.body) as Map;
+            attempts++;
+            expect(
+              body['shares'][0]['amount_pkr'],
+              attempts == 1 ? '16000.00' : '8500.10',
+            );
+            if (attempts == 1) {
+              return http.Response(
+                '{"errors":{"shares.0.amount_pkr":["Over cap"]}}',
+                422,
+              );
+            }
+            if (attempts == 2) {
+              version = 3;
+              return http.Response('{"code":"stale_version"}', 409);
+            }
+            expect(body['version'], 3);
+            return http.Response('{"data":{}}', 200);
+          }),
+        );
+        final vm = ExpenseViewModel(
+          ExpenseRepository(api, '/expenses'),
+          (_) async {},
+        );
+        final router = GoRouter(
+          routes: [
+            GoRoute(
+              path: '/',
+              builder: (_, _) => const Scaffold(),
+              routes: [
+                GoRoute(
+                  path: 'shares',
+                  builder: (_, _) => ChangeNotifierProvider.value(
+                    value: vm,
+                    child: const CropShareScreen(id: 1),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        );
+        addTearDown(router.dispose);
+        await t.pumpWidget(
+          MaterialApp.router(
+            routerConfig: router,
+            locale: Locale(locale),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+          ),
+        );
+        router.push('/shares');
+        await t.pumpAndSettle();
+        final l = AppLocalizations.of(t.element(find.byType(CropShareScreen)));
+        expect(find.text(l.expEstimatedOne), findsOneWidget);
+        final input = find.byType(TextFormField).last;
+        Future<void> edit(String value) async {
+          await Scrollable.ensureVisible(t.element(input), alignment: 0.5);
+          await t.pumpAndSettle();
+          await t.enterText(input, value);
+        }
+
+        Future<void> save() async {
+          await t.tap(find.text(l.farmSave));
+          await t.pumpAndSettle();
+        }
+
+        await edit('16000.00');
+        await save();
+        expect(find.text(l.shareLimit), findsOneWidget);
+        await edit('8500.10');
+        await save();
+        expect(find.textContaining('14,000.00'), findsOneWidget);
+        expect(find.text('8500.10'), findsOneWidget);
+        await save();
+        expect(find.byType(CropShareScreen), findsNothing);
+        expect(attempts, 3);
+        expect(t.takeException(), isNull);
+      },
+    );
     Widget host(Widget child) {
       final api = ApiClient(
         baseUrl: 'https://example.test/api/v1',

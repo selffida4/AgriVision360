@@ -104,13 +104,52 @@ class ExpenseRepository {
     );
   }
 
+  Future<AllocationState> allocation(int id) async {
+    final r = await api.send(
+      'GET',
+      '$path/$id/crop-shares',
+      authenticated: true,
+    ) as _Json;
+    return (
+      amount: r['amount_pkr'] as String,
+      allocated: r['allocated_pkr'] as String,
+      unallocated: r['unallocated_pkr'] as String,
+      status: r['status'] as String,
+      version: r['version'] as int,
+      shares: (r['shares'] as List)
+          .cast<_Json>()
+          .map(
+            (s) => (
+              cycle: s['cycle_id'] as int,
+              amount: s['amount_pkr'] as String,
+            ),
+          )
+          .toList(),
+    );
+  }
+
+  Future<void> saveShares(int id, int version, List<CropShare> shares) async {
+    await api.send(
+      'PUT',
+      '$path/$id/crop-shares',
+      authenticated: true,
+      body: {
+        'version': version,
+        'shares': shares
+            .map((s) => {'cycle_id': s.cycle, 'amount_pkr': s.amount})
+            .toList(),
+      },
+    );
+  }
+
   Future<ExpenseRecord> detail(int id) async =>
       _read(await api.send('GET', '$path/$id', authenticated: true) as _Json);
   Future<ExpenseRecord> save(
     ExpenseInput v,
     String key,
-    ExpenseRecord? original,
-  ) async => _read(
+    ExpenseRecord? original, {
+    bool shared = false,
+  }) async => _read(
     await api.send(
       original == null ? 'POST' : 'PUT',
       original == null ? path : '$path/${original.id}',
@@ -124,6 +163,7 @@ class ExpenseRepository {
         'status': v.status,
         'activity_id': v.activity,
         'harvest_id': v.harvest,
+        if (original == null) 'is_shared': shared,
         if (original == null)
           'submission_key': key
         else

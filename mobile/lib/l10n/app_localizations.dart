@@ -95,6 +95,90 @@ abstract class AppLocalizations {
     Locale('ur'),
   ];
 
+  /// No description provided for @sharedExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared expense'**
+  String get sharedExpense;
+
+  /// No description provided for @sharedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Allocate crop shares after saving. Unallocated amounts stay outside crop budgets.'**
+  String get sharedHint;
+
+  /// No description provided for @originalExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Original expense'**
+  String get originalExpense;
+
+  /// No description provided for @savedAllocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved allocation'**
+  String get savedAllocation;
+
+  /// No description provided for @unallocated.
+  ///
+  /// In en, this message translates to:
+  /// **'Unallocated'**
+  String get unallocated;
+
+  /// No description provided for @shareGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter each crop’s share. The total may be less than or equal to the original expense.'**
+  String get shareGuidance;
+
+  /// No description provided for @emptyShares.
+  ///
+  /// In en, this message translates to:
+  /// **'No crop shares entered.'**
+  String get emptyShares;
+
+  /// No description provided for @shareReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the highlighted allocation rows.'**
+  String get shareReview;
+
+  /// No description provided for @cropShareAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop share (PKR)'**
+  String get cropShareAmount;
+
+  /// No description provided for @shareLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a positive share within the original expense limit.'**
+  String get shareLimit;
+
+  /// No description provided for @addShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Add crop share'**
+  String get addShare;
+
+  /// No description provided for @removeShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove row'**
+  String get removeShare;
+
+  /// No description provided for @noEligibleCrops.
+  ///
+  /// In en, this message translates to:
+  /// **'No eligible crop cycles.'**
+  String get noEligibleCrops;
+
+  /// No description provided for @sharesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop shares saved. Affected budgets have been updated.'**
+  String get sharesSaved;
+
   /// No description provided for @expAllocationLimit.
   ///
   /// In en, this message translates to:

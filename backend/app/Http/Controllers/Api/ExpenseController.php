@@ -9,15 +9,15 @@ use App\Models\Expense;
 use App\Models\Farm;
 use App\Models\Harvest;
 use App\Services\CropBudget;
+use App\Services\ExpenseAllocation;
 use App\Services\ExpenseLedger;
-use App\Services\FarmHierarchy;
 use App\Services\HarvestStock;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class ExpenseController
 {
-    public function __construct(private FarmHierarchy $hierarchy, private ExpenseLedger $ledger, private CropBudget $budget) {}
+    public function __construct(private ExpenseAllocation $allocation, private ExpenseLedger $ledger, private CropBudget $budget) {}
 
     public function read(Request $request, Farm $farm, int $field, int $cycle, ?int $expense = null)
     {
@@ -29,10 +29,11 @@ class ExpenseController
             return response()->json($context + ['data' => $query->findOrFail($expense)]);
         }
         $filters = $request->validate(['phase' => ['nullable', Rule::in(Expense::PHASES)]]);
+        $query = $this->budget->items($cycle);
         if (isset($filters['phase'])) {
             $query->where('phase', $filters['phase']);
         }
-        $rows = $query->orderByDesc('expense_date')->orderByDesc('id')->paginate(25);
+        $rows = $query->orderByDesc('expense_date')->orderByDesc('expenses.id')->paginate(25);
 
         return response()->json($context + ['data' => $rows->items(), 'budget' => $this->budget->summary($crop),
             'meta' => ['current_page' => $rows->currentPage(), 'last_page' => $rows->lastPage()]]);
@@ -55,11 +56,10 @@ class ExpenseController
 
     public function save(ExpenseRequest $request, Farm $farm, int $field, int $cycle, ?int $expense = null)
     {
-        return $this->hierarchy->write($request->user(), $farm, $field, function ($locked, $parent) use ($cycle, $expense, $request) {
-            $crop = $parent->cycles()->lockForUpdate()->findOrFail($cycle);
+        return $this->allocation->write($request->user(), $farm, $field, $cycle, $expense, [], function ($crop, $cycles) use ($expense, $request) {
             [$row,$created] = $this->ledger->save($request->user(), $crop, $request->validated(), $expense, $request->routeIs('mobile.expenses.confirm'));
 
-            return response()->json(['data' => $row, 'affected_cycles' => [$cycle], 'budgets' => [(string) $cycle => $this->budget->summary($crop)]], $created ? 201 : 200);
+            return response()->json(['data' => $row] + $this->allocation->summaries($cycles), $created ? 201 : 200);
         });
     }
 }

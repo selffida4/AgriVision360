@@ -6,13 +6,23 @@ use App\Models\CropCycle;
 use App\Models\Expense;
 use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\DB;
 
 class CropBudget
 {
+    public function items(int $cycle): Builder
+    {
+        return Expense::leftJoin('expense_crop_shares as s', fn ($join) => $join->on('s.expense_id', '=', 'expenses.id')->where('s.crop_cycle_id', '=', $cycle))
+            ->where(fn ($q) => $q->where('expenses.crop_cycle_id', $cycle)->orWhereNotNull('s.id'))
+            ->select('expenses.*')->selectRaw('CASE WHEN expenses.is_shared THEN COALESCE(s.amount_pkr,0.00) ELSE expenses.amount_pkr END AS crop_amount_pkr, s.id AS share_id');
+    }
+
     public function summary(CropCycle $cycle): array
     {
-        $rows = Expense::where('crop_cycle_id', $cycle->id)->where('status', 'actual')
-            ->selectRaw('phase, SUM(amount_pkr) AS amount, COUNT(*) AS entries')->groupBy('phase')->get();
+        $items = $this->items($cycle->id)->where('status', 'actual')->where(fn ($q) => $q->where('is_shared', false)->orWhereNotNull('s.id'));
+        $rows = DB::query()->fromSub($items, 'eligible')
+            ->selectRaw('phase, SUM(crop_amount_pkr) AS amount, COUNT(*) AS entries')->groupBy('phase')->get();
         $phases = array_fill_keys(Expense::PHASES, '0.00');
         $spent = BigDecimal::of('0.00');
         foreach ($rows as $row) {

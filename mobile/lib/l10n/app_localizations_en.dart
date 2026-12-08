@@ -10,6 +10,52 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get sharedExpense => 'Shared expense';
+
+  @override
+  String get sharedHint =>
+      'Allocate crop shares after saving. Unallocated amounts stay outside crop budgets.';
+
+  @override
+  String get originalExpense => 'Original expense';
+
+  @override
+  String get savedAllocation => 'Saved allocation';
+
+  @override
+  String get unallocated => 'Unallocated';
+
+  @override
+  String get shareGuidance =>
+      'Enter each crop’s share. The total may be less than or equal to the original expense.';
+
+  @override
+  String get emptyShares => 'No crop shares entered.';
+
+  @override
+  String get shareReview => 'Review the highlighted allocation rows.';
+
+  @override
+  String get cropShareAmount => 'Crop share (PKR)';
+
+  @override
+  String get shareLimit =>
+      'Enter a positive share within the original expense limit.';
+
+  @override
+  String get addShare => 'Add crop share';
+
+  @override
+  String get removeShare => 'Remove row';
+
+  @override
+  String get noEligibleCrops => 'No eligible crop cycles.';
+
+  @override
+  String get sharesSaved =>
+      'Crop shares saved. Affected budgets have been updated.';
+
+  @override
   String get expAllocationLimit =>
       'The amount is below the existing crop shares. Review the allocations.';
 

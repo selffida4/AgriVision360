@@ -25,6 +25,7 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
   int? activity, harvest;
   bool initialized = false;
   bool phaseChosen = false;
+  bool shared = false;
   @override
   void initState() {
     super.initState();
@@ -72,7 +73,7 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
       status: status!,
       activity: activity,
       harvest: harvest,
-    ));
+    ), shared: shared);
     if (!mounted) return;
     if (ok) {
       showStatus(context, l.farmSaved);
@@ -249,6 +250,18 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
                             : null,
                       ),
                       if (status == 'estimated') Text(l.expExplain),
+                      if (widget.id == null)
+                        Material(
+                          type: MaterialType.transparency,
+                          child: CheckboxListTile(
+                            contentPadding: EdgeInsets.zero,
+                            title: Text(l.sharedExpense),
+                            subtitle: Text(l.sharedHint),
+                            value: shared,
+                            onChanged: (v) =>
+                                setState(() => shared = v ?? false),
+                          ),
+                        ),
                       TextField(
                         controller: description,
                         decoration: dec(l.expDescription, 'description'),

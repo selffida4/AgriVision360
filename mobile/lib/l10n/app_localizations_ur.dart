@@ -10,6 +10,51 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
+  String get sharedExpense => 'مشترکہ خرچ';
+
+  @override
+  String get sharedHint =>
+      'محفوظ کرنے کے بعد فصلوں کے حصے درج کریں۔ غیر تقسیم شدہ رقم فصل کے بجٹ سے باہر رہے گی۔';
+
+  @override
+  String get originalExpense => 'اصل اندراج کی رقم';
+
+  @override
+  String get savedAllocation => 'محفوظ شدہ تقسیم';
+
+  @override
+  String get unallocated => 'غیر تقسیم شدہ';
+
+  @override
+  String get shareGuidance =>
+      'ہر فصل کا حصہ درج کریں۔ مجموعہ اصل خرچ کے برابر یا اس سے کم ہو سکتا ہے۔';
+
+  @override
+  String get emptyShares => 'ابھی کسی فصل کا حصہ درج نہیں کیا گیا۔';
+
+  @override
+  String get shareReview => 'نشاندہی کیے گئے حصوں کا جائزہ لیں۔';
+
+  @override
+  String get cropShareAmount => 'فصل کا حصہ (روپے)';
+
+  @override
+  String get shareLimit => 'اصل خرچ کی حد کے اندر صفر سے زیادہ حصہ درج کریں۔';
+
+  @override
+  String get addShare => 'فصل کا حصہ شامل کریں';
+
+  @override
+  String get removeShare => 'قطار ہٹائیں';
+
+  @override
+  String get noEligibleCrops => 'کوئی اہل فصل دستیاب نہیں ہے۔';
+
+  @override
+  String get sharesSaved =>
+      'فصلوں کے حصے محفوظ ہو گئے ہیں۔ متعلقہ بجٹ اپ ڈیٹ ہو گئے ہیں۔';
+
+  @override
   String get expAllocationLimit =>
       'رقم فصلوں میں پہلے سے تقسیم شدہ حصوں سے کم ہے۔ حصوں کا جائزہ لیں۔';
 

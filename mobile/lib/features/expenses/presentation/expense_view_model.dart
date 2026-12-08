@@ -34,8 +34,16 @@ class ExpenseViewModel extends ChangeNotifier {
     }
     if (id != null) original = await repo.detail(id);
   });
-  Future<bool> save(ExpenseInput input) => run(() async {
-    original = await repo.save(input, key, original);
+  AllocationState? allocation;
+  Future<bool> loadAllocation(int id) => run(() async {
+    options = await repo.options();
+    allocation = await repo.allocation(id);
+  });
+  Future<bool> saveAllocation(int id, List<CropShare> rows) => run(() async {
+    await repo.saveShares(id, allocation!.version, rows);
+  });
+  Future<bool> save(ExpenseInput input, {bool shared = false}) => run(() async {
+    original = await repo.save(input, key, original, shared: shared);
   });
   Future<bool> confirm(String amount) => run(() async {
     original = await repo.confirm(original!, amount);

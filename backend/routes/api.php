@@ -53,6 +53,8 @@ Route::middleware(['auth:sanctum', 'mobile.account'])->name('mobile.')->group(fu
                 Route::prefix('{cycle}/expenses')->whereNumber('cycle')->controller(\App\Http\Controllers\Api\ExpenseController::class)->group(function (): void {
                     Route::get('/', 'read');
                     Route::get('/options', 'options');
+                    Route::get('/{expense}/crop-shares', [\App\Http\Controllers\Api\CropShareController::class, 'show'])->whereNumber('expense');
+                    Route::put('/{expense}/crop-shares', [\App\Http\Controllers\Api\CropShareController::class, 'save'])->whereNumber('expense');
                     Route::get('/{expense}', 'read')->whereNumber('expense');
                     Route::post('/', 'save');
                     Route::put('/{expense}', 'save')->whereNumber('expense');

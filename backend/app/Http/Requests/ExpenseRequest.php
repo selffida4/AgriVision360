@@ -18,6 +18,7 @@ class ExpenseRequest extends FormRequest
         return [
             'amount_pkr' => ['required', ...$money], 'expense_date' => ['required', 'date_format:Y-m-d'],
             'category' => ['required', Rule::in(array_keys(Expense::DEFAULTS))],
+            'is_shared' => [$this->isMethod('post') ? 'sometimes' : 'prohibited', 'boolean'],
             'phase' => ['required_if:category,other', 'nullable', Rule::in(Expense::PHASES)],
             'status' => ['required', Rule::in(['actual', 'estimated'])],
             'description' => ['nullable', 'string', 'max:10000'],

@@ -175,6 +175,7 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
                       LinearProgressIndicator(
                         value: _bar(p.budget.proportions[entry.key]),
                         semanticsLabel: expenseLabel(l, entry.key),
+                        backgroundColor: FieldPalette.wash,
                         color: switch (entry.key) {
                           'selling' => const Color(0xffab985d),
                           'harvest_post_harvest' => const Color(0xff7da573),
@@ -222,7 +223,14 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
                   contentPadding: EdgeInsets.zero,
                   title: Text(expenseLabel(l, r.input.category)),
                   subtitle: Text(
-                    '${r.input.date} · ${expenseLabel(l, r.input.phase)}\n${money(l, r.cropAmount)}',
+                    [
+                      '${r.input.date} · ${expenseLabel(l, r.input.phase)}',
+                      if (r.shared)
+                        '${l.originalExpense} · ${money(l, r.input.amount)}',
+                      r.shared
+                          ? '${l.cropShareAmount} · ${money(l, r.cropAmount)}'
+                          : money(l, r.cropAmount),
+                    ].join('\n'),
                   ),
                   trailing: const Icon(Icons.chevron_right),
                   leading: const Icon(Icons.receipt_long_outlined),
@@ -296,6 +304,12 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
             ],
           ),
         ),
+        if (opts.editable || row.shared)
+          OutlinedButton.icon(
+            onPressed: () => open('${widget.path}/${row.id}/shares'),
+            icon: const Icon(Icons.splitscreen_outlined),
+            label: Text(l.expAllocate),
+          ),
         if (opts.editable && row.input.status == 'estimated')
           FilledButton.icon(
             onPressed: vm.busy ? null : () => confirm(row),
@@ -343,7 +357,8 @@ class ExpenseBudgetCard extends StatelessWidget {
     return FarmPanel(
       highlight: true,
       child: DefaultTextStyle(
-        style: const TextStyle(color: Colors.white, fontSize: 16),
+        style: Theme.of(context).textTheme.bodyMedium!
+            .copyWith(color: Colors.white, fontSize: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 8,

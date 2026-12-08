@@ -27,6 +27,7 @@ import '../features/expenses/data/expense_repository.dart';
 import '../features/expenses/presentation/expense_view_model.dart';
 import '../features/expenses/presentation/expense_screen.dart';
 import '../features/expenses/presentation/expense_editor.dart';
+import '../features/expenses/presentation/crop_share_screen.dart';
 import '../features/cycles/presentation/cycles_view_model.dart';
 import '../features/cycles/presentation/cycle_screen.dart';
 import '../features/cycles/presentation/cycle_editor.dart';
@@ -63,7 +64,13 @@ GoRouter createRouter(SessionController session) => GoRouter(
     return null;
   },
   routes: [
-    for (final suffix in ['', '/new', '/:expense/edit', '/:expense'])
+    for (final suffix in [
+      '',
+      '/new',
+      '/:expense/edit',
+      '/:expense/shares',
+      '/:expense',
+    ])
       GoRoute(
         path: '/farm/:farmId/fields/:fieldId/cycles/:cycleId/expenses$suffix',
         pageBuilder: (c, s) {
@@ -100,6 +107,8 @@ GoRouter createRouter(SessionController session) => GoRouter(
               child: FarmDesign(
                 child: suffix == '/new' || suffix.endsWith('/edit')
                     ? ExpenseEditor(id: id)
+                    : suffix.endsWith('/shares')
+                    ? CropShareScreen(id: id!)
                     : ExpenseScreen(path: path, cycle: cycle, id: id),
               ),
             ),

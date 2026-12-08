@@ -28,6 +28,7 @@ class ExpenseLedger
         }
         $values['amount_pkr'] = (string) BigDecimal::of($values['amount_pkr'])->toScale(2);
         if ($id === null) {
+            $values['is_shared'] = (bool) ($input['is_shared'] ?? false);
             $hash = hash('sha256', json_encode($values, JSON_THROW_ON_ERROR));
             $existing = Expense::where('crop_cycle_id', $cycle->id)->where('submission_key', $input['submission_key'])->first();
             if ($existing) {
@@ -43,6 +44,10 @@ class ExpenseLedger
             $this->conflict('archived_read_only');
         }
         if ($expense->exists) {
+            $allocated = DB::table('expense_crop_shares')->where('expense_id', $expense->id)->sum('amount_pkr');
+            if (BigDecimal::of($values['amount_pkr'])->isLessThan((string) $allocated)) {
+                $this->conflict('share_cap');
+            }
             if ($expense->version !== (int) $input['version']) {
                 $this->conflict('stale_version');
             }

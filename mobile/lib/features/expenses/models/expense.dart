@@ -6,6 +6,15 @@ typedef CycleTarget = ({
   bool editable,
 });
 typedef ExpenseLink = ({int id, String label, String? type});
+typedef CropShare = ({int cycle, String amount});
+typedef AllocationState = ({
+  String amount,
+  String allocated,
+  String unallocated,
+  String status,
+  int version,
+  List<CropShare> shares,
+});
 typedef ExpenseOptions = ({
   String? crop,
   bool editable,
