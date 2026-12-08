@@ -68,6 +68,65 @@ class HarvestRepository {
     );
   }
 
+  Future<LossPage> losses(int batch, int number) async {
+    final result = await api.send(
+      'GET',
+      '$path/$batch/losses',
+      query: {'page': '$number'},
+      authenticated: true,
+      includeEnvelope: true,
+    ) as _Json;
+    final meta = result['meta'] as _Json;
+    return (
+      balance: _balance(result['balance'] as _Json),
+      editable: result['editable'] == true,
+      page: meta['current_page'] as int,
+      last: meta['last_page'] as int,
+      items: (result['data'] as List)
+          .cast<_Json>()
+          .map(
+            (r) => (
+              id: r['id'] as int,
+              version: r['version'] as int,
+              input: (
+                date: r['loss_date'] as String,
+                quantity: r['quantity'] as String,
+                unit: r['unit'] as String,
+                details: r['details'] as String? ?? '',
+              ),
+              reversed: r['reversed_at'] != null,
+            ),
+          )
+          .toList(),
+    );
+  }
+
+  Future<void> writeLoss(
+    int batch,
+    LossInput input,
+    String key,
+    RecordedLoss? row, {
+    bool reverse = false,
+  }) async {
+    final collection = '$path/$batch/losses';
+    await api.send(
+      row == null || reverse ? 'POST' : 'PUT',
+      row == null
+          ? collection
+          : '$collection/${row.id}${reverse ? "/reverse" : ""}',
+      authenticated: true,
+      body: {
+        if (!reverse) ...{
+          'quantity': input.quantity,
+          'unit': input.unit,
+          'loss_date': input.date,
+          'details': input.details,
+        },
+        if (row == null) 'submission_key': key else 'version': row.version,
+      },
+    );
+  }
+
   Future<HarvestBatch> save(
     HarvestInput input, {
     int? id,

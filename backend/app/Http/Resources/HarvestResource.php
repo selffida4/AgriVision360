@@ -12,7 +12,7 @@ class HarvestResource extends JsonResource
     {
         return [
             ...$this->resource->only(['id', 'crop_cycle_id', 'harvest_date', 'quantity', 'unit', 'quantity_kg', 'grade', 'notes', 'version']),
-            'balance' => app(HarvestStock::class)->balance($this->quantity_kg),
+            'balance' => app(HarvestStock::class)->batch($this->resource),
         ];
     }
 }

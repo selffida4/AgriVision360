@@ -22,6 +22,7 @@ import '../features/harvests/data/harvest_repository.dart';
 import '../features/harvests/presentation/harvest_view_model.dart';
 import '../features/harvests/presentation/harvest_editor.dart';
 import '../features/harvests/presentation/harvest_screen.dart';
+import '../features/harvests/presentation/loss_screen.dart';
 import '../features/cycles/presentation/cycles_view_model.dart';
 import '../features/cycles/presentation/cycle_screen.dart';
 import '../features/cycles/presentation/cycle_editor.dart';
@@ -58,7 +59,13 @@ GoRouter createRouter(SessionController session) => GoRouter(
     return null;
   },
   routes: [
-    for (final suffix in ['', '/new', '/:batch/edit', '/:batch'])
+    for (final suffix in [
+      '',
+      '/new',
+      '/:batch/edit',
+      '/:batch/losses',
+      '/:batch',
+    ])
       GoRoute(
         path: '/farm/:farmId/fields/:fieldId/cycles/:cycleId/harvests$suffix',
         pageBuilder: (c, s) {
@@ -95,6 +102,8 @@ GoRouter createRouter(SessionController session) => GoRouter(
               child: FarmDesign(
                 child: suffix == '/new' || suffix.endsWith('/edit')
                     ? HarvestEditor(id: batch)
+                    : suffix.endsWith('/losses')
+                    ? LossScreen(batch: batch!)
                     : HarvestScreen(path: path, id: batch),
               ),
             ),

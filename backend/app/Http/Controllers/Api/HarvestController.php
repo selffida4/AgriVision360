@@ -19,7 +19,7 @@ class HarvestController
         $parent = $farm->fields()->findOrFail($field);
         $crop = $parent->cycles()->findOrFail($cycle);
         $editable = ! $farm->archived_at && ! $parent->archived_at && HarvestStock::editable($crop);
-        $query = Harvest::where('crop_cycle_id', $cycle);
+        $query = Harvest::where('crop_cycle_id', $cycle)->withSum(['losses as lost_kg' => fn ($q) => $q->whereNull('reversed_at')], 'quantity_kg');
         $context = ['crop' => $crop->crop, 'editable' => $editable];
         if ($harvest !== null) {
             $record = $query->findOrFail($harvest);
@@ -59,6 +59,9 @@ class HarvestController
                 $record = $query->lockForUpdate()->findOrFail($harvest);
                 if ($record->version !== (int) $request->validated('version')) {
                     return response()->json(['code' => 'stale_version'], 409);
+                }
+                if (\Brick\Math\BigDecimal::of($values['quantity_kg'])->isLessThan($this->stock->batch($record)['loss_kg'])) {
+                    return response()->json(['code' => 'insufficient_stock'], 409);
                 }
                 DB::table('record_corrections')->insert([
                     'actor_id' => $request->user()->id, 'record_type' => 'harvest', 'record_id' => $record->id,

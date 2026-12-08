@@ -10,6 +10,44 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get lossRecords => 'Batch losses';
+
+  @override
+  String get lossQuantity => 'Loss quantity';
+
+  @override
+  String get lossDate => 'Loss date';
+
+  @override
+  String get lossHistory => 'Loss history';
+
+  @override
+  String get noLosses => 'No losses recorded for this batch.';
+
+  @override
+  String get recordLoss => 'Record loss';
+
+  @override
+  String get correctLoss => 'Correct loss';
+
+  @override
+  String get reverseLoss => 'Reverse loss';
+
+  @override
+  String get reverseLossPrompt =>
+      'Return this loss quantity to the batch? The original entry will remain in history.';
+
+  @override
+  String get lossRestored => 'Loss reversed. The quantity is available again.';
+
+  @override
+  String get lossReversed => 'Reversed';
+
+  @override
+  String get lossTooLarge =>
+      'This change would leave less than zero available. Check the updated balance.';
+
+  @override
   String get harvestRecords => 'Harvest records';
 
   @override
@@ -50,7 +88,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockSourcesNotice =>
-      'Based on recorded harvest. Loss, sale and reservation records are not yet available.';
+      'Based on recorded harvest and losses. Sales and reservations are not yet available.';
 
   @override
   String get confirmCorrection => 'Save the corrected values to this record?';

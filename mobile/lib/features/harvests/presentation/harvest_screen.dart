@@ -106,6 +106,11 @@ class _HarvestScreenState extends State<HarvestScreen> {
           ),
       ],
       if (d != null) ...[
+        OutlinedButton.icon(
+          onPressed: () => open('${d.batch.id}/losses'),
+          icon: const Icon(Icons.history),
+          label: Text(l.lossRecords),
+        ),
         FarmPanel(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

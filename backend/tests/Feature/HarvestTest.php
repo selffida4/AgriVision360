@@ -39,6 +39,43 @@ class HarvestTest extends TestCase
         return User::create(['name' => 'QA', 'phone' => $phone, 'role' => $role, 'password' => 'fixture', 'account_status' => 'active']);
     }
 
+    public function test_loss_correction_and_reversal_restore_stock_exactly_once(): void
+    {
+        $batch = $this->postJson($this->path, [...$this->payload, 'quantity' => '100'])->assertCreated()->json('data.id');
+        $url = $this->path.'/'.$batch.'/losses';
+        $draft = ['quantity' => '5', 'unit' => 'maund', 'loss_date' => '2026-12-08', 'submission_key' => 'loss-000000000001'];
+        $id = $this->postJson($url, $draft)->assertCreated()->assertJsonPath('balance.remaining_maund', '95')->json('data.id');
+        $this->postJson($url, $draft)->assertOk()->assertJsonPath('balance.loss_kg', '200.000');
+        $this->postJson($url, [...$draft, 'submission_key' => 'loss-000000000002', 'quantity' => '96'])->assertConflict();
+        $this->assertDatabaseCount('harvest_losses', 1);
+        $harvestEdit = $this->payload;
+        unset($harvestEdit['submission_key']);
+        $this->putJson($this->path.'/'.$batch, [...$harvestEdit, 'quantity' => '4', 'version' => 1])->assertConflict();
+        $this->assertDatabaseCount('record_corrections', 0);
+        unset($draft['submission_key']);
+        $this->putJson($url.'/'.$id, [...$draft, 'quantity' => '4.5', 'version' => 1])->assertOk()->assertJsonPath('balance.remaining_maund', '95.5');
+        $this->getJson($this->path)->assertOk()->assertJsonPath('balance.loss_kg', '180.000');
+        $this->postJson("$url/$id/reverse", ['version' => 2])->assertOk()->assertJsonPath('balance.remaining_maund', '100');
+        $this->postJson("$url/$id/reverse", ['version' => 2])->assertConflict();
+        $this->getJson($url)->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.quantity', '4.5');
+        $this->assertDatabaseCount('record_corrections', 2);
+        Sanctum::actingAs($this->account('03000000304', User::FARMER));
+        $this->getJson($url)->assertForbidden();
+        $this->postJson("$url/$id/reverse", ['version' => 3])->assertForbidden();
+    }
+
+    public function test_audit_and_loss_edit_roll_back_together_on_storage_failure(): void
+    {
+        $batch = $this->postJson($this->path, $this->payload)->assertCreated()->json('data.id');
+        $url = $this->path.'/'.$batch.'/losses';
+        $draft = ['quantity' => '5', 'unit' => 'kg', 'loss_date' => '2026-12-08', 'submission_key' => 'loss-000000000001'];
+        $id = $this->postJson($url, $draft)->assertCreated()->json('data.id');
+        \App\Models\HarvestLoss::updating(function () { throw new \RuntimeException('Injected rollback check'); });
+        $this->postJson("$url/$id/reverse", ['version' => 1])->assertServerError();
+        $this->assertDatabaseHas('harvest_losses', ['id' => $id, 'reversed_at' => null, 'version' => 1]);
+        $this->assertDatabaseCount('record_corrections', 0);
+    }
+
     public function test_batches_round_trip_retries_and_corrections(): void
     {
         $id = $this->postJson($this->path, $this->payload)->assertCreated()->assertJsonPath('data.quantity_kg', '80.001')->json('data.id');
@@ -55,6 +92,57 @@ class HarvestTest extends TestCase
         $this->putJson($this->path.'/'.$id, $correction)->assertConflict();
         $this->getJson($this->path.'/'.$id)->assertOk()->assertJsonPath('corrections.0.before_kg', '80.001')->assertJsonPath('corrections.0.after_kg', '120.000');
         $this->getJson(substr($this->path, 0, -9))->assertOk()->assertJsonPath('data.recorded_harvest_kg', '121.004');
+    }
+
+    public function test_competing_loss_writer_must_recheck_committed_stock_on_mysql(): void
+    {
+        $db = \Illuminate\Support\Facades\DB::class;
+        $primary = $db::getDefaultConnection();
+        if ($db::connection()->getDriverName() !== 'mysql') {
+            $this->markTestSkipped('InnoDB row locks required.');
+        }
+        $settings = config('database.connections.'.$primary);
+        config(['database.connections.loss_first' => $settings, 'database.connections.loss_second' => $settings]);
+        $db::setDefaultConnection('loss_first');
+        $farmer = $this->account('03000000399', User::FARMER);
+        Sanctum::actingAs($farmer);
+        $farm = Farm::forceCreate(['name' => 'Race', 'location' => 'Test', 'user_id' => $farmer->id]);
+        $field = $farm->fields()->create(['name'=>'Test','location'=>'Test','area'=>'1','area_unit'=>'acre']);
+        $cycle = $field->cycles()->create();
+        $path = "/api/v1/farms/$farm->id/fields/$field->id/cycles/$cycle->id/harvests";
+        $batch = $this->postJson($path, [...$this->payload,'quantity'=>'10','unit'=>'kg'])->assertCreated()->json('data.id');
+        $url = "$path/$batch/losses";
+        $second = $db::connection('loss_second');
+        $second->statement('SET SESSION innodb_lock_wait_timeout = 1');
+        $blocked = false;
+        try {
+            $this->assertTrue($second->table('harvests')->where('id', $batch)->exists());
+            \App\Models\HarvestLoss::creating(function () use ($second, $batch, &$blocked) {
+                try {
+                    $second->transaction(fn () => $second->table('harvests')->where('id', $batch)->lockForUpdate()->first());
+                } catch (\Illuminate\Database\QueryException $e) {
+                    $this->assertSame(1205, $e->errorInfo[1]);
+                    $blocked = true;
+                }
+            });
+            $draft = ['quantity'=>'7','unit'=>'kg','loss_date'=>'2026-12-08','submission_key'=>'concurrent-loss-01'];
+            $this->postJson($url, $draft)->assertCreated();
+            $this->assertTrue($blocked);
+            $db::setDefaultConnection('loss_second');
+            $this->postJson($url, [...$draft,'submission_key'=>'concurrent-loss-02'])->assertConflict();
+            $this->getJson($url)->assertOk()->assertJsonPath('balance.remaining_kg','3.000');
+        } finally {
+            $db::setDefaultConnection('loss_first');
+            $db::table('harvest_losses')->where('harvest_id', $batch)->delete();
+            $db::table('harvests')->where('id', $batch)->delete();
+            $cycle->delete();
+            $field->delete();
+            $farm->delete();
+            $farmer->delete();
+            $db::setDefaultConnection($primary);
+            $db::purge('loss_first');
+            $db::purge('loss_second');
+        }
     }
 
     public function test_precision_roles_hierarchy_and_read_only(): void

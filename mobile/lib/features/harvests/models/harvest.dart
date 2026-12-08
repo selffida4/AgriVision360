@@ -9,6 +9,21 @@ class HarvestBalance {
   final String? lossKg;
 }
 
+typedef LossInput = ({
+  String date,
+  String quantity,
+  String unit,
+  String details,
+});
+typedef RecordedLoss = ({int id, int version, LossInput input, bool reversed});
+typedef LossPage = ({
+  List<RecordedLoss> items,
+  HarvestBalance balance,
+  bool editable,
+  int page,
+  int last,
+});
+
 class HarvestBatch {
   const HarvestBatch(
     this.id,

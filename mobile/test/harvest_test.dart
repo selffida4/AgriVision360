@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:agrivision360/core/network/api_client.dart';
 import 'package:agrivision360/features/harvests/data/harvest_repository.dart';
 import 'package:agrivision360/features/harvests/presentation/harvest_screen.dart';
+import 'package:agrivision360/features/harvests/presentation/loss_screen.dart';
 import 'package:agrivision360/features/harvests/presentation/harvest_view_model.dart';
 import 'package:agrivision360/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -38,6 +39,51 @@ void main() {
     (_) async {},
   );
   for (final locale in ['en', 'ur']) {
+    testWidgets(
+      '$locale M16 preserves reversed entries and hides repeat reversal',
+      (tester) async {
+        final vm = model(
+          MockClient(
+            (request) async => http.Response(
+              jsonEncode({
+                'data': [
+                  {
+                    'id': 2,
+                    'version': 2,
+                    'loss_date': '2026-12-08',
+                    'unit': 'kg',
+                    'quantity': '5.25',
+                    'details': 'Test detail',
+                    'reversed_at': '2026-12-08',
+                  },
+                ],
+                'editable': false,
+                'balance': balance,
+                'meta': {'current_page': 1, 'last_page': 1},
+              }),
+              200,
+            ),
+          ),
+        );
+        await tester.pumpWidget(
+          ChangeNotifierProvider.value(
+            value: vm,
+            child: MaterialApp(
+              locale: Locale(locale),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: const LossScreen(batch: 51),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final l = AppLocalizations.of(tester.element(find.byType(LossScreen)));
+        await tester.scrollUntilVisible(find.text(l.lossReversed), 100);
+        expect(find.text(l.reverseLoss), findsNothing);
+        expect(find.textContaining('5.25'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
     testWidgets(
       '$locale harvest overview uses the returned original and normalized amounts',
       (tester) async {

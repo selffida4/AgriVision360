@@ -55,6 +55,12 @@ Route::middleware(['auth:sanctum', 'mobile.account'])->name('mobile.')->group(fu
                     Route::get('/{harvest}', 'read')->whereNumber('harvest');
                     Route::post('/', 'save');
                     Route::put('/{harvest}', 'save')->whereNumber('harvest');
+                    Route::prefix('{harvest}/losses')->whereNumber('harvest')->controller(\App\Http\Controllers\Api\LossController::class)->group(function (): void {
+                        Route::get('/', 'index');
+                        Route::post('/', 'save');
+                        Route::put('/{loss}', 'save')->whereNumber('loss');
+                        Route::post('/{loss}/reverse', 'save')->whereNumber('loss')->name('losses.reverse');
+                    });
                 });
                 Route::post('/{cycle}/start', 'progress')->whereNumber('cycle')->name('cycles.start');
                 Route::post('/{cycle}/harvest-complete', 'progress')->whereNumber('cycle')->name('cycles.harvest');

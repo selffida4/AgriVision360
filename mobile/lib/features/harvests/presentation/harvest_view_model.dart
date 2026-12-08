@@ -10,10 +10,24 @@ class HarvestViewModel extends ChangeNotifier {
   HarvestViewModel(this.repo, this.sessionFailure);
   final HarvestRepository repo;
   final Future<void> Function(ApiFailure) sessionFailure;
-  final String submissionKey = List.generate(
+  static String _newKey() => List.generate(
     16,
     (_) => Random.secure().nextInt(256).toRadixString(16).padLeft(2, '0'),
   ).join();
+  String submissionKey = _newKey();
+  LossPage? lossPage;
+  Future<bool> loadLosses(int batch, {int number = 1}) => _run(() async {
+    lossPage = await repo.losses(batch, number);
+  });
+  Future<bool> writeLoss(
+    int batch,
+    LossInput input,
+    RecordedLoss? row, {
+    bool reverse = false,
+  }) => _run(() async {
+    await repo.writeLoss(batch, input, submissionKey, row, reverse: reverse);
+    submissionKey = _newKey();
+  });
   HarvestOverview? overview;
   HarvestDetail? detail;
   ApiFailure? error;

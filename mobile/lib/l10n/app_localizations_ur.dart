@@ -10,6 +10,45 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
+  String get lossRecords => 'کھیپ کا نقصان';
+
+  @override
+  String get lossQuantity => 'نقصان کی مقدار';
+
+  @override
+  String get lossDate => 'نقصان کی تاریخ';
+
+  @override
+  String get lossHistory => 'نقصان کا ریکارڈ';
+
+  @override
+  String get noLosses => 'اس کھیپ کا کوئی نقصان درج نہیں ہے۔';
+
+  @override
+  String get recordLoss => 'نقصان درج کریں';
+
+  @override
+  String get correctLoss => 'نقصان درست کریں';
+
+  @override
+  String get reverseLoss => 'نقصان کا اندراج واپس لیں';
+
+  @override
+  String get reverseLossPrompt =>
+      'کیا نقصان کی یہ مقدار کھیپ میں واپس شامل کی جائے؟ اصل اندراج ریکارڈ میں رہے گا۔';
+
+  @override
+  String get lossRestored =>
+      'نقصان کا اندراج واپس لے لیا گیا۔ مقدار دوبارہ دستیاب ہے۔';
+
+  @override
+  String get lossReversed => 'اندراج واپس لیا گیا';
+
+  @override
+  String get lossTooLarge =>
+      'اس تبدیلی سے باقی مقدار صفر سے کم ہو جائے گی۔ تازہ مقدار دیکھیں۔';
+
+  @override
   String get harvestRecords => 'برداشت کا ریکارڈ';
 
   @override
@@ -51,7 +90,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get stockSourcesNotice =>
-      'یہ مقدار درج شدہ پیداوار پر مبنی ہے۔ نقصان، فروخت اور محفوظ مقدار کا ریکارڈ ابھی دستیاب نہیں۔';
+      'یہ مقدار درج شدہ پیداوار اور نقصان پر مبنی ہے۔ فروخت اور محفوظ مقدار کا ریکارڈ ابھی دستیاب نہیں۔';
 
   @override
   String get confirmCorrection =>

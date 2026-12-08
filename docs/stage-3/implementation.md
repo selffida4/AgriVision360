@@ -13,3 +13,11 @@ The versioned routes use the existing farm/field/cycle prefix followed by `/harv
 | Laravel `php artisan test --testsuite=Feature`, PHP 8.4 and disposable MySQL 8.4.13 on loopback port 33319 | 15 tests, 254 assertions passed. Includes exact conversion, original units, duplicate write, correction/version, refreshed totals, role, hierarchy and read-only checks. |
 | Flutter `flutter analyze --no-pub` and `flutter test --no-pub` | No analyzer issues. All 34 tests passed, including English and Urdu M14 and retry key/decimal preservation. |
 | Acceptance scope | FR-016/017/049/051, UC-07 and AT-07/15 harvest foundations. Physical Stage 3 device evidence and later sale/reservation scenarios remain outstanding. |
+
+## Increment B · M16
+
+The original harvest batch owns each dated loss. Record a positive kg/maund amount, correct its amount, or confirm a full reversal. Laravel retains the reversed entry, marks it reversed, records the actor and before/after state, and excludes it from the loss sum. No stock balance is stored. The farm, field, cycle and batch locks protect both competing losses and corrections that reduce the original harvest.
+
+Under the batch path, `GET/POST /losses` reads or creates losses, `PUT /losses/{id}` corrects an entry and `POST /losses/{id}/reverse` requires the current version. Stale, closed or insufficient-stock writes return a conflict. M14 and M16 refresh the confirmed remaining balance. The Farmer can still inspect history on read-only cycles.
+
+**Verification.** The isolated MySQL suite passed 18 tests with 289 assertions. A two-connection InnoDB check observed lock timeout 1205 during a competing write, then a stock conflict on retry after the first loss committed. An injected storage failure rolled back both reversal and audit. The 100-maund harvest and 5-maund loss returned 95 maunds. The Flutter regression suite passed all 36 tests, including the English and Urdu read-only reversal histories.

@@ -95,6 +95,78 @@ abstract class AppLocalizations {
     Locale('ur'),
   ];
 
+  /// No description provided for @lossRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch losses'**
+  String get lossRecords;
+
+  /// No description provided for @lossQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Loss quantity'**
+  String get lossQuantity;
+
+  /// No description provided for @lossDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Loss date'**
+  String get lossDate;
+
+  /// No description provided for @lossHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Loss history'**
+  String get lossHistory;
+
+  /// No description provided for @noLosses.
+  ///
+  /// In en, this message translates to:
+  /// **'No losses recorded for this batch.'**
+  String get noLosses;
+
+  /// No description provided for @recordLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Record loss'**
+  String get recordLoss;
+
+  /// No description provided for @correctLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct loss'**
+  String get correctLoss;
+
+  /// No description provided for @reverseLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse loss'**
+  String get reverseLoss;
+
+  /// No description provided for @reverseLossPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Return this loss quantity to the batch? The original entry will remain in history.'**
+  String get reverseLossPrompt;
+
+  /// No description provided for @lossRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Loss reversed. The quantity is available again.'**
+  String get lossRestored;
+
+  /// No description provided for @lossReversed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversed'**
+  String get lossReversed;
+
+  /// No description provided for @lossTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This change would leave less than zero available. Check the updated balance.'**
+  String get lossTooLarge;
+
   /// No description provided for @harvestRecords.
   ///
   /// In en, this message translates to:
@@ -176,7 +248,7 @@ abstract class AppLocalizations {
   /// No description provided for @stockSourcesNotice.
   ///
   /// In en, this message translates to:
-  /// **'Based on recorded harvest. Loss, sale and reservation records are not yet available.'**
+  /// **'Based on recorded harvest and losses. Sales and reservations are not yet available.'**
   String get stockSourcesNotice;
 
   /// No description provided for @confirmCorrection.
