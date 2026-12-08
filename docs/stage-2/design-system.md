@@ -1,6 +1,6 @@
 # Stage 2 visual system · owner review
 
-**Status:** Proposed for M09 and M12. The owner supplied the two visual references after reviewing the first Vivo layouts. Approval of the revised screens is pending. M06, M07, M08, M10 and M13 are eligible for the same treatment after visual sign-off.
+**Status:** The owner conditionally approved the M09 and M12 visual direction on 8 December. Apply its scoped Material theme to all seven Stage 2 screens. Final Stage 2 acceptance remains with the owner. See the [verification report](verification/report.md).
 
 ## Surfaces, type and actions
 
@@ -10,6 +10,8 @@
 - Put status words next to the corresponding content. Calendar rows pair a category icon with a status word. Give scheduled, completed, cancelled, and postponed/overdue states distinct, legible tones. An overdue row also shows its saved status. Destructive actions continue to use the existing confirmation step.
 
 ## Crop details · M09
+
+The crop card includes the associated farm and field, supplied by Laravel on an authorized detail response. The overflow menu uses the server's allowed action keys. Laravel rechecks each mutation.
 
 Show identity, season, lifecycle status and expected harvest together. Read normalized kg from Laravel's existing `expected_kg` decimal string. Show the original quantity and unit where they add information. The budget uses grouped decimal digits with the original precision. Preserve free-text season and variety input. Localize all system labels. Use the recorded-data notice when harvest and expense figures are unavailable. Financial closure and harvest entry retain their existing stage assignments.
 

@@ -1,0 +1,49 @@
+# Stage 2 verification · 8 December 2026
+
+The visual direction has conditional approval. Stage 2 remains open for timed reminder delivery and owner acceptance. All screenshot links are from the Vivo Android 12 review installation. The original handset run and its reminder evidence are documented in [implementation.md](../implementation.md).
+
+## From input to rendered result
+
+Paths below are relative to the repository root. The client signs requests with the active Sanctum token through `mobile/lib/core/network/api_client.dart`. `backend/routes/api.php` binds the real versioned API, enforces the Farmer role for private routes and applies the farm ownership policy before hierarchy reads/writes. No mock client is selected at startup in `mobile/lib/main.dart`.
+
+- **Farms and fields.** `mobile/lib/features/farms/presentation/farm_editor.dart` collects input. `farms_view_model.dart` in the same folder calls `mobile/lib/features/farms/data/farms_repository.dart`. Laravel validates `FarmRecordRequest.php` and writes via `backend/app/Http/Controllers/Api/FarmController.php` and `backend/app/Services/FarmHierarchy.php`. The fields table links to its farm. `farm_screens.dart` reloads the parent after the editor returns. No client-supplied owner is trusted.
+- **Crop and budget.** `mobile/lib/features/cycles/presentation/cycle_editor.dart` → `cycles_view_model.dart` → `mobile/lib/features/cycles/data/cycles_repository.dart` → `backend/app/Http/Controllers/Api/CycleController.php`. The controller scopes the field through the authorized farm and the cycle through the field. `CyclePlanRequest.php` validates the plan and `backend/app/Services/CropPlanning.php` converts with exact decimal arithmetic. `backend/app/Http/Resources/CycleResource.php` returns stored quantities, original unit, budget, names and allowed actions. The repository maps them to `models/crop_cycle.dart`. `cycle_screen.dart` fetches the selected ID and passes the record to `crop_overview.dart`. Grouping digits is a display operation. Free-text seasons are preserved; there is currently no controlled season vocabulary in M10.
+- **Activities.** `mobile/lib/features/activities/presentation/activity_screens.dart` collects type, description and planned date. `activities_view_model.dart` calls `mobile/lib/features/activities/data/activities_repository.dart`. `backend/app/Http/Controllers/Api/ActivityController.php` filters by owner and optional cycle, validates versions for transitions and loads related records with eager loading. `ActivityResource.php` returns stored status and a derived overdue flag. `agenda_widgets.dart` renders the returned rows, status, and selected/local week. A missing expense or actual harvest quantity has no numeric substitute. No mockup images or example records are referenced by production widgets. Test clients and synthetic widget records reside under `mobile/test`.
+- **Database.** See `backend/database/migrations/2026_12_07_000001_create_farm_hierarchy.php`, `2026_12_08_000001_add_crop_planning_to_cycles.php` and `2026_12_08_000002_create_activities.php`. Flutter never accesses MySQL directly.
+
+## Integration run
+
+Used a separate Laravel process, loopback port 8012 and database `agrivision360_stage1_test`. Registered fresh QA accounts, signed in through the real login endpoint and submitted HTTP requests with bearer authentication. The Vivo used a separate package and its own forwarded port. Capture [all seven screens](seven-screens.png). Screenshots show the revised budget. The initial budget and its update were exercised via HTTP, rather than entered on the Vivo keyboard.
+
+| Authenticated operation | Confirmed response or independent observation |
+|---|---|
+| POST farms → fields → cycles | Verification Farm → South Field → Maize. Cycle 6 accepted `{"expected_quantity":"175.125","quantity_unit":"maund","budget_pkr":"247850.75"}` as part of the plan. Laravel returned `"expected_kg":"7005.000"`. |
+| PUT cycle 6, then GET detail | `{"crop":"maize","expected_quantity":"175.125","expected_kg":"7005.000","budget_pkr":"249123.45","allowed_actions":["edit","start"]}`. The app displayed 7,005.000 kg, 175.125 maunds, and Rs 249,123.45. |
+| Create three fertilizer applications, then transition each | Date selected with local today + 3 days. One postponed to 12 December, one completed and one cancelled for 11 December. A filtered authenticated calendar GET returned all three. |
+| Independent MySQL read | A join of farms, fields and crop_cycles found farm 8, field 9, cycle 6 with the edited budget and both exact quantities. A separate SELECT of activities found postponed, completed and cancelled rows with the matching dates. |
+| Restart | Force-stopped and reopened the review app. The signed-in QA user navigated to the same records in Urdu. |
+| Access control | Second Farmer GET and PUT on the selected private cycle both returned 403. Service Provider GET private farms and PUT selected cycle both returned 403. |
+
+## Performance and limits
+
+The old calendar awaited an activity list request and a full reminder reconciliation for every filter tap. Filter changes now avoid the reminder request. An unfiltered, complete single-page result can be filtered locally for up to 30 seconds inside the same screen and scope. Paginated responses are never treated as a complete calendar. Date dots describe authorized records available to the client. The latest request wins. The view keeps confirmed rows during a same-query refresh and displays loading for a changed query until its result arrives. Returning from edits refreshes through Laravel. The backend sorts by planned date and ID and paginates 30 at a time.
+
+Eight authenticated loopback calendar reads took **251, 197, 187, 196, 181, 188, 185 and 193 ms**. These include local HTTP, authentication, queries and serialization. The separate three-row SQL read took **0.417 ms**. ADB shell round trips ranged from **51 to 57 ms**; they measure USB command overhead and cannot isolate HTTP network latency. Android gfxinfo reported 26 frames, 8 janky, median 14 ms and p95 31 ms for the debug process. These are Android window statistics, not isolated Flutter build/raster timings. Release-load NFR acceptance and a controlled before/after timing comparison were not run.
+
+## Traceability and owner review
+
+| Requirement ID | Screen ID | Implementation file | Test/evidence | Status | Remaining issue |
+|---|---|---|---|---|---|
+| FR-012, UC-03 | M06, M07 | farm_editor.dart, farms_repository.dart, FarmController.php | [List EN](M06-en.png) / [UR](M06-ur.png); [editor EN](M07-en.png) / [UR](M07-ur.png); [inline error EN](M07-validation-en.png) / [UR](M07-validation-ur.png) | PASS | Owner visual acceptance |
+| FR-013 | M06, M08 | farm_screens.dart, FarmHierarchy.php, FarmPolicy.php | FarmHierarchyTest covers linked and archived history, transaction rollback, competing insert and parent ownership. [Field EN](M08-en.png) / [UR](M08-ur.png); [archived EN](archived-en.png) / [UR](archived-ur.png) | PASS | Later record types must retain the restrictive hierarchy |
+| FR-014, UC-04 | M09, M10 | CycleController.php, CycleResource.php, cycle_screen.dart | CropPlanningTest, fresh Maize detail and post-restart verification. [Detail EN](M09-en.png) / [UR](M09-ur.png) | PASS | Financial closure belongs to Stage 6 |
+| FR-020, FR-049 | M09, M10 | CyclePlanRequest.php, CropPlanning.php, crop_overview.dart | API update, independent SQL, real typed quantities, confirmed budget | PASS | Actual expenses unavailable in Stage 2 |
+| FR-054 | M10 | CropPlanning.php, cycle_editor.dart | Twelve suggestions plus editable text; cycle_planning_test.dart. [Editor EN](M10-en.png) / [UR](M10-ur.png) | PASS | Owner visual acceptance |
+| FR-015, UC-05 | M12, M13 | ActivityController.php, activities_view_model.dart, activity_screens.dart | ActivitiesTest, three independent transitions, scope checks. [Agenda EN](M12-en.png) / [UR](M12-ur.png); [detail EN](M13-en.png) / [UR](M13-ur.png) | PASS | Owner visual acceptance |
+| FR-031, AT-16 | M12, M13 | reminder_coordinator.dart, ActivityReminders.java | Prior Vivo immediate delivery, notification tap, reschedule, completion, cancellation, permission denial and foreground duplicate check; device bridge regression tests | BLOCKED | Actual scheduled 08:00 delivery observation due 9 December. The original test app was found signed out; signing its QA Farmer back in restored exactly one original-package alarm. |
+| AT-27, AT-28 | M09, M10 | CropPlanning.php, crop_overview.dart | Expected and normalized yield and the single budget verified. Missing records remain unavailable | DEFERRED | Actual harvest, spending and comparison await their approved stages |
+| NFR-10, usability, privacy and reliability | All seven | app_router.dart, farm_design.dart, scoped repositories and policies | English/Urdu physical captures; widget tests cover narrow layout and enlarged text for M09/M12; isolated ownership and rollback tests | PASS | Owner review; exhaustive accessibility on every form has not been measured |
+| NFR-01 | All seven | ActivityController.php, activities_view_model.dart | Development observations above | NOT RUN | Approved load profile and Pixel 8 verification |
+| Live recovery email | Stage 1 | Laravel recovery flow | Existing verification record | BLOCKED | Live SMTP configuration |
+
+Final commands: Flutter formatting, analysis, full Flutter test suite (31 passed), standard release assembly (51.6 MB), and MySQL-backed Laravel suite (13 passed, 206 assertions). Tests using RefreshDatabase must run only against an isolated test schema; rerunning them there can replace disposable verification records. The final same-query refresh and day-boundary guards were verified by the automated run after the physical captures. A separate on-device performance profile of those final guards is outstanding.
