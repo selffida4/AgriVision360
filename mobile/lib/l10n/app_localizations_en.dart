@@ -10,6 +10,172 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get expAllocationLimit =>
+      'The amount is below the existing crop shares. Review the allocations.';
+
+  @override
+  String get expHeading => 'Expenses & budget';
+
+  @override
+  String get expRemaining => 'Remaining budget';
+
+  @override
+  String get expUtilization => 'Budget utilization';
+
+  @override
+  String get expActual => 'Farmer-confirmed actual expenses';
+
+  @override
+  String get expEstimate => 'Estimated expenses';
+
+  @override
+  String get expStatus => 'Expense status';
+
+  @override
+  String get expEstimatedOne => 'Estimated · awaiting confirmation';
+
+  @override
+  String get expActualOne => 'Actual · confirmed by the farmer';
+
+  @override
+  String get expExplain =>
+      'Estimated expenses are excluded from actual spending until you confirm them.';
+
+  @override
+  String get expConfirm => 'Confirm as actual';
+
+  @override
+  String get expPrompt => 'Confirm this amount as an actual expense?';
+
+  @override
+  String get expUpdated =>
+      'Expense confirmed. The affected budgets have been updated.';
+
+  @override
+  String get expCreate => 'Record expense';
+
+  @override
+  String get expEdit => 'Edit expense';
+
+  @override
+  String get expDetail => 'Expense details';
+
+  @override
+  String get expAmount => 'Amount (PKR)';
+
+  @override
+  String get expCategory => 'Expense category';
+
+  @override
+  String get expPhase => 'Cost phase';
+
+  @override
+  String get expGuidance =>
+      'The category suggests a phase. Choose the phase that applies to this expense.';
+
+  @override
+  String get expDate => 'Expense date';
+
+  @override
+  String get expDescription => 'Description';
+
+  @override
+  String get expPlanned => 'Planned';
+
+  @override
+  String get expSpent => 'Actual spent';
+
+  @override
+  String get expOverrun => 'Over budget';
+
+  @override
+  String get expByPhase => 'Actual expenses by phase';
+
+  @override
+  String get expEmpty => 'No matching expense records on this page.';
+
+  @override
+  String get expNoActual => 'No actual expenses recorded.';
+
+  @override
+  String get expFilter => 'All phases';
+
+  @override
+  String get expCrop => 'Crop cycle';
+
+  @override
+  String get expActivity => 'Linked activity (optional)';
+
+  @override
+  String get expHarvest => 'Linked harvest (optional)';
+
+  @override
+  String get expNone => 'None';
+
+  @override
+  String get expUnavailable => 'Unavailable';
+
+  @override
+  String get expAdjust => 'Confirm or correct the amount';
+
+  @override
+  String get expAllocate => 'Allocate across crops';
+
+  @override
+  String get costCultivation => 'Cultivation';
+
+  @override
+  String get costHarvestPostHarvest => 'Harvest & post-harvest';
+
+  @override
+  String get costSelling => 'Selling';
+
+  @override
+  String get costSeeds => 'Seeds';
+
+  @override
+  String get costFertilizer => 'Fertilizer';
+
+  @override
+  String get costCropProtection => 'Crop protection inputs';
+
+  @override
+  String get costLabour => 'Labour';
+
+  @override
+  String get costMachinery => 'Machinery';
+
+  @override
+  String get costIrrigation => 'Irrigation';
+
+  @override
+  String get costFuelElectricity => 'Fuel and electricity';
+
+  @override
+  String get costCultivationActivities => 'Cultivation activities';
+
+  @override
+  String get costHarvesting => 'Harvesting';
+
+  @override
+  String get costStorage => 'Storage';
+
+  @override
+  String get costPackaging => 'Packaging';
+
+  @override
+  String get costTransport => 'Transport';
+
+  @override
+  String get costLoadingUnloading => 'Loading and unloading';
+
+  @override
+  String get costCommission => 'Commission';
+
+  @override
+  String get costOther => 'Other';
+
+  @override
   String get lossRecords => 'Batch losses';
 
   @override

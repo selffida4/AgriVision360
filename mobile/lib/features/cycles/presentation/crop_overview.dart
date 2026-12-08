@@ -162,7 +162,9 @@ class CropOverview extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                l.expensesUnavailable,
+                r.actualSpent == null
+                    ? l.expensesUnavailable
+                    : '${l.expSpent} · ${l.rupeePrefix} \u2066${groupedDecimal(r.actualSpent!)}\u2069',
                 style: type.bodyMedium?.copyWith(color: FieldPalette.muted),
               ),
             ],

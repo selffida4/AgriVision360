@@ -63,6 +63,7 @@ class CyclesRepository {
     quantity: data['expected_quantity'] as String?,
     expectedKg: data['expected_kg'] as String?,
     recordedKg: data['recorded_harvest_kg'] as String?,
+    actualSpent: (data['actual_budget'] as Json?)?['spent_pkr'] as String?,
     farmName: data['farm_name'] as String?,
     fieldName: data['field_name'] as String?,
     allowedActions:

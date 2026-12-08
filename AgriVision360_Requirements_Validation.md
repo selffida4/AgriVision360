@@ -207,6 +207,8 @@ All 28 source checks map below. Coverage in this index means a trace exists. It 
 
 ### Approved corrections and binding product decisions
 
+**FR-018/052 · Briefing §10.4, owner-approved override policy.** Suggest the documented category default. A Farmer may explicitly choose any of cultivation, harvest/post-harvest or selling for any category. Other has no default and requires a choice. Validate the phase on Laravel, persist it independently of the category and calculate all phase totals from that saved value. Existing confirmation, ownership, audit and allocation rules apply.
+
 **FR-016/017/051 · M16 loss reversal.** When the Farmer confirms that the true loss was zero, retain the original loss in history, audit its reversal and restore its quantity to the batch exactly once. Ownership, closed-cycle and archive restrictions apply.
 
 **FR-018 and FR-020 · Owner-approved Stage 3 clarification, 8 December 2026.** Persist estimates in MySQL with explicit status. In M26 and M27, distinguish estimated expenses from Farmer-confirmed actual expenses and explain in English and Urdu that estimates are excluded from actual spending. Show who confirms the expense. Farmer confirmation establishes the source of the figure and carries no independent financial verification.

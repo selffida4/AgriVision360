@@ -160,6 +160,13 @@ class _CycleScreenState extends State<CycleScreen> {
       );
       children.add(
         OutlinedButton.icon(
+          onPressed: () => open('${widget.path}/${r.id}/expenses'),
+          icon: const Icon(Icons.account_balance_wallet_outlined),
+          label: Text(l.expHeading),
+        ),
+      );
+      children.add(
+        OutlinedButton.icon(
           onPressed: () => open('${widget.path}/${r.id}/harvests'),
           icon: const Icon(Icons.inventory_2_outlined),
           label: Text(l.harvestRecords),

@@ -34,6 +34,7 @@ class CycleController
     private function detail(CropCycle $record, Farm $farm, Field $parent): CycleResource
     {
         $record->farm_name = $farm->name;
+        $record->actual_budget = app(\App\Services\CropBudget::class)->summary($record);
         $record->recorded_harvest_kg = app(\App\Services\HarvestStock::class)->cycle($record->id)['harvested_kg'];
         $record->field_name = $parent->name;
         $record->parent_archived = $farm->archived_at !== null || $parent->archived_at !== null;

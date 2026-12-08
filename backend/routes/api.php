@@ -50,6 +50,14 @@ Route::middleware(['auth:sanctum', 'mobile.account'])->name('mobile.')->group(fu
                 Route::post('/{cycle}/archive', 'archive')->whereNumber('cycle')->name('cycles.archive');
                 Route::post('/{cycle}/activities', [ActivityController::class, 'store'])->whereNumber('cycle')->name('activities.store');
                 Route::get('/{cycle}', 'show')->whereNumber('cycle')->name('cycles.show');
+                Route::prefix('{cycle}/expenses')->whereNumber('cycle')->controller(\App\Http\Controllers\Api\ExpenseController::class)->group(function (): void {
+                    Route::get('/', 'read');
+                    Route::get('/options', 'options');
+                    Route::get('/{expense}', 'read')->whereNumber('expense');
+                    Route::post('/', 'save');
+                    Route::put('/{expense}', 'save')->whereNumber('expense');
+                    Route::post('/{expense}/confirm-actual', 'save')->whereNumber('expense')->name('expenses.confirm');
+                });
                 Route::prefix('{cycle}/harvests')->whereNumber('cycle')->controller(HarvestController::class)->group(function (): void {
                     Route::get('/', 'read');
                     Route::get('/{harvest}', 'read')->whereNumber('harvest');

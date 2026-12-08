@@ -95,6 +95,330 @@ abstract class AppLocalizations {
     Locale('ur'),
   ];
 
+  /// No description provided for @expAllocationLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount is below the existing crop shares. Review the allocations.'**
+  String get expAllocationLimit;
+
+  /// No description provided for @expHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses & budget'**
+  String get expHeading;
+
+  /// No description provided for @expRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining budget'**
+  String get expRemaining;
+
+  /// No description provided for @expUtilization.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget utilization'**
+  String get expUtilization;
+
+  /// No description provided for @expActual.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer-confirmed actual expenses'**
+  String get expActual;
+
+  /// No description provided for @expEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated expenses'**
+  String get expEstimate;
+
+  /// No description provided for @expStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense status'**
+  String get expStatus;
+
+  /// No description provided for @expEstimatedOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated · awaiting confirmation'**
+  String get expEstimatedOne;
+
+  /// No description provided for @expActualOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual · confirmed by the farmer'**
+  String get expActualOne;
+
+  /// No description provided for @expExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated expenses are excluded from actual spending until you confirm them.'**
+  String get expExplain;
+
+  /// No description provided for @expConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm as actual'**
+  String get expConfirm;
+
+  /// No description provided for @expPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm this amount as an actual expense?'**
+  String get expPrompt;
+
+  /// No description provided for @expUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense confirmed. The affected budgets have been updated.'**
+  String get expUpdated;
+
+  /// No description provided for @expCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Record expense'**
+  String get expCreate;
+
+  /// No description provided for @expEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit expense'**
+  String get expEdit;
+
+  /// No description provided for @expDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense details'**
+  String get expDetail;
+
+  /// No description provided for @expAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (PKR)'**
+  String get expAmount;
+
+  /// No description provided for @expCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense category'**
+  String get expCategory;
+
+  /// No description provided for @expPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost phase'**
+  String get expPhase;
+
+  /// No description provided for @expGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'The category suggests a phase. Choose the phase that applies to this expense.'**
+  String get expGuidance;
+
+  /// No description provided for @expDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense date'**
+  String get expDate;
+
+  /// No description provided for @expDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get expDescription;
+
+  /// No description provided for @expPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get expPlanned;
+
+  /// No description provided for @expSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual spent'**
+  String get expSpent;
+
+  /// No description provided for @expOverrun.
+  ///
+  /// In en, this message translates to:
+  /// **'Over budget'**
+  String get expOverrun;
+
+  /// No description provided for @expByPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual expenses by phase'**
+  String get expByPhase;
+
+  /// No description provided for @expEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching expense records on this page.'**
+  String get expEmpty;
+
+  /// No description provided for @expNoActual.
+  ///
+  /// In en, this message translates to:
+  /// **'No actual expenses recorded.'**
+  String get expNoActual;
+
+  /// No description provided for @expFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'All phases'**
+  String get expFilter;
+
+  /// No description provided for @expCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop cycle'**
+  String get expCrop;
+
+  /// No description provided for @expActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked activity (optional)'**
+  String get expActivity;
+
+  /// No description provided for @expHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked harvest (optional)'**
+  String get expHarvest;
+
+  /// No description provided for @expNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get expNone;
+
+  /// No description provided for @expUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get expUnavailable;
+
+  /// No description provided for @expAdjust.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm or correct the amount'**
+  String get expAdjust;
+
+  /// No description provided for @expAllocate.
+  ///
+  /// In en, this message translates to:
+  /// **'Allocate across crops'**
+  String get expAllocate;
+
+  /// No description provided for @costCultivation.
+  ///
+  /// In en, this message translates to:
+  /// **'Cultivation'**
+  String get costCultivation;
+
+  /// No description provided for @costHarvestPostHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest & post-harvest'**
+  String get costHarvestPostHarvest;
+
+  /// No description provided for @costSelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Selling'**
+  String get costSelling;
+
+  /// No description provided for @costSeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Seeds'**
+  String get costSeeds;
+
+  /// No description provided for @costFertilizer.
+  ///
+  /// In en, this message translates to:
+  /// **'Fertilizer'**
+  String get costFertilizer;
+
+  /// No description provided for @costCropProtection.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop protection inputs'**
+  String get costCropProtection;
+
+  /// No description provided for @costLabour.
+  ///
+  /// In en, this message translates to:
+  /// **'Labour'**
+  String get costLabour;
+
+  /// No description provided for @costMachinery.
+  ///
+  /// In en, this message translates to:
+  /// **'Machinery'**
+  String get costMachinery;
+
+  /// No description provided for @costIrrigation.
+  ///
+  /// In en, this message translates to:
+  /// **'Irrigation'**
+  String get costIrrigation;
+
+  /// No description provided for @costFuelElectricity.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel and electricity'**
+  String get costFuelElectricity;
+
+  /// No description provided for @costCultivationActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'Cultivation activities'**
+  String get costCultivationActivities;
+
+  /// No description provided for @costHarvesting.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvesting'**
+  String get costHarvesting;
+
+  /// No description provided for @costStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage'**
+  String get costStorage;
+
+  /// No description provided for @costPackaging.
+  ///
+  /// In en, this message translates to:
+  /// **'Packaging'**
+  String get costPackaging;
+
+  /// No description provided for @costTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get costTransport;
+
+  /// No description provided for @costLoadingUnloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading and unloading'**
+  String get costLoadingUnloading;
+
+  /// No description provided for @costCommission.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission'**
+  String get costCommission;
+
+  /// No description provided for @costOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get costOther;
+
   /// No description provided for @lossRecords.
   ///
   /// In en, this message translates to:

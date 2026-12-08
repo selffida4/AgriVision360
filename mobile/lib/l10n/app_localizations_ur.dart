@@ -10,6 +10,172 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
+  String get expAllocationLimit =>
+      'رقم فصلوں میں پہلے سے تقسیم شدہ حصوں سے کم ہے۔ حصوں کا جائزہ لیں۔';
+
+  @override
+  String get expHeading => 'اخراجات اور بجٹ';
+
+  @override
+  String get expRemaining => 'باقی بجٹ';
+
+  @override
+  String get expUtilization => 'استعمال شدہ بجٹ';
+
+  @override
+  String get expActual => 'کسان کے تصدیق کردہ اصل اخراجات';
+
+  @override
+  String get expEstimate => 'تخمینی اخراجات';
+
+  @override
+  String get expStatus => 'خرچ کی حیثیت';
+
+  @override
+  String get expEstimatedOne => 'تخمینی · تصدیق باقی ہے';
+
+  @override
+  String get expActualOne => 'اصل · کسان نے تصدیق کی ہے';
+
+  @override
+  String get expExplain =>
+      'جب تک آپ تصدیق نہ کریں، تخمینی اخراجات اصل خرچ میں شامل نہیں ہوتے۔';
+
+  @override
+  String get expConfirm => 'اصل خرچ کے طور پر تصدیق کریں';
+
+  @override
+  String get expPrompt => 'کیا آپ اس رقم کی اصل خرچ کے طور پر تصدیق کرتے ہیں؟';
+
+  @override
+  String get expUpdated =>
+      'خرچ کی تصدیق ہو گئی ہے۔ متعلقہ بجٹ اپ ڈیٹ ہو گئے ہیں۔';
+
+  @override
+  String get expCreate => 'خرچ درج کریں';
+
+  @override
+  String get expEdit => 'خرچ درست کریں';
+
+  @override
+  String get expDetail => 'خرچ کی تفصیلات';
+
+  @override
+  String get expAmount => 'رقم (روپے)';
+
+  @override
+  String get expCategory => 'خرچ کا زمرہ';
+
+  @override
+  String get expPhase => 'خرچ کا مرحلہ';
+
+  @override
+  String get expGuidance =>
+      'زمرے کے مطابق مرحلہ تجویز کیا جاتا ہے۔ اس خرچ کا درست مرحلہ منتخب کریں۔';
+
+  @override
+  String get expDate => 'خرچ کی تاریخ';
+
+  @override
+  String get expDescription => 'تفصیل';
+
+  @override
+  String get expPlanned => 'منصوبہ شدہ';
+
+  @override
+  String get expSpent => 'اصل خرچ';
+
+  @override
+  String get expOverrun => 'بجٹ سے تجاوز';
+
+  @override
+  String get expByPhase => 'مرحلے کے لحاظ سے اصل اخراجات';
+
+  @override
+  String get expEmpty => 'اس صفحے پر کوئی متعلقہ خرچ درج نہیں ہے۔';
+
+  @override
+  String get expNoActual => 'کوئی اصل خرچ درج نہیں ہے۔';
+
+  @override
+  String get expFilter => 'تمام مراحل';
+
+  @override
+  String get expCrop => 'فصل کا دور';
+
+  @override
+  String get expActivity => 'متعلقہ سرگرمی (اختیاری)';
+
+  @override
+  String get expHarvest => 'متعلقہ برداشت (اختیاری)';
+
+  @override
+  String get expNone => 'کوئی نہیں';
+
+  @override
+  String get expUnavailable => 'دستیاب نہیں';
+
+  @override
+  String get expAdjust => 'رقم کی تصدیق یا درستگی کریں';
+
+  @override
+  String get expAllocate => 'فصلوں میں رقم تقسیم کریں';
+
+  @override
+  String get costCultivation => 'کاشت';
+
+  @override
+  String get costHarvestPostHarvest => 'برداشت اور اس کے بعد';
+
+  @override
+  String get costSelling => 'فروخت';
+
+  @override
+  String get costSeeds => 'بیج';
+
+  @override
+  String get costFertilizer => 'کھاد';
+
+  @override
+  String get costCropProtection => 'فصل کی حفاظت کا سامان';
+
+  @override
+  String get costLabour => 'مزدوری';
+
+  @override
+  String get costMachinery => 'مشینری';
+
+  @override
+  String get costIrrigation => 'آب پاشی';
+
+  @override
+  String get costFuelElectricity => 'ایندھن اور بجلی';
+
+  @override
+  String get costCultivationActivities => 'کاشت کی سرگرمیاں';
+
+  @override
+  String get costHarvesting => 'برداشت';
+
+  @override
+  String get costStorage => 'ذخیرہ';
+
+  @override
+  String get costPackaging => 'پیکنگ';
+
+  @override
+  String get costTransport => 'نقل و حمل';
+
+  @override
+  String get costLoadingUnloading => 'سامان چڑھانا اور اتارنا';
+
+  @override
+  String get costCommission => 'کمیشن';
+
+  @override
+  String get costOther => 'دیگر';
+
+  @override
   String get lossRecords => 'کھیپ کا نقصان';
 
   @override

@@ -23,6 +23,10 @@ import '../features/harvests/presentation/harvest_view_model.dart';
 import '../features/harvests/presentation/harvest_editor.dart';
 import '../features/harvests/presentation/harvest_screen.dart';
 import '../features/harvests/presentation/loss_screen.dart';
+import '../features/expenses/data/expense_repository.dart';
+import '../features/expenses/presentation/expense_view_model.dart';
+import '../features/expenses/presentation/expense_screen.dart';
+import '../features/expenses/presentation/expense_editor.dart';
 import '../features/cycles/presentation/cycles_view_model.dart';
 import '../features/cycles/presentation/cycle_screen.dart';
 import '../features/cycles/presentation/cycle_editor.dart';
@@ -59,6 +63,49 @@ GoRouter createRouter(SessionController session) => GoRouter(
     return null;
   },
   routes: [
+    for (final suffix in ['', '/new', '/:expense/edit', '/:expense'])
+      GoRoute(
+        path: '/farm/:farmId/fields/:fieldId/cycles/:cycleId/expenses$suffix',
+        pageBuilder: (c, s) {
+          final params = s.pathParameters,
+              f = int.tryParse(params['farmId']!),
+              p = int.tryParse(params['fieldId']!),
+              cycle = int.tryParse(params['cycleId']!),
+              id = int.tryParse(params['expense'] ?? '');
+          if (f == null ||
+              p == null ||
+              cycle == null ||
+              (params.containsKey('expense') && id == null)) {
+            return MaterialPage(
+              key: s.pageKey,
+              child: Scaffold(
+                body: Center(
+                  child: Text(AppLocalizations.of(c).checkFarmValue),
+                ),
+              ),
+            );
+          }
+          final path = '/farm/$f/fields/$p/cycles/$cycle/expenses';
+          return _farmPage(
+            c,
+            s,
+            ChangeNotifierProvider(
+              create: (ctx) => ExpenseViewModel(
+                ExpenseRepository(
+                  ctx.read<ApiClient>(),
+                  '/farms/$f/fields/$p/cycles/$cycle/expenses',
+                ),
+                ctx.read<SessionController>().handleProtectedFailure,
+              ),
+              child: FarmDesign(
+                child: suffix == '/new' || suffix.endsWith('/edit')
+                    ? ExpenseEditor(id: id)
+                    : ExpenseScreen(path: path, cycle: cycle, id: id),
+              ),
+            ),
+          );
+        },
+      ),
     for (final suffix in [
       '',
       '/new',

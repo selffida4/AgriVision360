@@ -21,3 +21,10 @@ The original harvest batch owns each dated loss. Record a positive kg/maund amou
 Under the batch path, `GET/POST /losses` reads or creates losses, `PUT /losses/{id}` corrects an entry and `POST /losses/{id}/reverse` requires the current version. Stale, closed or insufficient-stock writes return a conflict. M14 and M16 refresh the confirmed remaining balance. The Farmer can still inspect history on read-only cycles.
 
 **Verification.** The isolated MySQL suite passed 18 tests with 289 assertions. A two-connection InnoDB check observed lock timeout 1205 during a competing write, then a stock conflict on retry after the first loss committed. An injected storage failure rolled back both reversal and audit. The 100-maund harvest and 5-maund loss returned 95 maunds. The Flutter regression suite passed all 36 tests, including the English and Urdu read-only reversal histories.
+## Increment C · M26 and M27
+
+M09 links to the cycle's expense overview. M26 receives a whole-cycle actual budget and phase breakdown independently of the expense-list filter. M27 persists a dated expense, its saved phase and any eligible activity/harvest links. The authenticated options response supplies owned cycles, links and category defaults. The Farmer can override a suggestion with any approved phase. Other requires an explicit choice.
+
+Use the cycle's `/expenses` and `/expenses/{id}` endpoints for create, list, detail and correction. `POST /expenses/{id}/confirm-actual` accepts the current version and optional corrected PKR string. Laravel updates the same row, audits the change and returns recalculated budgets. Estimates stay visible separately. The source of actual figures is the Farmer.
+
+**Verification.** MySQL regression suite passed 21 tests with 374 assertions. AT-28 returned Rs 120,000 spent, Rs 80,000 remaining and 60% utilization across all three phases. A separate estimate confirmation produced 102.55% utilization and a Rs 25.50 overrun. Flutter analysis was clean and all 40 tests passed, including AT-28 rendering and phase overrides in both languages.
