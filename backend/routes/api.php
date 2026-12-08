@@ -22,6 +22,7 @@ Route::middleware(['auth:sanctum', 'mobile.account'])->name('mobile.')->group(fu
         ->middleware('throttle:recovery')->name('password.change');
 
     Route::middleware('can:viewAny,'.Farm::class)->controller(FarmController::class)->group(function (): void {
+        Route::get('/marketplace/harvest-batches', \App\Http\Controllers\Api\MarketplaceHarvestController::class);
         Route::controller(ActivityController::class)->group(function (): void {
             Route::get('/activities', 'index')->name('activities.index');
             Route::get('/activities/reminders', 'reminders')->name('activities.reminders');

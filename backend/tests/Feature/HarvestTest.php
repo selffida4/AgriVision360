@@ -64,6 +64,26 @@ class HarvestTest extends TestCase
         $this->postJson("$url/$id/reverse", ['version' => 3])->assertForbidden();
     }
 
+    public function test_marketplace_batch_picker_uses_owned_editable_harvests_and_current_balance(): void
+    {
+        $picker = '/api/v1/marketplace/harvest-batches';
+        $id = $this->postJson($this->path, $this->payload)->assertCreated()->json('data.id');
+        $this->postJson($this->path.'/'.$id.'/losses', [
+            'quantity' => '1.001', 'unit' => 'kg', 'loss_date' => '2026-12-08',
+            'submission_key' => 'picker-loss-00000001',
+        ])->assertCreated();
+        $this->getJson($picker)->assertOk()->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.quantity', '2.000025')->assertJsonPath('data.0.unit', 'maund')
+            ->assertJsonPath('data.0.balance.remaining_kg', '79.000')->assertJsonMissingPath('data.0.submission_key');
+        Sanctum::actingAs($this->account('03000000305', User::FARMER));
+        $this->getJson($picker)->assertOk()->assertJsonCount(0, 'data');
+        Sanctum::actingAs($this->account('03000000306', User::PROVIDER));
+        $this->getJson($picker)->assertForbidden();
+        Sanctum::actingAs($this->owner);
+        $this->cycle->forceFill(['status' => 'completed'])->save();
+        $this->getJson($picker)->assertOk()->assertJsonCount(0, 'data');
+    }
+
     public function test_audit_and_loss_edit_roll_back_together_on_storage_failure(): void
     {
         $batch = $this->postJson($this->path, $this->payload)->assertCreated()->json('data.id');
