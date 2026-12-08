@@ -18,6 +18,10 @@ import '../features/activities/data/reminder_coordinator.dart';
 import '../features/activities/presentation/activities_view_model.dart';
 import '../features/activities/presentation/activity_screens.dart';
 import '../features/cycles/data/cycles_repository.dart';
+import '../features/harvests/data/harvest_repository.dart';
+import '../features/harvests/presentation/harvest_view_model.dart';
+import '../features/harvests/presentation/harvest_editor.dart';
+import '../features/harvests/presentation/harvest_screen.dart';
 import '../features/cycles/presentation/cycles_view_model.dart';
 import '../features/cycles/presentation/cycle_screen.dart';
 import '../features/cycles/presentation/cycle_editor.dart';
@@ -54,6 +58,49 @@ GoRouter createRouter(SessionController session) => GoRouter(
     return null;
   },
   routes: [
+    for (final suffix in ['', '/new', '/:batch/edit', '/:batch'])
+      GoRoute(
+        path: '/farm/:farmId/fields/:fieldId/cycles/:cycleId/harvests$suffix',
+        pageBuilder: (c, s) {
+          final params = s.pathParameters;
+          final farm = int.tryParse(params['farmId']!);
+          final field = int.tryParse(params['fieldId']!);
+          final cycle = int.tryParse(params['cycleId']!);
+          final batch = int.tryParse(params['batch'] ?? '');
+          if (farm == null ||
+              field == null ||
+              cycle == null ||
+              (params.containsKey('batch') && batch == null)) {
+            return MaterialPage(
+              key: s.pageKey,
+              child: Scaffold(
+                body: Center(
+                  child: Text(AppLocalizations.of(c).checkFarmValue),
+                ),
+              ),
+            );
+          }
+          final path = '/farm/$farm/fields/$field/cycles/$cycle/harvests';
+          return _farmPage(
+            c,
+            s,
+            ChangeNotifierProvider(
+              create: (context) => HarvestViewModel(
+                HarvestRepository(
+                  context.read<ApiClient>(),
+                  '/farms/$farm/fields/$field/cycles/$cycle/harvests',
+                ),
+                context.read<SessionController>().handleProtectedFailure,
+              ),
+              child: FarmDesign(
+                child: suffix == '/new' || suffix.endsWith('/edit')
+                    ? HarvestEditor(id: batch)
+                    : HarvestScreen(path: path, id: batch),
+              ),
+            ),
+          );
+        },
+      ),
     GoRoute(
       path: '/activities',
       pageBuilder: (c, s) =>

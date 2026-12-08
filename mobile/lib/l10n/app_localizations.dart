@@ -95,6 +95,102 @@ abstract class AppLocalizations {
     Locale('ur'),
   ];
 
+  /// No description provided for @harvestRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest records'**
+  String get harvestRecords;
+
+  /// No description provided for @harvestBatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest batches'**
+  String get harvestBatches;
+
+  /// No description provided for @harvestBatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest batch'**
+  String get harvestBatch;
+
+  /// No description provided for @noHarvestBatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No harvests recorded for this crop cycle.'**
+  String get noHarvestBatches;
+
+  /// No description provided for @recordHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Record harvest'**
+  String get recordHarvest;
+
+  /// No description provided for @correctHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct harvest'**
+  String get correctHarvest;
+
+  /// No description provided for @harvestGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality grade (optional)'**
+  String get harvestGrade;
+
+  /// No description provided for @harvestNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get harvestNotes;
+
+  /// No description provided for @harvestDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest date'**
+  String get harvestDate;
+
+  /// No description provided for @harvestQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest quantity'**
+  String get harvestQuantity;
+
+  /// No description provided for @remainingQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining quantity'**
+  String get remainingQuantity;
+
+  /// No description provided for @recordedHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded harvest'**
+  String get recordedHarvest;
+
+  /// No description provided for @recordedLosses.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded losses'**
+  String get recordedLosses;
+
+  /// No description provided for @stockSourcesNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on recorded harvest. Loss, sale and reservation records are not yet available.'**
+  String get stockSourcesNotice;
+
+  /// No description provided for @confirmCorrection.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the corrected values to this record?'**
+  String get confirmCorrection;
+
+  /// No description provided for @correctionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Correction history'**
+  String get correctionsTitle;
+
   /// No description provided for @resetFilters.
   ///
   /// In en, this message translates to:

@@ -10,16 +10,16 @@ class CropPlanning
 {
     public const SUGGESTIONS = ['wheat', 'rice', 'cotton', 'maize', 'sugarcane', 'potato', 'onion', 'tomato', 'mango', 'citrus', 'fodder', 'pulses'];
 
-    public function kilograms(string $quantity, string $unit): string
+    public function kilograms(string $quantity, string $unit, string $field = 'expected_quantity'): string
     {
         $value = BigDecimal::of($quantity)->multipliedBy($unit === 'maund' ? 40 : 1);
         try {
             $kg = $value->toScale(3);
         } catch (RoundingNecessaryException) {
-            throw ValidationException::withMessages(['expected_quantity' => ['Quantity must be representable to 0.001 kg.']]);
+            throw ValidationException::withMessages([$field => ['Quantity must be representable to 0.001 kg.']]);
         }
         if ($kg->isLessThanOrEqualTo(0) || $kg->isGreaterThan('99999999999999999.999')) {
-            throw ValidationException::withMessages(['expected_quantity' => ['Invalid expected quantity.']]);
+            throw ValidationException::withMessages([$field => ['Invalid quantity.']]);
         }
 
         return (string) $kg;

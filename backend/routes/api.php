@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\ActivityController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CycleController;
 use App\Http\Controllers\Api\FarmController;
+use App\Http\Controllers\Api\HarvestController;
 use App\Models\Farm;
 use Illuminate\Support\Facades\Route;
 
@@ -49,6 +50,12 @@ Route::middleware(['auth:sanctum', 'mobile.account'])->name('mobile.')->group(fu
                 Route::post('/{cycle}/archive', 'archive')->whereNumber('cycle')->name('cycles.archive');
                 Route::post('/{cycle}/activities', [ActivityController::class, 'store'])->whereNumber('cycle')->name('activities.store');
                 Route::get('/{cycle}', 'show')->whereNumber('cycle')->name('cycles.show');
+                Route::prefix('{cycle}/harvests')->whereNumber('cycle')->controller(HarvestController::class)->group(function (): void {
+                    Route::get('/', 'read');
+                    Route::get('/{harvest}', 'read')->whereNumber('harvest');
+                    Route::post('/', 'save');
+                    Route::put('/{harvest}', 'save')->whereNumber('harvest');
+                });
                 Route::post('/{cycle}/start', 'progress')->whereNumber('cycle')->name('cycles.start');
                 Route::post('/{cycle}/harvest-complete', 'progress')->whereNumber('cycle')->name('cycles.harvest');
             });

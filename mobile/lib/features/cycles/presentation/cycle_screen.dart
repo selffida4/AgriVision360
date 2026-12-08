@@ -158,6 +158,13 @@ class _CycleScreenState extends State<CycleScreen> {
       children.add(
         FarmReveal(child: CropOverview(r, key: ValueKey((r.id, r.status)))),
       );
+      children.add(
+        OutlinedButton.icon(
+          onPressed: () => open('${widget.path}/${r.id}/harvests'),
+          icon: const Icon(Icons.inventory_2_outlined),
+          label: Text(l.harvestRecords),
+        ),
+      );
     }
     final actions = <String, String>{};
     if (r != null && !widget.readOnly && !r.parentArchived) {

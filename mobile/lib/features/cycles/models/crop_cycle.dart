@@ -11,6 +11,7 @@ class CropCycle {
     this.expectedDate,
     this.quantity,
     this.expectedKg,
+    this.recordedKg,
     this.farmName,
     this.fieldName,
     this.allowedActions = const [],
@@ -30,6 +31,7 @@ class CropCycle {
       expectedDate,
       quantity,
       expectedKg,
+      recordedKg,
       unit,
       budget;
 }

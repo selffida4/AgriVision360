@@ -10,6 +10,55 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get harvestRecords => 'Harvest records';
+
+  @override
+  String get harvestBatches => 'Harvest batches';
+
+  @override
+  String get harvestBatch => 'Harvest batch';
+
+  @override
+  String get noHarvestBatches => 'No harvests recorded for this crop cycle.';
+
+  @override
+  String get recordHarvest => 'Record harvest';
+
+  @override
+  String get correctHarvest => 'Correct harvest';
+
+  @override
+  String get harvestGrade => 'Quality grade (optional)';
+
+  @override
+  String get harvestNotes => 'Notes (optional)';
+
+  @override
+  String get harvestDate => 'Harvest date';
+
+  @override
+  String get harvestQuantity => 'Harvest quantity';
+
+  @override
+  String get remainingQuantity => 'Remaining quantity';
+
+  @override
+  String get recordedHarvest => 'Recorded harvest';
+
+  @override
+  String get recordedLosses => 'Recorded losses';
+
+  @override
+  String get stockSourcesNotice =>
+      'Based on recorded harvest. Loss, sale and reservation records are not yet available.';
+
+  @override
+  String get confirmCorrection => 'Save the corrected values to this record?';
+
+  @override
+  String get correctionsTitle => 'Correction history';
+
+  @override
   String get resetFilters => 'Reset filters';
 
   @override

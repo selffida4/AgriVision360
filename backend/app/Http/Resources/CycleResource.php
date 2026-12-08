@@ -15,6 +15,7 @@ class CycleResource extends JsonResource
             'harvesting_complete' => (bool) $this->harvesting_complete,
             'parent_archived' => (bool) $this->parent_archived,
             'farm_name' => $this->whenHas('farm_name'),
+            'recorded_harvest_kg' => $this->whenHas('recorded_harvest_kg'),
             'field_name' => $this->whenHas('field_name'),
             'allowed_actions' => $this->when(isset($this->farm_name), fn () => $this->parent_archived ? [] : match ($this->status) {
                 'planned' => ['edit', 'start'],

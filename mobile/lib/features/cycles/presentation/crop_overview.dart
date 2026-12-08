@@ -197,7 +197,9 @@ class CropOverview extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  l.noRecorded,
+                  r.recordedKg == null
+                      ? l.noRecorded
+                      : '${l.recordedHarvest} · ${figure(r.recordedKg!, l.unitKg)}',
                   style: type.bodyMedium?.copyWith(color: FieldPalette.muted),
                 ),
               ),

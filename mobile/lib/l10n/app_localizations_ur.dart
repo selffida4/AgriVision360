@@ -10,6 +10,57 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
+  String get harvestRecords => 'برداشت کا ریکارڈ';
+
+  @override
+  String get harvestBatches => 'برداشت کی کھیپیں';
+
+  @override
+  String get harvestBatch => 'برداشت کی کھیپ';
+
+  @override
+  String get noHarvestBatches =>
+      'اس فصل کے لیے ابھی کوئی برداشت درج نہیں کی گئی۔';
+
+  @override
+  String get recordHarvest => 'برداشت درج کریں';
+
+  @override
+  String get correctHarvest => 'برداشت کا ریکارڈ درست کریں';
+
+  @override
+  String get harvestGrade => 'معیار (اختیاری)';
+
+  @override
+  String get harvestNotes => 'نوٹس (اختیاری)';
+
+  @override
+  String get harvestDate => 'برداشت کی تاریخ';
+
+  @override
+  String get harvestQuantity => 'برداشت کی مقدار';
+
+  @override
+  String get remainingQuantity => 'باقی مقدار';
+
+  @override
+  String get recordedHarvest => 'درج شدہ پیداوار';
+
+  @override
+  String get recordedLosses => 'درج شدہ نقصان';
+
+  @override
+  String get stockSourcesNotice =>
+      'یہ مقدار درج شدہ پیداوار پر مبنی ہے۔ نقصان، فروخت اور محفوظ مقدار کا ریکارڈ ابھی دستیاب نہیں۔';
+
+  @override
+  String get confirmCorrection =>
+      'کیا اس ریکارڈ میں درست کی گئی معلومات محفوظ کریں؟';
+
+  @override
+  String get correctionsTitle => 'درستگیوں کا ریکارڈ';
+
+  @override
   String get resetFilters => 'فلٹر ہٹائیں';
 
   @override
