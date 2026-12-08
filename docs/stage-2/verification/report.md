@@ -32,6 +32,8 @@ Eight authenticated loopback calendar reads took **251, 197, 187, 196, 181, 188,
 
 ## Traceability and owner review
 
+On 8 December 2026 the owner authorized Stage 3 to start from `ec16a33` while Stage 2 acceptance remains open. FR-031/AT-16 scheduled delivery on the Vivo still requires actual 08:00 local delivery evidence for 9 December. The observation is deferred until after Stage 3 implementation unless evidence becomes available earlier. The established visual direction is approved. Final review of all seven bilingual screens is due before final Stage 3 acceptance.
+
 | Requirement ID | Screen ID | Implementation file | Test/evidence | Status | Remaining issue |
 |---|---|---|---|---|---|
 | FR-012, UC-03 | M06, M07 | farm_editor.dart, farms_repository.dart, FarmController.php | [List EN](M06-en.png) / [UR](M06-ur.png); [editor EN](M07-en.png) / [UR](M07-ur.png); [inline error EN](M07-validation-en.png) / [UR](M07-validation-ur.png) | PASS | Owner visual acceptance |
