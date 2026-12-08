@@ -28,3 +28,13 @@ M09 links to the cycle's expense overview. M26 receives a whole-cycle actual bud
 Use the cycle's `/expenses` and `/expenses/{id}` endpoints for create, list, detail and correction. `POST /expenses/{id}/confirm-actual` accepts the current version and optional corrected PKR string. Laravel updates the same row, audits the change and returns recalculated budgets. Estimates stay visible separately. The source of actual figures is the Farmer.
 
 **Verification.** MySQL regression suite passed 21 tests with 374 assertions. AT-28 returned Rs 120,000 spent, Rs 80,000 remaining and 60% utilization across all three phases. A separate estimate confirmation produced 102.55% utilization and a Rs 25.50 overrun. Flutter analysis was clean and all 40 tests passed, including AT-28 rendering and phase overrides in both languages.
+
+## Increment D · M32 and shared amounts in M26/M27
+
+The Farmer can mark an expense as shared at entry or allocate an existing direct expense. M32 accepts one exact PKR amount per receiving crop. Saving replaces the submitted expense's complete share set. An empty set leaves the full amount unallocated. M26 identifies the original expense and the amount attributed to the selected crop. Each share inherits the original expense's estimated or actual status.
+
+The additive [share migration](../../backend/database/migrations/2026_12_08_000006_add_crop_expense_shares.php) keeps existing expenses direct and enforces one share per expense and crop. The [allocation service](../../backend/app/Services/ExpenseAllocation.php) locks the owner, then the affected farms, fields, cycles and expense. It checks ownership, read-only status, version and caps, and commits the whole replacement with its audit. The [budget query](../../backend/app/Services/CropBudget.php) counts direct actuals and each recipient's actual share once. Confirmation below the total of saved shares is rejected. A successful confirmation preserves the expense and share relationships.
+
+The [M32 form](../../mobile/lib/features/expenses/presentation/crop_share_screen.dart) maps row errors, retains edited values on conflict and reloads the current version and committed amounts. [Laravel tests](../../backend/tests/Feature/ExpenseTest.php) cover two-connection contention, rollback, corrections and single counting. [Flutter tests](../../mobile/test/expense_test.dart) exercise a rejected allocation, a concurrent change, and a successful retry in both languages.
+
+See the [final technical verification and bilingual previews](verification/report.md) for the requirement matrix, device test instructions, commands, independent data checks and open acceptance items.

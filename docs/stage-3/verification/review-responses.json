@@ -1,0 +1,339 @@
+{
+  "harvestPath": "/farms/1/fields/1/cycles/1/harvests",
+  "responses": {
+    "/farms/1/fields/1/cycles/1/expenses/options": {
+      "data": {
+        "defaults": {
+          "seeds": "cultivation",
+          "fertilizer": "cultivation",
+          "crop_protection": "cultivation",
+          "labour": "cultivation",
+          "machinery": "cultivation",
+          "irrigation": "cultivation",
+          "fuel_electricity": "cultivation",
+          "cultivation_activities": "cultivation",
+          "harvesting": "harvest_post_harvest",
+          "storage": "harvest_post_harvest",
+          "packaging": "selling",
+          "transport": "selling",
+          "loading_unloading": "selling",
+          "commission": "selling",
+          "other": null
+        },
+        "crop": "wheat",
+        "cycles": [
+          {
+            "id": 2,
+            "crop": "cotton",
+            "season": "Kharif",
+            "status": "planned",
+            "field_id": 1,
+            "farm_id": 1,
+            "field": "North Field",
+            "farm": "Canal Farm",
+            "field_archived": null,
+            "farm_archived": null
+          },
+          {
+            "id": 1,
+            "crop": "wheat",
+            "season": "Rabi",
+            "status": "planned",
+            "field_id": 1,
+            "farm_id": 1,
+            "field": "North Field",
+            "farm": "Canal Farm",
+            "field_archived": null,
+            "farm_archived": null
+          }
+        ],
+        "editable": true,
+        "activities": [],
+        "harvests": [
+          {
+            "id": 2,
+            "harvest_date": "2026-12-08"
+          },
+          {
+            "id": 1,
+            "harvest_date": "2026-12-07"
+          }
+        ]
+      }
+    },
+    "/farms/1/fields/1/cycles/1/expenses": {
+      "crop": "wheat",
+      "editable": true,
+      "data": [
+        {
+          "id": 4,
+          "crop_cycle_id": 1,
+          "amount_pkr": "5600.10",
+          "expense_date": "2026-12-08",
+          "category": "labour",
+          "phase": "cultivation",
+          "description": null,
+          "status": "actual",
+          "activity_id": null,
+          "harvest_id": null,
+          "version": 2,
+          "is_shared": true,
+          "crop_amount_pkr": "4500.10",
+          "share_id": 3
+        },
+        {
+          "id": 3,
+          "crop_cycle_id": 1,
+          "amount_pkr": "10750.25",
+          "expense_date": "2026-12-08",
+          "category": "transport",
+          "phase": "selling",
+          "description": null,
+          "status": "estimated",
+          "activity_id": null,
+          "harvest_id": null,
+          "version": 2,
+          "is_shared": true,
+          "crop_amount_pkr": "6250.25",
+          "share_id": 1
+        },
+        {
+          "id": 2,
+          "crop_cycle_id": 1,
+          "amount_pkr": "1800.00",
+          "expense_date": "2026-12-08",
+          "category": "storage",
+          "phase": "harvest_post_harvest",
+          "description": null,
+          "status": "actual",
+          "activity_id": null,
+          "harvest_id": null,
+          "version": 1,
+          "is_shared": false,
+          "crop_amount_pkr": "1800.00",
+          "share_id": null
+        },
+        {
+          "id": 1,
+          "crop_cycle_id": 1,
+          "amount_pkr": "48500.20",
+          "expense_date": "2026-12-08",
+          "category": "seeds",
+          "phase": "cultivation",
+          "description": null,
+          "status": "actual",
+          "activity_id": null,
+          "harvest_id": null,
+          "version": 1,
+          "is_shared": false,
+          "crop_amount_pkr": "48500.20",
+          "share_id": null
+        }
+      ],
+      "budget": {
+        "planned_pkr": "180000.50",
+        "spent_pkr": "54800.30",
+        "actual_count": 3,
+        "remaining_pkr": "125200.20",
+        "overrun_pkr": "0.00",
+        "utilization_pct": "30.44",
+        "phases": {
+          "cultivation": "53000.30",
+          "harvest_post_harvest": "1800.00",
+          "selling": "0.00"
+        },
+        "phase_percentages": {
+          "cultivation": "96.72",
+          "harvest_post_harvest": "3.28",
+          "selling": "0.00"
+        }
+      },
+      "meta": {
+        "current_page": 1,
+        "last_page": 1
+      }
+    },
+    "/farms/1/fields/1/cycles/1/harvests/1": {
+      "data": {
+        "id": 1,
+        "crop_cycle_id": 1,
+        "harvest_date": "2026-12-07",
+        "quantity": "47.125",
+        "unit": "maund",
+        "quantity_kg": "1885.000",
+        "grade": "A",
+        "notes": null,
+        "version": 1,
+        "balance": {
+          "harvested_kg": "1885.000",
+          "remaining_kg": "1795.000",
+          "remaining_maund": "44.875",
+          "loss_kg": "90.000",
+          "sold_kg": null,
+          "reserved_kg": null
+        }
+      },
+      "crop": "wheat",
+      "editable": true,
+      "corrections": []
+    },
+    "/farms/1/fields/1/cycles/1/harvests": {
+      "data": [
+        {
+          "id": 2,
+          "crop_cycle_id": 1,
+          "harvest_date": "2026-12-08",
+          "quantity": "566.125",
+          "unit": "kg",
+          "quantity_kg": "566.125",
+          "grade": "B",
+          "notes": null,
+          "version": 1,
+          "balance": {
+            "harvested_kg": "566.125",
+            "remaining_kg": "566.125",
+            "remaining_maund": "14.153125",
+            "loss_kg": "0.000",
+            "sold_kg": null,
+            "reserved_kg": null
+          }
+        },
+        {
+          "id": 1,
+          "crop_cycle_id": 1,
+          "harvest_date": "2026-12-07",
+          "quantity": "47.125",
+          "unit": "maund",
+          "quantity_kg": "1885.000",
+          "grade": "A",
+          "notes": null,
+          "version": 1,
+          "balance": {
+            "harvested_kg": "1885.000",
+            "remaining_kg": "1795.000",
+            "remaining_maund": "44.875",
+            "loss_kg": "90.000",
+            "sold_kg": null,
+            "reserved_kg": null
+          }
+        }
+      ],
+      "links": {
+        "first": "http://127.0.0.1:8319/api/v1/farms/1/fields/1/cycles/1/harvests?page=1",
+        "last": "http://127.0.0.1:8319/api/v1/farms/1/fields/1/cycles/1/harvests?page=1",
+        "prev": null,
+        "next": null
+      },
+      "meta": {
+        "current_page": 1,
+        "from": 1,
+        "last_page": 1,
+        "links": [
+          {
+            "url": null,
+            "label": "&laquo; Previous",
+            "page": null,
+            "active": false
+          },
+          {
+            "url": "http://127.0.0.1:8319/api/v1/farms/1/fields/1/cycles/1/harvests?page=1",
+            "label": "1",
+            "page": 1,
+            "active": true
+          },
+          {
+            "url": null,
+            "label": "Next &raquo;",
+            "page": null,
+            "active": false
+          }
+        ],
+        "path": "http://127.0.0.1:8319/api/v1/farms/1/fields/1/cycles/1/harvests",
+        "per_page": 25,
+        "to": 2,
+        "total": 2
+      },
+      "crop": "wheat",
+      "editable": true,
+      "balance": {
+        "harvested_kg": "2451.125",
+        "remaining_kg": "2361.125",
+        "remaining_maund": "59.028125",
+        "loss_kg": "90.000",
+        "sold_kg": null,
+        "reserved_kg": null
+      }
+    },
+    "/farms/1/fields/1/cycles/1/expenses/3": {
+      "crop": "wheat",
+      "editable": true,
+      "data": {
+        "id": 3,
+        "crop_cycle_id": 1,
+        "amount_pkr": "10750.25",
+        "expense_date": "2026-12-08",
+        "category": "transport",
+        "phase": "selling",
+        "description": null,
+        "status": "estimated",
+        "activity_id": null,
+        "harvest_id": null,
+        "version": 2,
+        "is_shared": true
+      }
+    },
+    "/farms/1/fields/1/cycles/1/expenses/3/crop-shares": {
+      "data": {
+        "expense_id": 3,
+        "amount_pkr": "10750.25",
+        "status": "estimated",
+        "is_shared": true,
+        "version": 2,
+        "shares": [
+          {
+            "cycle_id": 1,
+            "amount_pkr": "6250.25"
+          },
+          {
+            "cycle_id": 2,
+            "amount_pkr": "2500.00"
+          }
+        ],
+        "allocated_pkr": "8750.25",
+        "unallocated_pkr": "2000.00"
+      }
+    },
+    "/farms/1/fields/1/cycles/1/harvests/1/losses": {
+      "data": [
+        {
+          "id": 1,
+          "harvest_id": 1,
+          "loss_date": "2026-12-08",
+          "details": null,
+          "quantity": "2.25",
+          "unit": "maund",
+          "quantity_kg": "90.000",
+          "reversed_at": null,
+          "version": 1
+        }
+      ],
+      "meta": {
+        "current_page": 1,
+        "last_page": 1
+      },
+      "editable": true,
+      "balance": {
+        "harvested_kg": "1885.000",
+        "remaining_kg": "1795.000",
+        "remaining_maund": "44.875",
+        "loss_kg": "90.000",
+        "sold_kg": null,
+        "reserved_kg": null
+      }
+    }
+  },
+  "cycle": 1,
+  "batch": 1,
+  "expensePath": "/farms/1/fields/1/cycles/1/expenses",
+  "expense": 3
+}

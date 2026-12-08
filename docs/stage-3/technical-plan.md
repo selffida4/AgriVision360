@@ -46,7 +46,7 @@ Add tables incrementally. Preserve the existing hierarchy, cycle IDs, `crop_cycl
 | harvest_losses | Many per harvest. Store source amount/unit and canonical kg as above, recorded date, applicable details and version. Index harvest, date and ID. |
 | expenses | One original per expense, with source cycle, PKR amount using the cycle budget's decimal scale, expense date, category, selected phase, description, explicit MySQL expense status (`estimated` or `actual`), eligible activity/harvest links, allocation mode and version. Index source cycle/date/ID and linked IDs. Source cycle preserves provenance when an expense is shared. |
 | expense_crop_shares | Expense → many receiving cycles. Unique expense/cycle pair, amount in exact PKR, restrictive foreign keys and receiving-cycle index. Each share inherits its original expense's status. A change to an amount or share updates the original expense version. |
-| Write receipts and audit | For proposed retry protection, scope a unique submission key by actor and operation, associate it with a payload digest and confirmed resource. Store it in the same transaction. Record important corrections with actor, target, time, outcome and changed figures using the project's audit mechanism. Exclude tokens and private free text from diagnostics. |
+| Retry protection and audit | Each new harvest, loss or expense stores its submission key and payload digest on its own row. The unique key is scoped to its owning cycle for harvests and expenses, and to its batch for losses. Laravel checks the authenticated owner's hierarchy. Corrections and reversals write the audit and changed figures in the same transaction. |
 
 **Quantity.** Convert entered maunds using exactly 40 kg per maund. Accept positive quantities whose exact conversion fits the three-decimal kg column. For example, `2.000025` maunds represents `80.001` kg exactly. Reject an unrepresentable quantity at the input field. Derive remaining per batch as harvested kg less recorded loss kg, completed sold kg and active allocated kg. In A and B the last two sources have no implemented ledger. Return their availability explicitly and calculate the Stage 3 balance from actual harvests and losses. Aggregate complete authorized batches for the cycle, independent of the current page. Correct source records under audit and rederive totals.
 
@@ -54,7 +54,7 @@ Add tables incrementally. Preserve the existing hierarchy, cycle IDs, `crop_cycl
 
 **Atomic writes.** Follow the existing hierarchy lock order, acquiring farms, fields and cycles in stable ID order within each level, then the affected harvest or expense parent. For shares, include the source, previously assigned and newly requested target cycles. Re-read membership/version under lock and retry or reject stale work if the lock set changed. Recheck ownership, archive/closed state, eligible links and precision after locking. Recompute affected balances and caps. Persist all rows, receipt and required audit together. Concurrent losses cannot both spend the same remaining stock. A change to a shared expense cannot silently alter a closed crop's costs. Amount reductions below the existing shares fail atomically. A closed cycle requires audited reopening before a correction. Archived history remains readable. Harvest completion with zero harvest records remains valid.
 
-## Proposed API contract
+## API contract
 
 Paths below follow `/api/v1`. Here `C` expands to `/farms/{farm}/fields/{field}/cycles/{cycle}`. IDs in paths and submitted links are checked independently on the server. A receiving crop may read its share through its authorized overview. Shared expense writes resolve the original source and validate all affected records.
 
@@ -63,6 +63,8 @@ Paths below follow `/api/v1`. Here `C` expands to `/farms/{farm}/fields/{field}/
 | GET C/harvests · GET C/harvests/{h} | Page for list. | Paged dated batches plus whole-cycle balance. Detail includes original quantity/unit, normalized kg, grade/notes, recorded balance components, revision, authorized actions and access to history. |
 | POST C/harvests · PUT C/harvests/{h} | Harvest date, decimal quantity string, unit, optional grade/notes. Correction supplies revision. | Confirmed batch identity, original and normalized quantities and refreshed balance. |
 | GET or POST C/harvests/{h}/losses · PUT C/harvests/{h}/losses/{loss} | Paged history or dated loss quantity/unit and details. Correction supplies revision. | Ordered history on GET. A write returns the confirmed row and post-write batch balance. |
+| POST C/harvests/{h}/losses/{loss}/reverse | Current version. | Audited reversal, preserved original entry and restored batch availability. |
+| GET C/expenses/options | Authenticated Farmer with access to the requested cycle. | Category defaults, eligible links and owned cycle choices with their lifecycle data. |
 | GET C/expenses · GET C/expenses/{e} | Page and optional phase filter for list. | Rows including amount applicable to this crop, expense status and links, plus whole-cycle actual budget summary on list. Detail includes original expense, authorized actions, version and allocation summary. |
 | POST C/expenses · PUT C/expenses/{e} | Amount string, date, category, phase, description, explicit expense status on create, optional activity/harvest IDs. Resolve crop from the route. Update supplies version. | One confirmed expense and affected cycle IDs. Re-read confirmed budget and phase totals. |
 | POST C/expenses/{e}/confirm-actual | Current version and optional corrected decimal `amount_pkr`. The owning Farmer explicitly confirms. Route every status transition through this operation's validation, including any generic update path. | Same expense ID, actual status, committed amount and version, and freshly recalculated Laravel budget summaries for all affected cycles. |
@@ -72,11 +74,11 @@ Paths below follow `/api/v1`. Here `C` expands to `/farms/{farm}/fields/{field}/
 Use JSON resource envelopes and existing pagination conventions. Date-only form values use ISO calendar dates. Decimal values remain strings through HTTP, models and form fields. Keep nulls and unavailable-source metadata distinct from confirmed zeroes. Example fragments below are isolated **test fixtures**.
 
 ```json
-{"harvest_date":"2026-12-08","quantity":"2.000025","unit":"maund"}
+{"harvest_date":"2026-12-08","quantity":"2.000025","unit":"maund","submission_key":"example-harvest-key-01"}
 ```
 
 ```json
-{"data":{"id":41,"quantity":"2.000025","unit":"maund","quantity_kg":"80.001","balance":{"harvested_kg":"80.001","loss_kg":"0.000","remaining_kg":"80.001","sold_kg":null,"reserved_kg":null,"unavailable_sources":["sales","reservations"]}}}
+{"data":{"id":41,"quantity":"2.000025","unit":"maund","quantity_kg":"80.001","balance":{"harvested_kg":"80.001","loss_kg":"0.000","remaining_kg":"80.001","remaining_maund":"2.000025","sold_kg":null,"reserved_kg":null}}}
 ```
 
 ```json
