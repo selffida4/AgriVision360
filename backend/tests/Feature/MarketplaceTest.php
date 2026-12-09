@@ -113,6 +113,35 @@ class MarketplaceTest extends TestCase
         $this->get("$url/$image")->assertNotFound();
     }
 
+    public function test_enquiry_close_requires_response_confirmation_and_participation_and_preserves_first_closer(): void
+    {
+        $owner = $this->actor(User::PROVIDER);
+        $id = $this->postJson(self::LISTINGS, [...self::DRAFT, 'publish' => true])->assertCreated()->json('data.id');
+        $sender = $this->actor(User::FARMER);
+        foreach ([$sender, $owner] as $closer) {
+            Sanctum::actingAs($sender);
+            $enquiry = $this->postJson("/api/v1/marketplace/listings/$id/enquiries", ['message' => 'When?', 'submission_key' => (string) Str::uuid()])->assertCreated()->json('data.id');
+            $url = "/api/v1/marketplace/enquiries/$enquiry";
+            $this->postJson("$url/close", ['confirmed' => true])->assertConflict();
+            Sanctum::actingAs($owner);
+            $this->postJson("$url/respond", ['response' => 'Friday'])->assertOk();
+            $this->actor(User::FARMER);
+            $this->postJson("$url/close", ['confirmed' => true])->assertNotFound();
+            Sanctum::actingAs($closer);
+            $this->postJson("$url/close", [])->assertUnprocessable();
+            $closed = $this->postJson("$url/close", ['confirmed' => true])->assertOk()->assertJsonPath('data.closed_by', $closer->id)
+                ->assertJsonPath('data.status', 'closed')->assertJsonPath('data.message', 'When?')->assertJsonPath('data.response', 'Friday')->json('data.closed_at');
+            $this->assertNotNull($closed);
+            $this->travel(1)->minute();
+            Sanctum::actingAs($closer->id === $owner->id ? $sender : $owner);
+            $this->postJson("$url/close", ['confirmed' => true])->assertOk()->assertJsonPath('data.closed_at', $closed)->assertJsonPath('data.closed_by', $closer->id);
+            Sanctum::actingAs($owner);
+            $this->postJson("$url/respond", ['response' => 'Friday'])->assertConflict();
+        }
+        $this->assertDatabaseCount('crop_offers', 0);
+        $this->assertDatabaseCount('expenses', 0);
+    }
+
     public function test_offer_reports_require_a_party_to_the_real_offer(): void
     {
         $farmer = $this->actor(User::FARMER);

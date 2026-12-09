@@ -13,6 +13,7 @@ class HarvestRepository {
     data['remaining_kg'] as String,
     data['remaining_maund'] as String,
     data['loss_kg'] as String?,
+    data['reserved_kg'] as String?,
   );
   HarvestBatch _batch(_Json data) => HarvestBatch(
     data['id'] as int,

@@ -10,6 +10,160 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get mkIncomingOffers => 'Incoming offers';
+
+  @override
+  String get mkSubmittedOffers => 'Submitted offers';
+
+  @override
+  String get availableOnly => 'Available only';
+
+  @override
+  String get closedByOwner => 'Closed by listing owner';
+
+  @override
+  String get closedBySender => 'Closed by sender';
+
+  @override
+  String get closeEnquiry => 'Close enquiry';
+
+  @override
+  String get confirmEnquiryClose =>
+      'Close this enquiry? The message and response will remain in its history.';
+
+  @override
+  String get enquiryClosed => 'Enquiry closed.';
+
+  @override
+  String get mkOffers => 'Crop offers';
+
+  @override
+  String get mkSubmit => 'Submit offer';
+
+  @override
+  String get mkVerbal => 'Record verbal offer';
+
+  @override
+  String get mkAccepted => 'Accepted';
+
+  @override
+  String get mkProposed => 'Proposed';
+
+  @override
+  String get mkDeclined => 'Declined';
+
+  @override
+  String get mkWithdrawn => 'Withdrawn';
+
+  @override
+  String get mkCancelled => 'Cancelled';
+
+  @override
+  String get mkEnded => 'Ended';
+
+  @override
+  String get mkAccept => 'Accept offer';
+
+  @override
+  String get mkDecline => 'Decline offer';
+
+  @override
+  String get mkWithdraw => 'Withdraw offer';
+
+  @override
+  String get mkCancel => 'Cancel accepted offer';
+
+  @override
+  String get mkPrice => 'Offered price (PKR)';
+
+  @override
+  String get mkQty => 'Offered quantity';
+
+  @override
+  String get mkValidity => 'Validity in minutes (maximum 1,440)';
+
+  @override
+  String get mkWarning =>
+      'A proposal reserves no stock. Maximum validity is 24 hours.';
+
+  @override
+  String get mkManual => 'Manual verbal offer · fixed 24 hours';
+
+  @override
+  String get mkInApp => 'In-app offer';
+
+  @override
+  String get mkCosts =>
+      'Estimated selling costs (PKR). Leave unknown costs blank.';
+
+  @override
+  String get mkBuyer => 'Buyer name (optional)';
+
+  @override
+  String get mkContact => 'Buyer contact (optional)';
+
+  @override
+  String get mkNoOffers => 'No matching offers.';
+
+  @override
+  String get mkReserve => 'Reserved quantity';
+
+  @override
+  String get mkHistory => 'Status history';
+
+  @override
+  String get mkUnavailable =>
+      'Stock unavailable. New enquiries and offers are blocked.';
+
+  @override
+  String get mkNotice => 'Notifications';
+
+  @override
+  String get mkNoNotice => 'No notifications yet.';
+
+  @override
+  String get mkExpiredOffer => 'Offer expired';
+
+  @override
+  String get mkExpiredListing => 'Listing expired';
+
+  @override
+  String get mkOtherCost => 'Other selling costs';
+
+  @override
+  String get mkStatus => 'Offer status';
+
+  @override
+  String get mkListingId => 'Listing number';
+
+  @override
+  String get mkConfirm => 'Confirm';
+
+  @override
+  String get mkRead => 'Read';
+
+  @override
+  String get mkUnread => 'Unread';
+
+  @override
+  String get mkReceived => 'Offer received';
+
+  @override
+  String get mkEnquiryReceived => 'Enquiry received';
+
+  @override
+  String get mkEnquiryResponse => 'Enquiry answered';
+
+  @override
+  String get mkListingClosed => 'Listing closed';
+
+  @override
+  String get mkListingRemoved => 'Listing removed';
+
+  @override
+  String get mkOfferExpiry => 'Offer expires';
+
+  @override
   String get marketProposedPrice => 'Proposed price (PKR, optional)';
 
   @override
@@ -515,7 +669,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockSourcesNotice =>
-      'Based on recorded harvest and losses. Sales and reservations are not yet available.';
+      'Remaining stock accounts for recorded losses and accepted offers. Sale records are not yet available.';
 
   @override
   String get confirmCorrection => 'Save the corrected values to this record?';

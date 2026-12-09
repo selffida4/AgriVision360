@@ -115,14 +115,32 @@ class HomeScreen extends StatelessWidget {
               child: ListTile(
                 leading: Icon(icon),
                 title: Text(label),
-                subtitle: Text(l10n.stageOneEmpty),
+                subtitle:
+                    [
+                      l10n.offers,
+                      l10n.myListings,
+                      l10n.cropDiscovery,
+                    ].contains(label)
+                    ? null
+                    : Text(l10n.stageOneEmpty),
                 onTap:
                     account.role == AccountRole.farmer &&
                         label == l10n.dueActivities
                     ? () => context.push('/activities')
+                    : label == l10n.offers
+                    ? () => context.push('/offers')
+                    : label == l10n.myListings
+                    ? () => context.go('/listings')
+                    : label == l10n.cropDiscovery
+                    ? () => context.go('/marketplace')
                     : null,
               ),
             ),
+          ListTile(
+            leading: const Icon(Icons.notifications_outlined),
+            title: Text(l10n.mkNotice),
+            onTap: () => context.push('/notifications'),
+          ),
         ],
       ),
     );

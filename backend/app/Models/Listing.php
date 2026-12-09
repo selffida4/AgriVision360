@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 
 class Listing extends Model
 {
@@ -23,6 +24,10 @@ class Listing extends Model
         return $query->whereIn('category', $viewer->role === User::PROVIDER ? [...array_keys(self::BILLING), 'crop'] : array_keys(self::BILLING))
             ->whereIn('status', ['active', 'partially_available'])
             ->where('expires_at', '>', now())
+            ->where(fn ($q) => $q->where('category', '!=', 'crop')->orWhereIn('harvest_id',
+                DB::table('harvests as h')->join('crop_cycles as c', 'c.id', '=', 'h.crop_cycle_id')
+                    ->join('fields as f', 'f.id', '=', 'c.field_id')->join('farms as farm', 'farm.id', '=', 'f.farm_id')
+                    ->whereNull('f.archived_at')->whereNull('farm.archived_at')->whereNotIn('c.status', ['completed', 'archived'])->select('h.id')))
             ->whereIn('user_id', User::query()->where('account_status', 'active')->select('id'));
     }
 }

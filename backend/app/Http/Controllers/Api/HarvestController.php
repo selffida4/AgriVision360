@@ -8,6 +8,7 @@ use App\Models\Farm;
 use App\Models\Harvest;
 use App\Services\FarmHierarchy;
 use App\Services\HarvestStock;
+use Brick\Math\BigDecimal;
 use Illuminate\Support\Facades\DB;
 
 class HarvestController
@@ -28,8 +29,10 @@ class HarvestController
                     'at' => $row->created_at, 'before_kg' => json_decode($row->before_values, true)['quantity_kg'],
                     'after_kg' => json_decode($row->after_values, true)['quantity_kg'],
                 ]);
+
             return (new HarvestResource($record))->additional($context + ['corrections' => $history]);
         }
+
         return HarvestResource::collection($query->orderByDesc('harvest_date')->orderByDesc('id')->paginate(25))
             ->additional($context + ['balance' => $this->stock->cycle($cycle)]);
     }
@@ -37,6 +40,7 @@ class HarvestController
     public function save(HarvestRequest $request, Farm $farm, int $field, int $cycle, ?int $harvest = null)
     {
         $values = $request->values();
+
         return $this->hierarchy->write($request->user(), $farm, $field, function ($locked, $parent) use ($cycle, $harvest, $request, $values) {
             $crop = $parent->cycles()->lockForUpdate()->findOrFail($cycle);
             $query = Harvest::where('crop_cycle_id', $crop->id);
@@ -60,7 +64,8 @@ class HarvestController
                 if ($record->version !== (int) $request->validated('version')) {
                     return response()->json(['code' => 'stale_version'], 409);
                 }
-                if (\Brick\Math\BigDecimal::of($values['quantity_kg'])->isLessThan($this->stock->batch($record)['loss_kg'])) {
+                $balance = $this->stock->batch($record);
+                if (BigDecimal::of($values['quantity_kg'])->isLessThan(BigDecimal::of($balance['loss_kg'])->plus($balance['reserved_kg']))) {
                     return response()->json(['code' => 'insufficient_stock'], 409);
                 }
                 DB::table('record_corrections')->insert([
@@ -71,6 +76,7 @@ class HarvestController
                 $record->forceFill($values + ['version' => $record->version + 1]);
             }
             $record->save();
+
             return (new HarvestResource($record->refresh()))->response()->setStatusCode($harvest === null ? 201 : 200);
         });
     }

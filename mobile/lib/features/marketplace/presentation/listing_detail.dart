@@ -68,6 +68,28 @@ class _DetailState extends State<ListingDetail> {
             else if (row.category == 'crop')
               Text(l.marketContactForPrice),
             if (row.stale) Text(l.marketStale),
+            if (row.status == 'unavailable') Text(l.mkUnavailable),
+            if (row.category == 'crop') ...[
+              if (own)
+                OutlinedButton(
+                  onPressed: () => context.push('/offers?listing=${row.id}'),
+                  child: Text(l.mkOffers),
+                ),
+              FilledButton(
+                onPressed:
+                    (own
+                        ? ['active', 'partially_available'].contains(row.status)
+                        : row.canPropose)
+                    ? () async {
+                        await context.push(
+                          '/marketplace/listing/${row.id}/offer',
+                        );
+                        if (context.mounted) await vm.loadDetail(row.id);
+                      }
+                    : null,
+                child: Text(own ? l.mkVerbal : l.mkSubmit),
+              ),
+            ],
             if (row.priceUpdated != null)
               Text(
                 '${l.marketPriceUpdated} · ${MaterialLocalizations.of(context).formatMediumDate(row.priceUpdated!)}',
@@ -114,16 +136,17 @@ class _DetailState extends State<ListingDetail> {
                 ),
               if (row.contact != null)
                 SelectableText('${l.phone} · ${row.contact}'),
-              if (row.canEnquire)
-                FilledButton(
-                  onPressed: () async {
-                    await context.push(
-                      '/marketplace/listing/${row.id}/enquire',
-                    );
-                    if (context.mounted) await vm.loadDetail(row.id);
-                  },
-                  child: Text(l.marketSendEnquiry),
-                ),
+              FilledButton(
+                onPressed: !row.canEnquire
+                    ? null
+                    : () async {
+                        await context.push(
+                          '/marketplace/listing/${row.id}/enquire',
+                        );
+                        if (context.mounted) await vm.loadDetail(row.id);
+                      },
+                child: Text(l.marketSendEnquiry),
+              ),
               OutlinedButton.icon(
                 onPressed: vm.busy ? null : () => vm.favouriteDetail(row),
                 icon: Icon(

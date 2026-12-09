@@ -6,6 +6,9 @@ import 'package:flutter/foundation.dart';
 
 import '../../../core/network/api_client.dart';
 import '../data/market_repository.dart';
+import '../data/offer_repository.dart';
+
+import 'dart:convert';
 
 String _submissionKey() {
   final random = Random.secure();
@@ -19,6 +22,62 @@ String _submissionKey() {
 class MarketViewModel extends ChangeNotifier {
   MarketViewModel(this.repo);
   final MarketRepository repo;
+  late final _offers = OfferRepository(repo.api);
+  Offer? offer;
+  List<Offer> offers = [];
+  List<MarketNotice> notices = [];
+  int marketPage = 1, marketLast = 1;
+  int? offerCount;
+  String? _offerPayload, _offerKey;
+  Future<bool> loadOffers(int page, String status, String listing) =>
+      _run(() async {
+        final r = await _offers.page(page, status, listing);
+        offers = r.rows;
+        offerCount = r.total;
+        marketPage = page;
+        marketLast = r.last;
+      });
+  Future<bool> loadOffer(int id) => _run(() async {
+    offer = await _offers.get(id);
+  });
+  Future<bool> sendOffer(int listing, OfferInput v) => _run(() async {
+    final fingerprint = jsonEncode([
+      listing,
+      v.quantity,
+      v.unit,
+      v.price,
+      v.basis,
+      v.minutes,
+      v.costs,
+      v.buyer,
+      v.contact,
+    ]);
+    if (fingerprint != _offerPayload) {
+      _offerPayload = fingerprint;
+      _offerKey = _submissionKey();
+    }
+    await _offers.post(listing, v, _offerKey!);
+  });
+  Future<bool> action(int id, String action) async {
+    final ok = await _run(() async {
+      offer = await _offers.change(id, action);
+    });
+    if (!ok && error?.status == 409) {
+      await loadOffer(id);
+    }
+    return ok;
+  }
+
+  Future<bool> loadNotices(int page) => _run(() async {
+    final r = await _offers.notices(page);
+    notices = r.rows;
+    marketPage = page;
+    marketLast = r.last;
+  });
+  Future<bool> readNotice(int id) => _run(() => _offers.read(id));
+  Future<bool> closeEnquiry(int id) => _run(() async {
+    enquiry = await repo.closeEnquiry(id);
+  });
   Future<bool> openContact(bool whatsapp) async {
     final phone = detail?.contact;
     if (phone == null) return false;

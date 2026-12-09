@@ -95,6 +95,306 @@ abstract class AppLocalizations {
     Locale('ur'),
   ];
 
+  /// No description provided for @mkIncomingOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming offers'**
+  String get mkIncomingOffers;
+
+  /// No description provided for @mkSubmittedOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted offers'**
+  String get mkSubmittedOffers;
+
+  /// No description provided for @availableOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Available only'**
+  String get availableOnly;
+
+  /// No description provided for @closedByOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed by listing owner'**
+  String get closedByOwner;
+
+  /// No description provided for @closedBySender.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed by sender'**
+  String get closedBySender;
+
+  /// No description provided for @closeEnquiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Close enquiry'**
+  String get closeEnquiry;
+
+  /// No description provided for @confirmEnquiryClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close this enquiry? The message and response will remain in its history.'**
+  String get confirmEnquiryClose;
+
+  /// No description provided for @enquiryClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Enquiry closed.'**
+  String get enquiryClosed;
+
+  /// No description provided for @mkOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop offers'**
+  String get mkOffers;
+
+  /// No description provided for @mkSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit offer'**
+  String get mkSubmit;
+
+  /// No description provided for @mkVerbal.
+  ///
+  /// In en, this message translates to:
+  /// **'Record verbal offer'**
+  String get mkVerbal;
+
+  /// No description provided for @mkAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get mkAccepted;
+
+  /// No description provided for @mkProposed.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed'**
+  String get mkProposed;
+
+  /// No description provided for @mkDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get mkDeclined;
+
+  /// No description provided for @mkWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn'**
+  String get mkWithdrawn;
+
+  /// No description provided for @mkCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get mkCancelled;
+
+  /// No description provided for @mkEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get mkEnded;
+
+  /// No description provided for @mkAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept offer'**
+  String get mkAccept;
+
+  /// No description provided for @mkDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline offer'**
+  String get mkDecline;
+
+  /// No description provided for @mkWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw offer'**
+  String get mkWithdraw;
+
+  /// No description provided for @mkCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel accepted offer'**
+  String get mkCancel;
+
+  /// No description provided for @mkPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Offered price (PKR)'**
+  String get mkPrice;
+
+  /// No description provided for @mkQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Offered quantity'**
+  String get mkQty;
+
+  /// No description provided for @mkValidity.
+  ///
+  /// In en, this message translates to:
+  /// **'Validity in minutes (maximum 1,440)'**
+  String get mkValidity;
+
+  /// No description provided for @mkWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'A proposal reserves no stock. Maximum validity is 24 hours.'**
+  String get mkWarning;
+
+  /// No description provided for @mkManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual verbal offer · fixed 24 hours'**
+  String get mkManual;
+
+  /// No description provided for @mkInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'In-app offer'**
+  String get mkInApp;
+
+  /// No description provided for @mkCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated selling costs (PKR). Leave unknown costs blank.'**
+  String get mkCosts;
+
+  /// No description provided for @mkBuyer.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyer name (optional)'**
+  String get mkBuyer;
+
+  /// No description provided for @mkContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyer contact (optional)'**
+  String get mkContact;
+
+  /// No description provided for @mkNoOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching offers.'**
+  String get mkNoOffers;
+
+  /// No description provided for @mkReserve.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved quantity'**
+  String get mkReserve;
+
+  /// No description provided for @mkHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Status history'**
+  String get mkHistory;
+
+  /// No description provided for @mkUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock unavailable. New enquiries and offers are blocked.'**
+  String get mkUnavailable;
+
+  /// No description provided for @mkNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get mkNotice;
+
+  /// No description provided for @mkNoNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet.'**
+  String get mkNoNotice;
+
+  /// No description provided for @mkExpiredOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer expired'**
+  String get mkExpiredOffer;
+
+  /// No description provided for @mkExpiredListing.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing expired'**
+  String get mkExpiredListing;
+
+  /// No description provided for @mkOtherCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Other selling costs'**
+  String get mkOtherCost;
+
+  /// No description provided for @mkStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer status'**
+  String get mkStatus;
+
+  /// No description provided for @mkListingId.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing number'**
+  String get mkListingId;
+
+  /// No description provided for @mkConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get mkConfirm;
+
+  /// No description provided for @mkRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get mkRead;
+
+  /// No description provided for @mkUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get mkUnread;
+
+  /// No description provided for @mkReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer received'**
+  String get mkReceived;
+
+  /// No description provided for @mkEnquiryReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Enquiry received'**
+  String get mkEnquiryReceived;
+
+  /// No description provided for @mkEnquiryResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'Enquiry answered'**
+  String get mkEnquiryResponse;
+
+  /// No description provided for @mkListingClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing closed'**
+  String get mkListingClosed;
+
+  /// No description provided for @mkListingRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing removed'**
+  String get mkListingRemoved;
+
+  /// No description provided for @mkOfferExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer expires'**
+  String get mkOfferExpiry;
+
   /// No description provided for @marketProposedPrice.
   ///
   /// In en, this message translates to:
@@ -1082,7 +1382,7 @@ abstract class AppLocalizations {
   /// No description provided for @stockSourcesNotice.
   ///
   /// In en, this message translates to:
-  /// **'Based on recorded harvest and losses. Sales and reservations are not yet available.'**
+  /// **'Remaining stock accounts for recorded losses and accepted offers. Sale records are not yet available.'**
   String get stockSourcesNotice;
 
   /// No description provided for @confirmCorrection.

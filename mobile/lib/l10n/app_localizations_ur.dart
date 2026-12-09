@@ -10,6 +10,160 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
+  String get mkIncomingOffers => 'موصولہ پیشکشیں';
+
+  @override
+  String get mkSubmittedOffers => 'بھیجی گئی پیشکشیں';
+
+  @override
+  String get availableOnly => 'صرف دستیاب';
+
+  @override
+  String get closedByOwner => 'اشتہار کے مالک نے بند کیا';
+
+  @override
+  String get closedBySender => 'بھیجنے والے نے بند کیا';
+
+  @override
+  String get closeEnquiry => 'استفسار بند کریں';
+
+  @override
+  String get confirmEnquiryClose =>
+      'استفسار بند کریں؟ پیغام اور جواب تاریخ میں محفوظ رہیں گے۔';
+
+  @override
+  String get enquiryClosed => 'استفسار بند ہو گیا۔';
+
+  @override
+  String get mkOffers => 'فصل کی پیشکشیں';
+
+  @override
+  String get mkSubmit => 'پیشکش بھیجیں';
+
+  @override
+  String get mkVerbal => 'زبانی پیشکش درج کریں';
+
+  @override
+  String get mkAccepted => 'منظور شدہ';
+
+  @override
+  String get mkProposed => 'مجوزہ';
+
+  @override
+  String get mkDeclined => 'مسترد';
+
+  @override
+  String get mkWithdrawn => 'واپس لی گئی';
+
+  @override
+  String get mkCancelled => 'منسوخ';
+
+  @override
+  String get mkEnded => 'ختم شدہ';
+
+  @override
+  String get mkAccept => 'پیشکش قبول کریں';
+
+  @override
+  String get mkDecline => 'پیشکش مسترد کریں';
+
+  @override
+  String get mkWithdraw => 'پیشکش واپس لیں';
+
+  @override
+  String get mkCancel => 'قبول شدہ پیشکش منسوخ کریں';
+
+  @override
+  String get mkPrice => 'پیش کردہ قیمت (روپے)';
+
+  @override
+  String get mkQty => 'پیش کردہ مقدار';
+
+  @override
+  String get mkValidity => 'مدت منٹوں میں (زیادہ سے زیادہ ۱٬۴۴۰)';
+
+  @override
+  String get mkWarning =>
+      'پیشکش سے مقدار محفوظ نہیں ہوتی۔ زیادہ سے زیادہ مدت ۲۴ گھنٹے ہے۔';
+
+  @override
+  String get mkManual => 'زبانی پیشکش · مقررہ مدت ۲۴ گھنٹے';
+
+  @override
+  String get mkInApp => 'ایپ کی پیشکش';
+
+  @override
+  String get mkCosts =>
+      'فروخت کے تخمینی اخراجات (روپے)۔ نامعلوم اخراجات خالی چھوڑیں۔';
+
+  @override
+  String get mkBuyer => 'خریدار کا نام (اختیاری)';
+
+  @override
+  String get mkContact => 'خریدار کا رابطہ (اختیاری)';
+
+  @override
+  String get mkNoOffers => 'کوئی متعلقہ پیشکش نہیں۔';
+
+  @override
+  String get mkReserve => 'محفوظ مقدار';
+
+  @override
+  String get mkHistory => 'حالت کی تاریخ';
+
+  @override
+  String get mkUnavailable =>
+      'مقدار دستیاب نہیں۔ نئے استفسارات اور پیشکشیں بند ہیں۔';
+
+  @override
+  String get mkNotice => 'اطلاعات';
+
+  @override
+  String get mkNoNotice => 'ابھی کوئی اطلاع نہیں۔';
+
+  @override
+  String get mkExpiredOffer => 'پیشکش کی مدت ختم ہو گئی';
+
+  @override
+  String get mkExpiredListing => 'اشتہار کی مدت ختم ہو گئی';
+
+  @override
+  String get mkOtherCost => 'فروخت کے دیگر اخراجات';
+
+  @override
+  String get mkStatus => 'پیشکش کی حالت';
+
+  @override
+  String get mkListingId => 'اشتہار نمبر';
+
+  @override
+  String get mkConfirm => 'تصدیق کریں';
+
+  @override
+  String get mkRead => 'پڑھی گئی';
+
+  @override
+  String get mkUnread => 'نئی اطلاع';
+
+  @override
+  String get mkReceived => 'پیشکش موصول ہوئی';
+
+  @override
+  String get mkEnquiryReceived => 'استفسار موصول ہوا';
+
+  @override
+  String get mkEnquiryResponse => 'استفسار کا جواب موصول ہوا';
+
+  @override
+  String get mkListingClosed => 'اشتہار بند ہو گیا';
+
+  @override
+  String get mkListingRemoved => 'اشتہار ہٹا دیا گیا';
+
+  @override
+  String get mkOfferExpiry => 'پیشکش کی آخری مدت';
+
+  @override
   String get marketProposedPrice => 'مجوزہ قیمت (روپے، اختیاری)';
 
   @override
@@ -516,7 +670,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get stockSourcesNotice =>
-      'یہ مقدار درج شدہ پیداوار اور نقصان پر مبنی ہے۔ فروخت اور محفوظ مقدار کا ریکارڈ ابھی دستیاب نہیں۔';
+      'باقی مقدار میں درج نقصان اور قبول کردہ پیشکشوں کی محفوظ مقدار شاملِ حساب ہے۔ فروخت کا ریکارڈ ابھی دستیاب نہیں۔';
 
   @override
   String get confirmCorrection =>

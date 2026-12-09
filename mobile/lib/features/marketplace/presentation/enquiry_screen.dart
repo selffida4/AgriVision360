@@ -237,6 +237,42 @@ class _EnquiryState extends State<EnquiryScreen> {
                         '${l.rupeePrefix} ${row.price} · ${marketLabel(l, row.basis!)}',
                       ),
                     if (row.response != null) Text(row.response!),
+                    if (row.closedAt != null)
+                      Text(
+                        '${row.closedBy == row.owner ? l.closedByOwner : l.closedBySender} · ${MaterialLocalizations.of(context).formatMediumDate(row.closedAt!)}',
+                      ),
+                    if (row.status == 'responded')
+                      OutlinedButton(
+                        onPressed: vm.busy
+                            ? null
+                            : () async {
+                                final ok = await showDialog<bool>(
+                                  context: context,
+                                  builder: (c) => AlertDialog(
+                                    title: Text(l.closeEnquiry),
+                                    content: Text(l.confirmEnquiryClose),
+                                    actions: [
+                                      TextButton(
+                                        onPressed: () =>
+                                            Navigator.pop(c, false),
+                                        child: Text(l.farmCancel),
+                                      ),
+                                      FilledButton(
+                                        onPressed: () => Navigator.pop(c, true),
+                                        child: Text(l.closeEnquiry),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                                if (ok == true &&
+                                    context.mounted &&
+                                    await vm.closeEnquiry(row.id) &&
+                                    context.mounted) {
+                                  showStatus(context, l.enquiryClosed);
+                                }
+                              },
+                        child: Text(l.closeEnquiry),
+                      ),
                     if (row.owner == owner && row.status == 'new') ...[
                       input(message, l.marketReply, 'response'),
                       FilledButton(

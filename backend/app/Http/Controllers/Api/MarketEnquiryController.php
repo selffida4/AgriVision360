@@ -18,7 +18,7 @@ class MarketEnquiryController
     {
         return DB::table('market_enquiries as e')->join('listings as l', 'l.id', '=', 'e.listing_id')
             ->where(fn ($q) => $q->where('e.sender_id', $user->id)->orWhere('l.user_id', $user->id))
-            ->select(['e.id', 'e.listing_id', 'e.sender_id', 'e.message', 'e.response', 'e.status', 'e.quantity', 'e.unit', 'e.price_pkr', 'e.price_basis', 'e.created_at', 'e.updated_at', 'l.user_id as owner_id', 'l.title']);
+            ->select(['e.id', 'e.listing_id', 'e.sender_id', 'e.message', 'e.response', 'e.status', 'e.quantity', 'e.unit', 'e.price_pkr', 'e.price_basis', 'e.created_at', 'e.updated_at', 'e.responded_at', 'e.closed_at', 'e.closed_by', 'l.user_id as owner_id', 'l.title']);
     }
 
     public function index(Request $request, ?int $id = null)
@@ -86,12 +86,28 @@ class MarketEnquiryController
                 return response()->json(['data' => ['id' => $id]]);
             }
             abort_unless($row->status === 'new', 409);
-            DB::table('market_enquiries')->where('id', $id)->update(['status' => 'responded', 'response' => $data['response'], 'updated_at' => now()]);
+            DB::table('market_enquiries')->where('id', $id)->update(['status' => 'responded', 'response' => $data['response'], 'responded_at' => now(), 'updated_at' => now()]);
             if (User::whereKey($row->sender_id)->value('role') === User::PROVIDER) {
                 $this->notify($row->sender_id, 'enquiry_response', $id);
             }
 
             return response()->json(['data' => ['id' => $id]]);
+        }, 3);
+    }
+
+    public function close(Request $request, int $id)
+    {
+        $request->validate(['confirmed' => ['required', 'accepted']]);
+
+        return DB::transaction(function () use ($request, $id) {
+            $entry = $this->visible($request->user())->where('e.id', $id)->lockForUpdate()->firstOrFail();
+            if ($entry->status !== 'closed') {
+                abort_unless($entry->status === 'responded', 409);
+                $time = now();
+                DB::table('market_enquiries')->where('id', $id)->update(['status' => 'closed', 'closed_by' => $request->user()->id, 'closed_at' => $time, 'updated_at' => $time]);
+            }
+
+            return response()->json(['data' => $this->visible($request->user())->where('e.id', $id)->firstOrFail()]);
         }, 3);
     }
 

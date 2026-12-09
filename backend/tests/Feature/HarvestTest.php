@@ -116,6 +116,140 @@ class HarvestTest extends TestCase
         $this->postJson($url, [...$input, 'submission_key' => (string) Str::uuid()])->assertConflict();
         $this->postJson($url, $input)->assertOk()->assertJsonPath('data.id', $enquiry);
         $this->assertDatabaseCount('market_enquiries', 1);
+        $this->getJson("/api/v1/marketplace/listings/$listing")->assertJsonPath('data.status', 'unavailable');
+        Sanctum::actingAs($this->owner);
+        $loss = DB::table('harvest_losses')->where('harvest_id', $batch)->value('id');
+        $this->postJson($this->path."/$batch/losses/$loss/reverse", ['version' => 1])->assertOk();
+        Sanctum::actingAs($provider);
+        $this->getJson('/api/v1/marketplace/listings?available_only=1')->assertJsonPath('data.0.id', $listing)->assertJsonPath('data.0.remaining_kg', '80.001');
+    }
+
+    public function test_failed_acceptance_notification_rolls_back_reservation_and_history(): void
+    {
+        $this->cycle->forceFill(['crop' => 'rice'])->save();
+        $batch = $this->postJson($this->path, $this->payload)->assertCreated()->json('data.id');
+        $listing = $this->postJson('/api/v1/marketplace/crop-listings', ['harvest_id' => $batch, 'location' => 'QA', 'advertised_quantity' => '2', 'quantity_unit' => 'maund', 'publish' => true])->assertCreated()->json('data.id');
+        Sanctum::actingAs($this->account('03000000391', User::PROVIDER));
+        $offer = $this->postJson("/api/v1/marketplace/listings/$listing/offers", ['quantity' => '1', 'unit' => 'maund', 'price_pkr' => '7000', 'price_basis' => 'per_maund', 'valid_minutes' => 60, 'submission_key' => (string) Str::uuid()])->assertCreated()->json('data.id');
+        Sanctum::actingAs($this->owner);
+        DB::connection()->beforeExecuting(function (string $sql) {
+            if (str_starts_with($sql, 'insert') && str_contains($sql, 'market_notifications')) {
+                throw new \RuntimeException('Simulated notification write failure');
+            }
+        });
+        $this->postJson("/api/v1/marketplace/offers/$offer/accept", ['confirmed' => true])->assertInternalServerError();
+        $this->assertDatabaseHas('crop_offers', ['id' => $offer, 'status' => 'proposed']);
+        $this->assertDatabaseMissing('crop_offer_history', ['offer_id' => $offer, 'status' => 'accepted']);
+        $this->getJson($this->path)->assertJsonPath('balance.remaining_kg', '80.001')->assertJsonPath('balance.reserved_kg', '0.000');
+    }
+
+    public function test_manual_offer_provenance_expiry_and_recipient_scoped_notification_reads(): void
+    {
+        $this->cycle->forceFill(['crop' => 'rice'])->save();
+        $batch = $this->postJson($this->path, $this->payload)->assertCreated()->json('data.id');
+        $id = $this->postJson('/api/v1/marketplace/crop-listings', ['harvest_id' => $batch, 'location' => 'Farm', 'advertised_quantity' => '1', 'quantity_unit' => 'kg', 'publish' => true])->assertCreated()->json('data.id');
+        $out = "/api/v1/marketplace/listings/$id/offers";
+        $offers = '/api/v1/marketplace/offers';
+        $notices = '/api/v1/marketplace/notifications';
+        $terms = ['quantity' => '900', 'unit' => 'kg', 'price_pkr' => '25.50', 'price_basis' => 'per_kg', 'estimated_costs' => ['transport' => null, 'packaging' => '0.00'], 'submission_key' => (string) Str::uuid()];
+        $this->postJson($out, [...$terms, 'valid_minutes' => 5])->assertUnprocessable();
+        $manual = $this->postJson($out, $terms)->assertCreated()->json('data.id');
+        $this->getJson("$offers/$manual")->assertJsonPath('data.source', 'manual')->assertJsonPath('data.estimated_costs.transport', null)->assertJsonPath('data.estimated_costs.packaging', '0.00');
+        $this->postJson("$offers/$manual/accept", ['confirmed' => true])->assertConflict();
+        $sp = $this->account('03000000393', User::PROVIDER);
+        Sanctum::actingAs($sp);
+        $this->getJson("$offers/$manual")->assertNotFound();
+        $this->postJson($out, [...$terms, 'valid_minutes' => 1441])->assertUnprocessable();
+        $offer = $this->postJson($out, [...$terms, 'submission_key' => (string) Str::uuid(), 'valid_minutes' => 15])->assertCreated()->json('data.id');
+        $this->travel(16)->minutes();
+        $this->getJson("$offers/$offer")->assertJsonPath('data.status', 'expired');
+        $this->getJson("$offers/$offer")->assertJsonCount(2, 'data.history');
+        $notice = $this->getJson($notices)->assertJsonCount(1, 'data')->assertJsonPath('data.0.event', 'offer_expired')->json('data.0.id');
+        $time = $this->putJson("$notices/$notice/read")->assertOk()->json('data.read_at');
+        $this->travel(1)->minute();
+        $this->putJson("$notices/$notice/read")->assertJsonPath('data.read_at', $time);
+        Sanctum::actingAs($this->owner);
+        $this->putJson("$notices/$notice/read")->assertNotFound();
+        $this->getJson("$offers/$manual")->assertJsonPath('data.status', 'proposed');
+        $this->travel(24)->hours();
+        $this->getJson("$offers/$manual")->assertJsonPath('data.status', 'expired');
+        $this->getJson($this->path)->assertJsonPath('balance.reserved_kg', '0.000');
+    }
+
+    public function test_cancelling_an_accepted_offer_preserves_restrictions_and_expiry(): void
+    {
+        $this->cycle->forceFill(['crop' => 'rice'])->save();
+        $batch = $this->postJson($this->path, $this->payload)->assertCreated()->json('data.id');
+        $provider = $this->account('03000000392', User::PROVIDER);
+        foreach (['closed', 'expired', 'removed', 'hidden', 'suspended'] as $restriction) {
+            Sanctum::actingAs($this->owner);
+            $listing = $this->postJson('/api/v1/marketplace/crop-listings', ['harvest_id' => $batch, 'advertised_quantity' => '1', 'quantity_unit' => 'kg', 'location' => 'Site', 'publish' => true])->assertCreated()->json('data');
+            $id = $listing['id'];
+            $path = "/api/v1/marketplace/listings/$id";
+            Sanctum::actingAs($provider);
+            $this->putJson("$path/favourite", ['saved' => true])->assertOk();
+            $offer = $this->postJson("$path/offers", ['quantity' => '80.001', 'unit' => 'kg', 'price_basis' => 'per_kg', 'price_pkr' => '11.90', 'valid_minutes' => 20, 'submission_key' => (string) Str::uuid()])->assertCreated()->json('data.id');
+            $actions = "/api/v1/marketplace/offers/$offer";
+            Sanctum::actingAs($this->owner);
+            $this->postJson("$actions/accept", ['confirmed' => true])->assertOk();
+            if ($restriction === 'closed') {
+                $this->postJson("$path/close")->assertOk();
+            } elseif ($restriction === 'expired') {
+                $this->travel(31)->days();
+            } elseif ($restriction === 'suspended') {
+                $this->owner->forceFill(['account_status' => 'suspended'])->save();
+            } else {
+                DB::table('listings')->where('id', $id)->update(['status' => $restriction]);
+            }
+            Sanctum::actingAs($provider);
+            $this->postJson("$actions/cancel", ['confirmed' => true])->assertOk()->assertJsonPath('data.remaining_kg', '80.001');
+            $this->getJson($path)->assertNotFound();
+            $this->getJson('/api/v1/marketplace/listings?saved=1')->assertJsonCount(0, 'data');
+            $this->assertSame(substr($listing['expires_at'], 0, 10), substr((string) DB::table('listings')->where('id', $id)->value('expires_at'), 0, 10));
+            $this->getJson($actions)->assertJsonPath('data.status', 'cancelled')->assertJsonCount(3, 'data.history');
+            if ($restriction === 'suspended') {
+                $this->owner->forceFill(['account_status' => 'active'])->save();
+            }
+        }
+    }
+
+    public function test_reserved_stock_visibility_actions_and_cancellation_restore_only_eligible_listings(): void
+    {
+        $this->cycle->forceFill(['crop' => 'rice'])->save();
+        $batch = $this->postJson($this->path, $this->payload)->assertCreated()->json('data.id');
+        $listing = $this->postJson('/api/v1/marketplace/crop-listings', ['harvest_id' => $batch, 'location' => 'Farm', 'advertised_quantity' => '80', 'quantity_unit' => 'kg', 'publish' => true])->assertCreated()->json('data');
+        $path = '/api/v1/marketplace/listings/'.$listing['id'];
+        $all = '/api/v1/marketplace/listings';
+        $offers = '/api/v1/marketplace/offers';
+        $provider = $this->account('03000000396', User::PROVIDER);
+        Sanctum::actingAs($provider);
+        $this->putJson("$path/favourite", ['saved' => true])->assertOk();
+        $proposal = ['quantity' => '80.001', 'unit' => 'kg', 'price_pkr' => '910.25', 'price_basis' => 'per_kg', 'valid_minutes' => 45];
+        $first = $this->postJson("$path/offers", [...$proposal, 'submission_key' => (string) Str::uuid()])->assertCreated()->json('data.id');
+        $second = $this->postJson("$path/offers", [...$proposal, 'submission_key' => (string) Str::uuid()])->assertCreated()->json('data.id');
+        Sanctum::actingAs($this->owner);
+        $this->postJson("$offers/$first/accept", ['confirmed' => true])->assertOk()->assertJsonPath('data.remaining_kg', '0.000');
+        $this->postJson("$offers/$second/accept", ['confirmed' => true])->assertConflict();
+        $this->getJson($this->path)->assertJsonPath('balance.reserved_kg', '80.001');
+        Sanctum::actingAs($provider);
+        foreach ([$all, "$all?saved=1"] as $endpoint) {
+            $this->getJson($endpoint)->assertJsonCount(1, 'data')->assertJsonPath('data.0.status', 'unavailable');
+        }
+        $this->getJson("$all?saved=1&available_only=1")->assertJsonCount(0, 'data');
+        $this->getJson($path)->assertJsonPath('data.can_enquire', false)->assertJsonPath('data.can_propose', false)->assertJsonPath('data.advertised_quantity', '80');
+        $this->postJson("$path/offers", [...$proposal, 'submission_key' => (string) Str::uuid()])->assertConflict();
+        $this->postJson("$path/enquiries", ['submission_key' => (string) Str::uuid()])->assertConflict();
+        $this->postJson("$offers/$first/cancel", ['confirmed' => true])->assertOk();
+        $this->postJson("$offers/$first/cancel", ['confirmed' => true])->assertOk();
+        $this->getJson("$all?available_only=1")->assertJsonCount(1, 'data')->assertJsonPath('data.0.remaining_kg', '80.001');
+        $this->getJson($path)->assertJsonPath('data.expires_at', $listing['expires_at']);
+        Sanctum::actingAs($this->owner);
+        $this->postJson("$offers/$second/accept", ['confirmed' => true])->assertOk();
+        $this->postJson("$path/pause")->assertOk();
+        Sanctum::actingAs($provider);
+        $this->postJson("$offers/$second/cancel", ['confirmed' => true])->assertOk();
+        $this->getJson("$all?saved=1")->assertJsonCount(0, 'data');
+        $this->getJson($path)->assertNotFound();
     }
 
     public function test_marketplace_batch_picker_uses_owned_editable_harvests_and_current_balance(): void
@@ -272,6 +406,82 @@ class HarvestTest extends TestCase
             DB::setDefaultConnection($primary);
             DB::purge('publisher');
             DB::purge('resumer');
+        }
+    }
+
+    public function test_competing_offer_and_loss_recheck_reserved_stock_on_mysql(): void
+    {
+        if (DB::getDriverName() !== 'mysql') {
+            $this->markTestSkipped('Requires independent InnoDB connections.');
+        }
+        $primary = DB::getDefaultConnection();
+        $cfg = config('database.connections.'.$primary);
+        config(['database.connections.offer_a' => $cfg, 'database.connections.offer_b' => $cfg]);
+        DB::setDefaultConnection('offer_a');
+        $owner = $this->account('03000000395', User::FARMER);
+        $provider = $this->account('03000000394', User::PROVIDER);
+        Sanctum::actingAs($owner);
+        $farm = Farm::forceCreate(['user_id' => $owner->id, 'name' => 'Race', 'location' => 'QA']);
+        $field = $farm->fields()->create(['name' => 'North', 'location' => 'QA', 'area' => '2', 'area_unit' => 'acre']);
+        $cycle = $field->cycles()->create();
+        $cycle->forceFill(['crop' => 'wheat'])->save();
+        $path = "/api/v1/farms/$farm->id/fields/$field->id/cycles/$cycle->id/harvests";
+        $batch = $this->postJson($path, $this->payload)->assertCreated()->json('data.id');
+        $listing = $this->postJson('/api/v1/marketplace/crop-listings', ['harvest_id' => $batch, 'location' => 'Site', 'advertised_quantity' => '80', 'quantity_unit' => 'kg', 'publish' => true])->assertCreated()->json('data.id');
+        $list = "/api/v1/marketplace/listings/$listing/offers";
+        $url = '/api/v1/marketplace/offers';
+        Sanctum::actingAs($provider);
+        $terms = ['quantity' => '65', 'unit' => 'kg', 'price_basis' => 'per_kg', 'price_pkr' => '20.50', 'valid_minutes' => 20];
+        $one = $this->postJson($list, [...$terms, 'submission_key' => (string) Str::uuid()])->assertCreated()->json('data.id');
+        $two = $this->postJson($list, [...$terms, 'submission_key' => (string) Str::uuid()])->assertCreated()->json('data.id');
+        Sanctum::actingAs($owner);
+        $loss = ['quantity' => '20', 'unit' => 'kg', 'loss_date' => '2026-12-09', 'submission_key' => 'competing-loss-0001'];
+        try {
+            DB::connection('offer_b')->statement('SET SESSION innodb_lock_wait_timeout=1');
+            $attempted = false;
+            DB::connection()->beforeExecuting(function ($sql) use (&$attempted, $url, $two, $path, $batch, $loss) {
+                if ($attempted || ! str_starts_with($sql, 'update `crop_offers`')) {
+                    return;
+                }
+                $attempted = true;
+                DB::setDefaultConnection('offer_b');
+                try {
+                    foreach ([["$url/$two/accept", ['confirmed' => true]], ["$path/$batch/losses", $loss]] as [$target,$data]) {
+                        try {
+                            $this->withoutExceptionHandling()->postJson($target, $data);
+                            $this->fail('Competing writer bypassed the batch lock.');
+                        } catch (QueryException $failure) {
+                            $this->assertSame(1205, $failure->errorInfo[1]);
+                        }
+                    }
+                } finally {
+                    $this->withExceptionHandling();
+                    DB::setDefaultConnection('offer_a');
+                }
+            });
+            $this->postJson("$url/$one/accept", ['confirmed' => true])->assertOk();
+            $this->assertTrue($attempted);
+            DB::setDefaultConnection('offer_b');
+            $this->postJson("$url/$two/accept", ['confirmed' => true])->assertConflict();
+            $this->postJson("$path/$batch/losses", $loss)->assertConflict();
+            $this->getJson($path)->assertJsonPath('balance.remaining_kg', '15.001');
+            $this->getJson("/api/v1/marketplace/listings/$listing")->assertJsonPath('data.status', 'partially_available');
+        } finally {
+            DB::setDefaultConnection('offer_a');
+            DB::table('market_notifications')->whereIn('recipient_id', [$owner->id, $provider->id])->delete();
+            DB::table('crop_offer_history')->whereIn('offer_id', [$one, $two])->delete();
+            DB::table('crop_offers')->where('listing_id', $listing)->delete();
+            DB::table('listings')->where('id', $listing)->delete();
+            DB::table('harvest_losses')->where('harvest_id', $batch)->delete();
+            DB::table('harvests')->where('id', $batch)->delete();
+            $cycle->delete();
+            $field->delete();
+            $farm->delete();
+            $owner->delete();
+            $provider->delete();
+            DB::setDefaultConnection($primary);
+            DB::purge('offer_a');
+            DB::purge('offer_b');
         }
     }
 

@@ -204,6 +204,8 @@ class HarvestSummary extends StatelessWidget {
             ),
             if (balance.lossKg != null)
               Text('${l.recordedLosses} · ${balance.lossKg} ${l.unitKg}'),
+            if (balance.reservedKg != null)
+              Text('${l.mkReserve} · ${balance.reservedKg} ${l.unitKg}'),
             const SizedBox(height: 8),
             Text(
               l.stockSourcesNotice,

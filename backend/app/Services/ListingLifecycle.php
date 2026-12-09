@@ -30,6 +30,9 @@ class ListingLifecycle
                     ->where('expires_at', '>', now())->lockForUpdate()->first() !== null, 409);
             }
             if ($action === 'close') {
+                foreach (DB::table('crop_offers')->where('listing_id', $id)->where('status', 'proposed')->lockForUpdate()->pluck('id') as $offer) {
+                    DB::table('crop_offer_history')->insert(['offer_id' => $offer, 'actor_id' => $owner->id, 'status' => 'ended', 'reason' => 'listing_closed', 'created_at' => now()]);
+                }
                 DB::table('crop_offers')->where('listing_id', $id)->where('status', 'proposed')->update(['status' => 'ended', 'ended_reason' => 'listing_closed', 'updated_at' => now()]);
             }
             $row->status = $newStatus;
@@ -47,7 +50,7 @@ class ListingLifecycle
             $cycle = $field->cycles()->lockForUpdate()->findOrFail($path->cycle_id);
             abort_if($action === 'resume' && ! HarvestStock::editable($cycle), 409);
 
-            return $transition(Harvest::where('crop_cycle_id',$cycle->id)->lockForUpdate()->findOrFail($listing->harvest_id));
+            return $transition(Harvest::where('crop_cycle_id', $cycle->id)->lockForUpdate()->findOrFail($listing->harvest_id));
         });
     }
 }

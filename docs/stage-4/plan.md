@@ -32,4 +32,10 @@ FR-036/063 (M37). Use `suspected_fraud`, `misleading_information`, `abusive_or_i
 
 M17–M20 now support authenticated discovery, filters, favourites, listing detail, owner actions, crop/provider forms and private listing photos. M37 uses authorized target lookups and an atomic report/audit write. A crop publication and a resume for the same harvest were exercised on two independent MySQL connections. One writer waited, the retry returned a conflict, and exactly one active listing remained. The MySQL regression passed 33 tests with 601 assertions. The Flutter suite passed 47 tests. The interim release APK is 55,600,088 bytes with SHA-256 `d5f61a4f23e30cfdfa86d03e04d54cb7f01a6a6c8701ddd814316a33dcc44ff8`.
 
-Zero-stock discovery/favourites visibility and authority to close a responded enquiry await owner clarification. Stock write restrictions are already specified. End-to-end offer, notification and device evidence remains pending.
+The next owner clarification below resolves zero-stock visibility and authority to close an enquiry.
+
+## Owner-approved clarification · enquiry closure and zero-stock visibility
+
+FR-043, M21. Either the sender or the listing owner can close a responded enquiry after explicit confirmation. Keep the original message, response, response time, first closer and closure time. A repeated closure returns the stored result; a closed enquiry accepts no further response. Closure changes only the enquiry.
+
+FR-007/010/017/042/046, M17/M18/M23/M24. Eligible viewers can open and favourite a zero-stock crop listing. Default discovery and saved results display Unavailable and the actual remaining quantity beside the original advertised quantity. Available-only filters exclude zero stock before pagination. Reject new enquiries, proposals and acceptance at zero. Accepted reservations and participant history remain accessible. Either party can cancel an accepted offer. Stock recovery restores eligible availability without changing first activation or expiry, and cannot bypass pause, closure, removal, expiry, suspension or archived hierarchy. The Vivo testing deferral has been lifted. Device execution needs an authorized ADB connection.

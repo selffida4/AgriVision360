@@ -1,13 +1,17 @@
 <?php
 
+Schedule::call(fn () => app(MarketOffers::class)->expire())->name('marketplace-expiry')->everyMinute()->withoutOverlapping();
+
 use App\Http\Requests\AccountRequest;
 use App\Models\User;
 use App\Services\AuthService;
+use App\Services\MarketOffers;
 use App\Support\Identity;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schedule;
 use Illuminate\Support\Facades\Validator;
 
 Artisan::command('agrivision:create-admin', function (): int {
@@ -29,12 +33,14 @@ Artisan::command('agrivision:create-admin', function (): int {
         foreach ($validator->errors()->all() as $message) {
             $this->error($message);
         }
+
         return 1;
     }
 
     return Cache::lock('first-admin-provisioning', 30)->block(5, function () use ($input): int {
         if (User::where('role', User::ADMIN)->exists()) {
             $this->error('An administrator already exists.');
+
             return 1;
         }
         DB::transaction(function () use ($input): void {
@@ -46,6 +52,7 @@ Artisan::command('agrivision:create-admin', function (): int {
             app(AuthService::class)->audit($admin, $admin, 'first_admin_provisioned', 'Provisioned from the protected deployment command.');
         });
         $this->info('First administrator created. Change the initial password at first sign-in.');
+
         return 0;
     });
 })->purpose('Provision the first administrator with interactive credentials');

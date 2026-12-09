@@ -5,34 +5,49 @@ namespace App\Services;
 use App\Models\CropCycle;
 use App\Models\Harvest;
 use Brick\Math\BigDecimal;
+use Illuminate\Support\Facades\DB;
 
 class HarvestStock
 {
+    public function quantities()
+    {
+        return DB::table('harvests as h')->select('h.id', 'h.crop_cycle_id', 'h.quantity_kg')
+            ->selectSub(DB::table('harvest_losses')->selectRaw('COALESCE(SUM(quantity_kg),0)')->whereColumn('harvest_id', 'h.id')->whereNull('reversed_at'), 'lost')
+            ->selectSub(DB::table('crop_offers as o')->join('listings as l', 'l.id', '=', 'o.listing_id')
+                ->selectRaw('COALESCE(SUM(o.quantity_kg),0)')->whereColumn('l.harvest_id', 'h.id')->where('o.status', 'accepted')->where('o.source', 'in_app'), 'reserved');
+    }
+
+    public function availableIds()
+    {
+        return DB::query()->fromSub($this->quantities(), 'q')->whereRaw('quantity_kg > lost + reserved')->select('id');
+    }
+
     public function cycle(int $cycle): array
     {
-        $batches = Harvest::where('crop_cycle_id', $cycle)->withSum(['losses as lost_kg' => fn ($q) => $q->whereNull('reversed_at')], 'quantity_kg');
-        $totals = \Illuminate\Support\Facades\DB::query()->fromSub($batches, 'batches')
-            ->selectRaw('SUM(quantity_kg) AS harvested, SUM(lost_kg) AS lost')->first();
-        return $this->balance($totals->harvested ?? '0', $totals->lost ?? '0');
+        $totals = DB::query()->fromSub($this->quantities()->where('h.crop_cycle_id', $cycle), 'q')->selectRaw('SUM(quantity_kg) harvested, SUM(lost) lost, SUM(reserved) reserved')->first();
+
+        return $this->balance($totals->harvested ?? '0', $totals->lost ?? '0', $totals->reserved ?? '0');
     }
 
     public function batch(Harvest $batch): array
     {
-        $loss = array_key_exists('lost_kg', $batch->getAttributes())
-            ? $batch->lost_kg : $batch->losses()->whereNull('reversed_at')->sum('quantity_kg');
-        return $this->balance($batch->quantity_kg, (string) ($loss ?? 0));
+        $q = $this->quantities()->where('h.id', $batch->id)->firstOrFail();
+
+        return $this->balance($q->quantity_kg, $q->lost, $q->reserved);
     }
 
-    private function balance(string $harvested, string $loss): array
+    public function balance(string $harvested, string $loss, string $reserved): array
     {
         $kg = BigDecimal::of($harvested)->toScale(3);
         $lost = BigDecimal::of($loss)->toScale(3);
-        $remaining = $kg->minus($lost);
+        $reservedKg = BigDecimal::of($reserved)->toScale(3);
+        $remaining = $kg->minus($lost)->minus($reservedKg);
+
         return [
             'harvested_kg' => (string) $kg,
             'remaining_kg' => (string) $remaining,
             'remaining_maund' => (string) $remaining->dividedBy(40, 6)->strippedOfTrailingZeros(),
-            'loss_kg' => (string) $lost, 'sold_kg' => null, 'reserved_kg' => null,
+            'loss_kg' => (string) $lost, 'sold_kg' => null, 'reserved_kg' => (string) $reservedKg,
         ];
     }
 

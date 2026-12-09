@@ -23,6 +23,7 @@ class MarketListing {
     : id = row['id'] as int,
       owner = row['user_id'] as int,
       canEnquire = row['can_enquire'] == true,
+      canPropose = row['can_propose'] == true,
       contact = row['contact_phone'] as String?,
       title = row['title'] as String,
       category = row['category'] as String,
@@ -45,6 +46,7 @@ class MarketListing {
       description = row['description'] as String? ?? '';
   final int id, owner;
   final bool canEnquire;
+  final bool canPropose;
   final String? contact;
   final bool favourite;
   final int? harvest;
@@ -61,6 +63,8 @@ class MarketEnquiry {
     : id = r['id'] as int,
       listing = r['listing_id'] as int,
       owner = r['owner_id'] as int,
+      closedBy = r['closed_by'] as int?,
+      closedAt = DateTime.tryParse(r['closed_at'] as String? ?? ''),
       title = r['title'] as String,
       status = r['status'] as String,
       message = r['message'] as String?,
@@ -71,6 +75,8 @@ class MarketEnquiry {
       basis = r['price_basis'] as String?,
       at = DateTime.tryParse(r['created_at'] as String? ?? '');
   final int id, listing, owner;
+  final int? closedBy;
+  final DateTime? closedAt;
   final String title, status;
   final String? message, response, quantity, unit, price, basis;
   final DateTime? at;
@@ -79,6 +85,14 @@ class MarketEnquiry {
 class MarketRepository {
   MarketRepository(this.api);
   final ApiClient api;
+  Future<MarketEnquiry> closeEnquiry(int id) async => MarketEnquiry.fromJson(
+    await api.send(
+      'POST',
+      '/marketplace/enquiries/$id/close',
+      authenticated: true,
+      body: {'confirmed': true},
+    ) as _Json,
+  );
   Future<({List<MarketEnquiry> rows, int page, int last})> enquiries(
     String direction,
     int page,

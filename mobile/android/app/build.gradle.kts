@@ -32,7 +32,9 @@ android {
     buildTypes {
         debug {
             // A separate review install keeps the Vivo's original reminder and session intact.
-            applicationIdSuffix = if (providers.gradleProperty("stage3Review").orNull == "true") {
+            applicationIdSuffix = if (providers.gradleProperty("stage4Review").orNull == "true") {
+                ".stage4review"
+            } else if (providers.gradleProperty("stage3Review").orNull == "true") {
                 ".stage3review"
             } else {
                 ".stage1"

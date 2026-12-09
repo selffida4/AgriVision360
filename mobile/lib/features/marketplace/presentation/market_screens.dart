@@ -59,6 +59,7 @@ class _MarketIndexState extends State<MarketIndexScreen> {
                 onChanged: (v) => values['category'] = v ?? '',
               ),
               for (final field in [
+                // Free-text availability describes machinery and service schedules.
                 ('location', l.farmLocation),
                 ('availability', l.marketAvailability),
                 if (showCrops) ('crop', l.cropName),
@@ -68,6 +69,15 @@ class _MarketIndexState extends State<MarketIndexScreen> {
                   decoration: InputDecoration(labelText: field.$2),
                   onChanged: (v) => values[field.$1] = v.trim(),
                 ),
+              StatefulBuilder(
+                builder: (c, update) => CheckboxListTile(
+                  value: values['available_only'] == '1',
+                  title: Text(l.availableOnly),
+                  onChanged: (v) => update(
+                    () => values['available_only'] = v == true ? '1' : '',
+                  ),
+                ),
+              ),
             ],
           ),
         ),
@@ -164,6 +174,21 @@ class _MarketIndexState extends State<MarketIndexScreen> {
             ),
           ),
         if (widget.mine)
+          Wrap(
+            children: [
+              TextButton.icon(
+                onPressed: () => context.push('/offers'),
+                icon: const Icon(Icons.local_offer_outlined),
+                label: Text(l.mkOffers),
+              ),
+              TextButton.icon(
+                onPressed: () => context.push('/notifications'),
+                icon: const Icon(Icons.notifications_outlined),
+                label: Text(l.mkNotice),
+              ),
+            ],
+          ),
+        if (widget.mine)
           OutlinedButton.icon(
             onPressed: () => context.push('/enquiries'),
             icon: const Icon(Icons.mail_outline),
@@ -211,6 +236,7 @@ class _MarketIndexState extends State<MarketIndexScreen> {
                     ),
                   ),
                   Text(row.location),
+                  Text(marketLabel(l, row.status)),
                   if (!widget.mine && row.owner != account.id)
                     IconButton(
                       tooltip: l.marketFavourites,
