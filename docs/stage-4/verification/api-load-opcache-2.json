@@ -1,0 +1,84 @@
+﻿{
+    "schema": "agrivision360_perf_20261210031409",
+    "clients": 50,
+    "workers": 4,
+    "warmup": {
+        "n": 50,
+        "p50_ms": 260.7,
+        "p95_ms": 503.7,
+        "max_ms": 551.4
+    },
+    "measured": {
+        "n": 400,
+        "p50_ms": 315.3,
+        "p95_ms": 586.4,
+        "max_ms": 788.4
+    },
+    "by_route": {
+        "profile": {
+            "n": 50,
+            "p50_ms": 300.6,
+            "p95_ms": 549.2,
+            "max_ms": 611.8
+        },
+        "discovery": {
+            "n": 50,
+            "p50_ms": 284.9,
+            "p95_ms": 521.3,
+            "max_ms": 605.1
+        },
+        "detail": {
+            "n": 50,
+            "p50_ms": 295.7,
+            "p95_ms": 540.7,
+            "max_ms": 573.9
+        },
+        "expenses": {
+            "n": 25,
+            "p50_ms": 230,
+            "p95_ms": 383.9,
+            "max_ms": 510
+        },
+        "available": {
+            "n": 50,
+            "p50_ms": 286.7,
+            "p95_ms": 552.6,
+            "max_ms": 641.4
+        },
+        "notifications": {
+            "n": 50,
+            "p50_ms": 273.4,
+            "p95_ms": 552.5,
+            "max_ms": 562.9
+        },
+        "mine": {
+            "n": 50,
+            "p50_ms": 305,
+            "p95_ms": 548.4,
+            "max_ms": 619.6
+        },
+        "harvest": {
+            "n": 25,
+            "p50_ms": 234.1,
+            "p95_ms": 384.5,
+            "max_ms": 417.2
+        },
+        "saved": {
+            "n": 25,
+            "p50_ms": 526.2,
+            "p95_ms": 696.1,
+            "max_ms": 788.4
+        },
+        "offers": {
+            "n": 25,
+            "p50_ms": 546.8,
+            "p95_ms": 665.1,
+            "max_ms": 740.8
+        }
+    },
+    "elapsed_seconds": 5.26,
+    "http_statuses": {
+        "200": 400
+    },
+    "failures": []
+}

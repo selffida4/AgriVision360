@@ -31,7 +31,8 @@ class CropListingWriter
             abort_if($row->exists && (! in_array($row->status, ['draft', 'active', 'paused'], true) || $row->expires_at?->isPast()), 409);
             $publish = ($input['publish'] ?? false) && (! $row->exists || $row->status === 'draft');
             $kg = $this->planning->kilograms($input['advertised_quantity'], $input['quantity_unit'], 'advertised_quantity');
-            $quantityChanged = $row->exists && ($row->advertised_quantity !== $input['advertised_quantity'] || $row->quantity_unit !== $input['quantity_unit']);
+            $quantityChanged = $row->exists && ($row->quantity_unit !== $input['quantity_unit']
+                || ! BigDecimal::of($row->advertised_quantity)->isEqualTo($input['advertised_quantity']));
             if (($publish || $quantityChanged) && BigDecimal::of($kg)->isGreaterThan($this->stock->batch($batch)['remaining_kg'])) {
                 throw ValidationException::withMessages(['advertised_quantity' => 'Available stock is insufficient.']);
             }
@@ -46,7 +47,8 @@ class CropListingWriter
                 $row->status = 'active';
             }
             $row->forceFill(['category' => 'crop', 'user_id' => $owner->id, 'harvest_id' => $batch->id, 'title' => $cycle->crop,
-                'location' => $input['location'], 'description' => $input['description'] ?? null, 'advertised_quantity' => $input['advertised_quantity'],
+                'location' => $input['location'], 'description' => $input['description'] ?? null,
+                'advertised_quantity' => $row->exists && ! $quantityChanged ? $row->advertised_quantity : $input['advertised_quantity'],
                 'quantity_unit' => $input['quantity_unit'], 'price_pkr' => $input['price_pkr'] ?? null, 'billing_unit' => isset($input['price_pkr']) ? $input['billing_unit'] : null]);
             if ($row->isDirty(['price_pkr', 'billing_unit'])) {
                 $row->price_updated_at = $row->price_pkr === null ? null : now();

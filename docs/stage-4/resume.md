@@ -1,5 +1,7 @@
 # Stage 4 device testing handoff
 
+**Latest checkpoint, 10 December.** A price-only crop listing edit now preserves the original advertised quantity when equivalent decimal text is submitted after stock falls. The MySQL regression passed 42 tests and 808 assertions. The [API workload comparison](verification/api-load.md) records one uncached miss and two OPcache-enabled passes. Next acceptance items are the owner's bilingual visual review, the Pixel 8 dashboard timing and the lower-end Android smoke pass. Separate approval is required for Stage 5.
+
 Branch `feature/stage-4-marketplace`. Implementation through `bf19b91`. [Verification report](verification/report.md) · [Bilingual host previews and physical evidence](verification/) · [Stage 3 walkthrough](../stage-3/verification/report.md).
 
 On the Vivo 1907 running Android 12, the separate Stage 4 review installation passed these physical checks:

@@ -95,6 +95,28 @@ class HarvestTest extends TestCase
         $this->getJson($route)->assertNotFound();
     }
 
+    public function test_price_edit_after_loss_accepts_equivalent_decimal_but_checks_a_changed_quantity(): void
+    {
+        $this->cycle->forceFill(['crop' => 'wheat'])->save();
+        $batch = $this->postJson($this->path, $this->payload)->assertCreated()->json('data.id');
+        $input = ['harvest_id' => $batch, 'location' => 'Review field', 'quantity_unit' => 'kg',
+            'advertised_quantity' => '80.00', 'publish' => true];
+        $url = '/api/v1/marketplace/crop-listings';
+        $listing = $this->postJson($url, $input)->assertCreated()->json('data');
+        $this->postJson($this->path.'/'.$batch.'/losses', [
+            'quantity' => '10', 'unit' => 'kg', 'loss_date' => '2026-12-09', 'submission_key' => 'price-edit-loss-001',
+        ])->assertCreated();
+
+        $edit = [...$input, 'publish' => false, 'advertised_quantity' => '80', 'price_pkr' => '125.50', 'billing_unit' => 'per_kg'];
+        $this->putJson($url.'/'.$listing['id'], $edit)->assertOk()
+            ->assertJsonPath('data.advertised_quantity', '80.00')->assertJsonPath('data.price_pkr', '125.50')
+            ->assertJsonPath('data.expires_at', $listing['expires_at']);
+        $this->putJson($url.'/'.$listing['id'], [...$edit, 'advertised_quantity' => '79.999'])
+            ->assertUnprocessable()->assertJsonValidationErrors('advertised_quantity');
+        $this->putJson($url.'/'.$listing['id'], [...$edit, 'advertised_quantity' => '70.001'])
+            ->assertOk()->assertJsonPath('data.advertised_quantity', '70.001');
+    }
+
     public function test_crop_enquiry_preserves_stock_and_blocks_new_enquiries_at_zero(): void
     {
         $this->cycle->forceFill(['crop' => 'rice'])->save();

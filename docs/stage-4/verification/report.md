@@ -1,5 +1,7 @@
 # Stage 4 verification and handset handoff
 
+**Latest performance and regression update.** The approved ordinary-API workload was subsequently exercised with 50 clients: [test conditions and all three results](api-load.md). The Pixel 8 dashboard timing remains open. The crop-listing decimal edit regression brought the isolated MySQL suite to 42 passing tests and 808 assertions.
+
 The listing/report checkpoint is `4237f28`, and the enquiry checkpoint is `73746c3`. Stage 3 remains at `1ea5e2b`. The owner's later decisions on enquiry closure and zero-stock visibility are in the [technical plan](../plan.md). Stage 5 requires separate approval.
 
 ## Scope and evidence
