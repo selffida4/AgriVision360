@@ -4,6 +4,8 @@ AgriVision360 is a Flutter Android app backed by Laravel, Sanctum and MySQL. It 
 
 ## Stage 3 harvests and expenses
 
+For the marketplace, offers, in-app notifications and the combined Vivo review, see the [Stage 4 verification record](docs/stage-4/verification/report.md).
+
 From a Farmer's crop details, open **Harvest records** for batches and losses, or **Expenses & budget** for actual spending and estimates. Open a source expense to allocate it across crops. The Laravel API calculates the stock balance and each crop's eligible spend. Development and test setup, English and Urdu previews, and the Vivo walkthrough are in the [Stage 3 verification report](docs/stage-3/verification/report.md). The [Stage 2 verification report](docs/stage-2/verification/report.md) tracks the earlier screens and reminder.
 
 The [Stage 2 implementation and verification record](docs/stage-2/implementation.md) tracks the Android readiness gate and the three increments. The [screen-layout preview](docs/stage-2/layout-preview.html) shows proposed farm, crop cycle and Urdu activity screens.
