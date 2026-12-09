@@ -22,6 +22,8 @@ class MarketListing {
   MarketListing.fromJson(Map<String, Object?> row)
     : id = row['id'] as int,
       owner = row['user_id'] as int,
+      canEnquire = row['can_enquire'] == true,
+      contact = row['contact_phone'] as String?,
       title = row['title'] as String,
       category = row['category'] as String,
       status = row['status'] as String,
@@ -42,6 +44,8 @@ class MarketListing {
       availability = row['availability'] as String? ?? '',
       description = row['description'] as String? ?? '';
   final int id, owner;
+  final bool canEnquire;
+  final String? contact;
   final bool favourite;
   final int? harvest;
   final String? remaining, advertised, quantityUnit;
@@ -52,9 +56,85 @@ class MarketListing {
   final String? unit, amount;
 }
 
+class MarketEnquiry {
+  MarketEnquiry.fromJson(Map<String, Object?> r)
+    : id = r['id'] as int,
+      listing = r['listing_id'] as int,
+      owner = r['owner_id'] as int,
+      title = r['title'] as String,
+      status = r['status'] as String,
+      message = r['message'] as String?,
+      response = r['response'] as String?,
+      quantity = r['quantity'] as String?,
+      unit = r['unit'] as String?,
+      price = r['price_pkr'] as String?,
+      basis = r['price_basis'] as String?,
+      at = DateTime.tryParse(r['created_at'] as String? ?? '');
+  final int id, listing, owner;
+  final String title, status;
+  final String? message, response, quantity, unit, price, basis;
+  final DateTime? at;
+}
+
 class MarketRepository {
   MarketRepository(this.api);
   final ApiClient api;
+  Future<({List<MarketEnquiry> rows, int page, int last})> enquiries(
+    String direction,
+    int page,
+  ) async {
+    final data = await api.send(
+      'GET',
+      '/marketplace/enquiries',
+      authenticated: true,
+      includeEnvelope: true,
+      query: {'direction': direction, 'page': '$page'},
+    ) as _Json;
+    return (
+      rows: (data['data'] as List)
+          .cast<_Json>()
+          .map(MarketEnquiry.fromJson)
+          .toList(),
+      page: data['current_page'] as int,
+      last: data['last_page'] as int,
+    );
+  }
+
+  Future<MarketEnquiry> enquiry(int id) async => MarketEnquiry.fromJson(
+    await api.send('GET', '/marketplace/enquiries/$id', authenticated: true)
+        as _Json,
+  );
+  Future<void> enquire(
+    int id,
+    String message,
+    String quantity,
+    String unit,
+    String price,
+    String basis,
+    String key,
+  ) async {
+    await api.send(
+      'POST',
+      '/marketplace/listings/$id/enquiries',
+      authenticated: true,
+      body: {
+        'submission_key': key,
+        'message': message,
+        if (quantity.isNotEmpty) ...{'quantity': quantity, 'unit': unit},
+        if (price.isNotEmpty) ...{'price_pkr': price, 'price_basis': basis},
+      },
+    );
+  }
+
+  Future<void> respond(int id, String response) async {
+    await api.send(
+      'POST',
+      '/marketplace/enquiries/$id/respond',
+      authenticated: true,
+      body: {'response': response},
+    );
+  }
+
   Future<MarketListing> listing(int id) async => MarketListing.fromJson(
     await api.send('GET', '/marketplace/listings/$id', authenticated: true)
         as _Json,

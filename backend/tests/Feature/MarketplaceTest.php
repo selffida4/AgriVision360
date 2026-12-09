@@ -130,6 +130,35 @@ class MarketplaceTest extends TestCase
         $this->assertDatabaseCount('market_report_intakes', 1);
     }
 
+    public function test_enquiry_receipts_visibility_and_notifications_for_provider_listings(): void
+    {
+        $provider = $this->actor(User::PROVIDER);
+        $provider->forceFill(['contact_visibility' => 'deal_contacts'])->save();
+        $id = $this->postJson(self::LISTINGS, [...self::DRAFT, 'publish' => true])->assertCreated()->json('data.id');
+        $listing = "/api/v1/marketplace/listings/$id";
+        $inbox = '/api/v1/marketplace/enquiries';
+        $sender = $this->actor(User::FARMER);
+        $this->getJson($listing)->assertOk()->assertJsonMissingPath('data.contact_phone');
+        $request = ['message' => 'When is it available?', 'submission_key' => (string) Str::uuid()];
+        $this->postJson("$listing/enquiries", [...$request, 'quantity' => '1', 'unit' => 'kg'])->assertUnprocessable();
+        $enquiry = $this->postJson("$listing/enquiries", $request)->assertCreated()->json('data.id');
+        $this->postJson("$listing/enquiries", $request)->assertOk()->assertJsonPath('data.id', $enquiry);
+        $this->getJson($listing)->assertJsonPath('data.contact_phone', $provider->phone);
+        $this->postJson("$inbox/$enquiry/respond", ['response' => 'Yes'])->assertNotFound();
+        $this->actor(User::FARMER);
+        $this->getJson("$inbox/$enquiry")->assertNotFound();
+        $this->getJson($listing)->assertJsonMissingPath('data.contact_phone');
+        Sanctum::actingAs($provider);
+        $this->getJson("$inbox?direction=incoming")->assertJsonCount(1, 'data');
+        $this->postJson("$inbox/$enquiry/respond", ['response' => 'Tomorrow'])->assertOk();
+        $this->postJson("$inbox/$enquiry/respond", ['response' => 'Tomorrow'])->assertOk();
+        $this->assertDatabaseHas('market_notifications', ['recipient_id' => $provider->id, 'event' => 'enquiry_received', 'target_id' => $enquiry]);
+        $this->assertDatabaseCount('market_notifications', 1);
+        Sanctum::actingAs($sender);
+        $this->getJson("$inbox/$enquiry")->assertJsonPath('data.status', 'responded')->assertJsonPath('data.response', 'Tomorrow');
+        $this->assertDatabaseCount('crop_offers', 0);
+    }
+
     public function test_saved_search_rechecks_visibility_and_report_audit_rolls_back_atomically(): void
     {
         $this->actor(User::PROVIDER);

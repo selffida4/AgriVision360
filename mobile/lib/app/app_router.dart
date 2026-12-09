@@ -39,6 +39,7 @@ import 'session_controller.dart';
 import '../features/marketplace/data/market_repository.dart';
 import '../features/marketplace/presentation/crop_listing_editor.dart';
 import '../features/marketplace/presentation/listing_detail.dart';
+import '../features/marketplace/presentation/enquiry_screen.dart';
 import '../features/marketplace/presentation/market_screens.dart';
 import '../features/marketplace/presentation/market_view_model.dart';
 
@@ -74,6 +75,22 @@ GoRouter createRouter(SessionController session) => GoRouter(
     return null;
   },
   routes: [
+    GoRoute(
+      path: '/enquiries',
+      builder: (_, _) => _market(const EnquiryScreen()),
+    ),
+    GoRoute(
+      path: '/enquiries/:id',
+      builder: (_, s) => _market(
+        EnquiryScreen(enquiry: int.tryParse(s.pathParameters['id']!) ?? 0),
+      ),
+    ),
+    GoRoute(
+      path: '/marketplace/listing/:id/enquire',
+      builder: (_, s) => _market(
+        EnquiryScreen(listing: int.tryParse(s.pathParameters['id']!) ?? 0),
+      ),
+    ),
     GoRoute(
       path: '/marketplace/listing/:id',
       builder: (_, s) =>

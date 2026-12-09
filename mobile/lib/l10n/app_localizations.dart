@@ -95,6 +95,96 @@ abstract class AppLocalizations {
     Locale('ur'),
   ];
 
+  /// No description provided for @marketProposedPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed price (PKR, optional)'**
+  String get marketProposedPrice;
+
+  /// No description provided for @marketContactUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This device could not open the contact action.'**
+  String get marketContactUnavailable;
+
+  /// No description provided for @marketWhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open WhatsApp'**
+  String get marketWhatsApp;
+
+  /// No description provided for @marketCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Open dialler'**
+  String get marketCall;
+
+  /// No description provided for @marketNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get marketNew;
+
+  /// No description provided for @marketResponded.
+  ///
+  /// In en, this message translates to:
+  /// **'Responded'**
+  String get marketResponded;
+
+  /// No description provided for @marketEnquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'Enquiries'**
+  String get marketEnquiries;
+
+  /// No description provided for @marketMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message (optional)'**
+  String get marketMessage;
+
+  /// No description provided for @marketOptionalQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed quantity (optional)'**
+  String get marketOptionalQty;
+
+  /// No description provided for @marketEnquirySent.
+  ///
+  /// In en, this message translates to:
+  /// **'Message saved.'**
+  String get marketEnquirySent;
+
+  /// No description provided for @marketSendEnquiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Send enquiry'**
+  String get marketSendEnquiry;
+
+  /// No description provided for @marketIncoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get marketIncoming;
+
+  /// No description provided for @marketOutgoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get marketOutgoing;
+
+  /// No description provided for @marketReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Respond'**
+  String get marketReply;
+
+  /// No description provided for @marketNoEnquiries.
+  ///
+  /// In en, this message translates to:
+  /// **'No enquiries here yet.'**
+  String get marketNoEnquiries;
+
   /// No description provided for @marketPriceUpdated.
   ///
   /// In en, this message translates to:

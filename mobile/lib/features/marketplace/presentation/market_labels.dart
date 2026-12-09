@@ -1,6 +1,8 @@
 import '../../../l10n/app_localizations.dart';
 
 String marketLabel(AppLocalizations l, String key) => switch (key) {
+  'new' => l.marketNew,
+  'responded' => l.marketResponded,
   'crop' => l.cropName,
   'draft' => l.marketDraftStatus,
   'active' => l.marketActive,

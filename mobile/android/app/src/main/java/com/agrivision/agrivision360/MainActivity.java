@@ -22,6 +22,31 @@ public class MainActivity extends FlutterActivity {
   @Override
   public void configureFlutterEngine(FlutterEngine engine) {
     super.configureFlutterEngine(engine);
+    new MethodChannel(engine.getDartExecutor().getBinaryMessenger(), "agrivision360/market_contact")
+        .setMethodCallHandler((call, result) -> {
+          String phone = call.argument("phone");
+          if (phone == null || !phone.matches("\\+?[0-9]{7,15}")) {
+            result.error("invalid_phone", "", null);
+            return;
+          }
+          Intent intent;
+          if ("dial".equals(call.method)) {
+            intent = new Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", phone, null));
+          } else if ("whatsapp".equals(call.method)) {
+            String number = phone.startsWith("+") ? phone.substring(1) : phone;
+            if (number.matches("03[0-9]{9}")) number = "92" + number.substring(1);
+            intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/" + number));
+          } else {
+            result.notImplemented();
+            return;
+          }
+          try {
+            startActivity(intent);
+            result.success(null);
+          } catch (android.content.ActivityNotFoundException e) {
+            result.error("unavailable", "", null);
+          }
+        });
     new MethodChannel(engine.getDartExecutor().getBinaryMessenger(),"agrivision360/listing_photos")
         .setMethodCallHandler((call,result)->{
           if (!"pick".equals(call.method)) {result.notImplemented(); return;}

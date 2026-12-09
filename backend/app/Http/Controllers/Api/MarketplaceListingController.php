@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Requests\ProviderListingRequest;
 use App\Models\Harvest;
 use App\Models\Listing;
+use App\Models\User;
 use App\Services\HarvestStock;
 use App\Services\ListingLifecycle;
 use App\Services\MarketReportIntake;
@@ -59,7 +60,20 @@ class MarketplaceListingController
             ->orWhereIn('id', Listing::discoverable($request->user())->select('id')))->get();
         abort_if($rows->isEmpty(), 404);
 
-        return response()->json(['data' => $this->projectRows($rows, $request)->first()]);
+        $row = $rows->first();
+        $owner = User::findOrFail($row->user_id);
+        $viewer = $request->user();
+        $maySeeContact = $owner->contact_visibility === 'all_signed_in' || ($owner->contact_visibility === 'deal_contacts' && (
+            DB::table('market_enquiries')->where('listing_id', $id)->where('sender_id', $viewer->id)->exists()
+            || DB::table('crop_offers')->where('listing_id', $id)->where('provider_id', $viewer->id)->where('source', 'in_app')->exists()
+        ));
+        $data = $this->projectRows($rows, $request)->first();
+        $data['can_enquire'] = $row->user_id !== $viewer->id && in_array($data['status'], ['active', 'partially_available'], true);
+        if ($maySeeContact) {
+            $data['contact_phone'] = $owner->phone;
+        }
+
+        return response()->json(['data' => $data]);
     }
 
     private function projectRows(Collection $page, Request $request): Collection

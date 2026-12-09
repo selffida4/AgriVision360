@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\FarmController;
 use App\Http\Controllers\Api\HarvestController;
 use App\Http\Controllers\Api\ListingImageController;
 use App\Http\Controllers\Api\LossController;
+use App\Http\Controllers\Api\MarketEnquiryController;
 use App\Http\Controllers\Api\MarketplaceHarvestController;
 use App\Http\Controllers\Api\MarketplaceListingController;
 use App\Http\Controllers\Api\MarketReportController;
@@ -24,6 +25,10 @@ Route::post('/auth/password/reset', [AuthController::class, 'reset'])->middlewar
 
 Route::middleware(['auth:sanctum', 'mobile.account'])->name('mobile.')->group(function (): void {
     Route::get('/marketplace/options', [MarketplaceListingController::class, 'options']);
+    Route::get('/marketplace/enquiries', [MarketEnquiryController::class, 'index']);
+    Route::get('/marketplace/enquiries/{id}', [MarketEnquiryController::class, 'index'])->whereNumber('id');
+    Route::post('/marketplace/listings/{id}/enquiries', [MarketEnquiryController::class, 'store'])->whereNumber('id');
+    Route::post('/marketplace/enquiries/{id}/respond', [MarketEnquiryController::class, 'respond'])->whereNumber('id');
     Route::get('/marketplace/listings', [MarketplaceListingController::class, 'index']);
     Route::get('/marketplace/listings/{id}', [MarketplaceListingController::class, 'show'])->whereNumber('id');
     Route::post('/marketplace/listings/{id}/{action}', [MarketplaceListingController::class, 'transition'])->whereNumber('id')->whereIn('action', ['pause', 'resume', 'close']);

@@ -10,6 +10,52 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get marketProposedPrice => 'Proposed price (PKR, optional)';
+
+  @override
+  String get marketContactUnavailable =>
+      'This device could not open the contact action.';
+
+  @override
+  String get marketWhatsApp => 'Open WhatsApp';
+
+  @override
+  String get marketCall => 'Open dialler';
+
+  @override
+  String get marketNew => 'New';
+
+  @override
+  String get marketResponded => 'Responded';
+
+  @override
+  String get marketEnquiries => 'Enquiries';
+
+  @override
+  String get marketMessage => 'Message (optional)';
+
+  @override
+  String get marketOptionalQty => 'Proposed quantity (optional)';
+
+  @override
+  String get marketEnquirySent => 'Message saved.';
+
+  @override
+  String get marketSendEnquiry => 'Send enquiry';
+
+  @override
+  String get marketIncoming => 'Received';
+
+  @override
+  String get marketOutgoing => 'Sent';
+
+  @override
+  String get marketReply => 'Respond';
+
+  @override
+  String get marketNoEnquiries => 'No enquiries here yet.';
+
+  @override
   String get marketPriceUpdated => 'Price updated';
 
   @override

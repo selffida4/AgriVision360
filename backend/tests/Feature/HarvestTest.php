@@ -10,6 +10,7 @@ use App\Models\User;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
@@ -92,6 +93,29 @@ class HarvestTest extends TestCase
         $this->postJson($route.'/close')->assertOk();
         Sanctum::actingAs($this->account('03000000455', User::PROVIDER));
         $this->getJson($route)->assertNotFound();
+    }
+
+    public function test_crop_enquiry_preserves_stock_and_blocks_new_enquiries_at_zero(): void
+    {
+        $this->cycle->forceFill(['crop' => 'rice'])->save();
+        $batch = $this->postJson($this->path, $this->payload)->assertCreated()->json('data.id');
+        $listing = $this->postJson('/api/v1/marketplace/crop-listings', ['harvest_id' => $batch, 'location' => 'Farm',
+            'advertised_quantity' => '2.000025', 'quantity_unit' => 'maund', 'publish' => true])->assertCreated()->json('data.id');
+        $provider = $this->account('03000000397', User::PROVIDER);
+        Sanctum::actingAs($provider);
+        $url = "/api/v1/marketplace/listings/$listing/enquiries";
+        $input = ['quantity' => '2.000025', 'unit' => 'maund', 'price_pkr' => '135.10', 'price_basis' => 'per_kg', 'submission_key' => (string) Str::uuid()];
+        $enquiry = $this->postJson($url, $input)->assertCreated()->json('data.id');
+        Sanctum::actingAs($this->owner);
+        $this->getJson($this->path)->assertJsonPath('balance.remaining_kg', '80.001');
+        $this->postJson("/api/v1/marketplace/enquiries/$enquiry/respond", ['response' => 'Available today'])->assertOk();
+        $this->assertDatabaseHas('market_notifications', ['recipient_id' => $provider->id, 'event' => 'enquiry_response', 'target_id' => $enquiry]);
+        $this->assertDatabaseHas('market_notifications', ['recipient_id' => $this->owner->id, 'event' => 'enquiry_received', 'target_id' => $enquiry]);
+        $this->postJson($this->path.'/'.$batch.'/losses', ['quantity' => '80.001', 'unit' => 'kg', 'loss_date' => '2026-12-09', 'submission_key' => 'enquiry-check-loss-01'])->assertCreated();
+        Sanctum::actingAs($provider);
+        $this->postJson($url, [...$input, 'submission_key' => (string) Str::uuid()])->assertConflict();
+        $this->postJson($url, $input)->assertOk()->assertJsonPath('data.id', $enquiry);
+        $this->assertDatabaseCount('market_enquiries', 1);
     }
 
     public function test_marketplace_batch_picker_uses_owned_editable_harvests_and_current_balance(): void

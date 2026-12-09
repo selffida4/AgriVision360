@@ -10,6 +10,51 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
+  String get marketProposedPrice => 'مجوزہ قیمت (روپے، اختیاری)';
+
+  @override
+  String get marketContactUnavailable => 'اس آلے پر رابطے کی ایپ نہیں کھل سکی۔';
+
+  @override
+  String get marketWhatsApp => 'واٹس ایپ کھولیں';
+
+  @override
+  String get marketCall => 'فون ڈائلر کھولیں';
+
+  @override
+  String get marketNew => 'نئی';
+
+  @override
+  String get marketResponded => 'جواب دیا گیا';
+
+  @override
+  String get marketEnquiries => 'پوچھ گچھ';
+
+  @override
+  String get marketMessage => 'پیغام (اختیاری)';
+
+  @override
+  String get marketOptionalQty => 'مجوزہ مقدار (اختیاری)';
+
+  @override
+  String get marketEnquirySent => 'پیغام محفوظ ہو گیا۔';
+
+  @override
+  String get marketSendEnquiry => 'استفسار بھیجیں';
+
+  @override
+  String get marketIncoming => 'موصولہ';
+
+  @override
+  String get marketOutgoing => 'بھیجے گئے';
+
+  @override
+  String get marketReply => 'جواب دیں';
+
+  @override
+  String get marketNoEnquiries => 'ابھی کوئی استفسار نہیں ہے۔';
+
+  @override
   String get marketPriceUpdated => 'قیمت کی آخری تبدیلی';
 
   @override

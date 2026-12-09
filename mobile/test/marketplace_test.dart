@@ -35,6 +35,50 @@ void main() {
       ),
     ),
   );
+  test('enquiry retries keep their identity and typed details preserve exact crop terms', () async {
+    final keys = <String>[];
+    final vm = vmWith(
+      MockClient((request) async {
+        if (request.method == 'POST') {
+          final values = jsonDecode(request.body) as Map;
+          expect(values['quantity'], '2.000025');
+          expect(values['price_pkr'], '5750.25');
+          keys.add(values['submission_key'] as String);
+          if (keys.length == 1) throw http.ClientException('offline');
+          return http.Response('{"data":{"id":15}}', 201);
+        }
+        return http.Response(
+          jsonEncode({
+            'data': {
+              'id': 15,
+              'listing_id': 2,
+              'owner_id': 3,
+              'title': 'Wheat',
+              'status': 'responded',
+              'quantity': '2.000025',
+              'unit': 'maund',
+              'price_pkr': '5750.25',
+              'price_basis': 'per_maund',
+              'response': 'Tomorrow',
+            },
+          }),
+          200,
+        );
+      }),
+    );
+    expect(
+      await vm.sendEnquiry(2, '', '2.000025', 'maund', '5750.25', 'per_maund'),
+      isFalse,
+    );
+    expect(
+      await vm.sendEnquiry(2, '', '2.000025', 'maund', '5750.25', 'per_maund'),
+      isTrue,
+    );
+    expect(keys.first, keys.last);
+    expect(await vm.loadEnquiry(15), isTrue);
+    expect(vm.enquiry!.quantity, '2.000025');
+    expect(vm.enquiry!.response, 'Tomorrow');
+  });
   for (final lang in ['en', 'ur']) {
     testWidgets(
       '$lang report retains its reason and optional explanation on a rejected request',

@@ -19,6 +19,51 @@ String _submissionKey() {
 class MarketViewModel extends ChangeNotifier {
   MarketViewModel(this.repo);
   final MarketRepository repo;
+  Future<bool> openContact(bool whatsapp) async {
+    final phone = detail?.contact;
+    if (phone == null) return false;
+    try {
+      await const MethodChannel('agrivision360/market_contact')
+          .invokeMethod<void>(whatsapp ? 'whatsapp' : 'dial', {'phone': phone});
+      return true;
+    } on PlatformException {
+      return false;
+    }
+  }
+
+  List<MarketEnquiry> enquiries = [];
+  int enquiryPage = 1, enquiryLast = 1;
+  MarketEnquiry? enquiry;
+  Future<bool> loadEnquiry(int id) => _run(() async {
+    enquiry = await repo.enquiry(id);
+  });
+  Future<bool> loadEnquiries(String direction, int page) => _run(() async {
+    final result = await repo.enquiries(direction, page);
+    enquiries = result.rows;
+    enquiryPage = result.page;
+    enquiryLast = result.last;
+  });
+  (int, String, String, String, String, String)? _enquiryPayload;
+  String? _enquiryKey;
+  Future<bool> sendEnquiry(
+    int id,
+    String message,
+    String quantity,
+    String unit,
+    String price,
+    String basis,
+  ) => _run(() async {
+    final payload = (id, message, quantity, unit, price, basis);
+    if (payload != _enquiryPayload) {
+      _enquiryKey = _submissionKey();
+      _enquiryPayload = payload;
+    }
+    await repo.enquire(id, message, quantity, unit, price, basis, _enquiryKey!);
+  });
+  Future<bool> respond(int id, String response) => _run(() async {
+    await repo.respond(id, response);
+    enquiry = await repo.enquiry(id);
+  });
   MarketListing? detail;
   Future<bool> loadDetail(int id) => _run(() async {
     detail = await repo.listing(id);

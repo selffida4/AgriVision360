@@ -164,6 +164,12 @@ class _MarketIndexState extends State<MarketIndexScreen> {
             ),
           ),
         if (widget.mine)
+          OutlinedButton.icon(
+            onPressed: () => context.push('/enquiries'),
+            icon: const Icon(Icons.mail_outline),
+            label: Text(l.marketEnquiries),
+          ),
+        if (widget.mine)
           FilledButton.icon(
             onPressed: () => edit(),
             icon: const Icon(Icons.add),

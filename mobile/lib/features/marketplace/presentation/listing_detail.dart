@@ -96,6 +96,34 @@ class _DetailState extends State<ListingDetail> {
               ),
             ),
             if (!own) ...[
+              if (row.contact != null)
+                Wrap(
+                  children: [
+                    for (final whatsapp in [false, true])
+                      TextButton.icon(
+                        onPressed: () async {
+                          if (!await vm.openContact(whatsapp) &&
+                              context.mounted) {
+                            showStatus(context, l.marketContactUnavailable);
+                          }
+                        },
+                        icon: Icon(whatsapp ? Icons.open_in_new : Icons.phone),
+                        label: Text(whatsapp ? l.marketWhatsApp : l.marketCall),
+                      ),
+                  ],
+                ),
+              if (row.contact != null)
+                SelectableText('${l.phone} · ${row.contact}'),
+              if (row.canEnquire)
+                FilledButton(
+                  onPressed: () async {
+                    await context.push(
+                      '/marketplace/listing/${row.id}/enquire',
+                    );
+                    if (context.mounted) await vm.loadDetail(row.id);
+                  },
+                  child: Text(l.marketSendEnquiry),
+                ),
               OutlinedButton.icon(
                 onPressed: vm.busy ? null : () => vm.favouriteDetail(row),
                 icon: Icon(
