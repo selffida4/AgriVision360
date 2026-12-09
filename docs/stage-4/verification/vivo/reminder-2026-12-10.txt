@@ -1,0 +1,7 @@
+﻿Observed on Vivo: 2026-12-10_08:00:02_PKT
+Device epoch seconds: 1796871603
+NotificationRecord(0x0cd19ebe: pkg=com.agrivision.agrivision360.stage4review user=UserHandle{0} id=1 tag=a:1 importance=3 key=0|com.agrivision.agrivision360.stage4review|1|a:1|10521: Notification(channel=crop_activities shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0x00000000 vis=PRIVATE internalType=0 internalPriority=0 internalGroupPriority=0 internalFlag=0))
+android.title=String
+android.text=String
+mCreationTimeMs=1796871600718
+mUpdateTimeMs=1796871600718

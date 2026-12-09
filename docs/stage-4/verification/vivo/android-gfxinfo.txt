@@ -1,0 +1,8 @@
+﻿** Graphics info for pid 22977 [com.agrivision.agrivision360.stage4review] **
+Stats since: 277594024212314ns
+Total frames rendered: 59
+Janky frames: 22 (37.29%)
+50th percentile: 15ms
+90th percentile: 42ms
+95th percentile: 57ms
+99th percentile: 250ms
