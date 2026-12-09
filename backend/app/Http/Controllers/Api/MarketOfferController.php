@@ -38,7 +38,8 @@ class MarketOfferController
         $manual = $request->user()->role === User::FARMER;
         $v = $request->validate(['quantity' => ['required', 'string', 'max:32', 'regex:/^\d+(?:\.\d+)?$/D'], 'unit' => ['required', Rule::in(['kg', 'maund'])],
             'price_pkr' => ['required', 'string', 'regex:/^\d{1,18}(?:\.\d{1,2})?$/D'], 'price_basis' => ['required', Rule::in(['per_kg', 'per_maund'])],
-            'valid_minutes' => [$manual ? 'prohibited' : 'required', 'integer', 'between:1,1440'], 'estimated_costs' => ['nullable', 'array:transport,packaging,commission,loading_unloading,other'],
+            'valid_minutes' => [$manual ? 'prohibited' : 'required', 'integer', 'between:1,1440'], 'estimated_costs' => ['nullable', 'array:transport,packaging,commission,commission_pct,loading_unloading,other'],
+            'estimated_costs.commission_pct' => ['nullable','string','regex:/^\d{1,3}(?:\.\d{1,2})?$/D','numeric','between:0,100','prohibits:estimated_costs.commission'],
             'estimated_costs.*' => ['nullable', 'string', 'regex:/^\d{1,18}(?:\.\d{1,2})?$/D'], 'submission_key' => ['required', 'uuid'],
             'buyer_name' => [$manual ? 'nullable' : 'prohibited', 'string', 'max:255'], 'buyer_contact' => [$manual ? 'nullable' : 'prohibited', 'string', 'max:255']]);
         [$offer,$created] = $this->offers->submit($request->user(), $id, $v);

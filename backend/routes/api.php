@@ -26,6 +26,7 @@ Route::post('/auth/password/recovery', [AuthController::class, 'requestReset'])-
 Route::post('/auth/password/reset', [AuthController::class, 'reset'])->middleware('throttle:recovery');
 
 Route::middleware(['auth:sanctum', 'mobile.account'])->name('mobile.')->group(function (): void {
+    Route::get('/marketplace/listings/{id}/comparison', \App\Http\Controllers\Api\OfferComparisonController::class)->whereNumber('id');
     Route::get('/marketplace/options', [MarketplaceListingController::class, 'options']);
     Route::get('/marketplace/offers', [MarketOfferController::class, 'index']);
     Route::get('/marketplace/offers/{id}', [MarketOfferController::class, 'index'])->whereNumber('id');

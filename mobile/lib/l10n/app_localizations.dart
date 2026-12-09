@@ -95,6 +95,90 @@ abstract class AppLocalizations {
     Locale('ur'),
   ];
 
+  /// No description provided for @compareOffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare offers'**
+  String get compareOffers;
+
+  /// No description provided for @highestEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest estimated net proceeds among complete offers'**
+  String get highestEstimate;
+
+  /// No description provided for @completeEstimates.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete estimates · ranked by total net proceeds'**
+  String get completeEstimates;
+
+  /// No description provided for @incompleteEstimates.
+  ///
+  /// In en, this message translates to:
+  /// **'Incomplete estimates · unranked'**
+  String get incompleteEstimates;
+
+  /// No description provided for @compareNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'These are estimates. Comparison does not guarantee a return or reserve stock.'**
+  String get compareNotice;
+
+  /// No description provided for @maximumEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum if missing costs were zero'**
+  String get maximumEstimate;
+
+  /// No description provided for @offerRank.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank'**
+  String get offerRank;
+
+  /// No description provided for @offerTie.
+  ///
+  /// In en, this message translates to:
+  /// **'Tie'**
+  String get offerTie;
+
+  /// No description provided for @netPerMaund.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated net per maund'**
+  String get netPerMaund;
+
+  /// No description provided for @proposedGross.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed gross value'**
+  String get proposedGross;
+
+  /// No description provided for @knownCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Known estimated selling costs'**
+  String get knownCosts;
+
+  /// No description provided for @missingCouldLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing costs could affect which offer leads.'**
+  String get missingCouldLead;
+
+  /// No description provided for @viewTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'View offer terms'**
+  String get viewTerms;
+
+  /// No description provided for @commissionPct.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission rate (% of gross value)'**
+  String get commissionPct;
+
   /// No description provided for @mkIncomingOffers.
   ///
   /// In en, this message translates to:

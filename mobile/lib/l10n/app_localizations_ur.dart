@@ -10,6 +10,52 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
+  String get compareOffers => 'پیشکشوں کا موازنہ';
+
+  @override
+  String get highestEstimate =>
+      'مکمل پیشکشوں میں سب سے زیادہ تخمینی خالص وصولی';
+
+  @override
+  String get completeEstimates =>
+      'مکمل تخمینے · کل خالص وصولی کے لحاظ سے ترتیب';
+
+  @override
+  String get incompleteEstimates => 'نامکمل تخمینے · درجہ بندی نہیں کی گئی';
+
+  @override
+  String get compareNotice =>
+      'یہ تخمینے ہیں۔ موازنہ آمدن کی ضمانت نہیں دیتا اور ذخیرہ محفوظ نہیں کرتا۔';
+
+  @override
+  String get maximumEstimate => 'نامعلوم لاگت صفر ہو تو زیادہ سے زیادہ';
+
+  @override
+  String get offerRank => 'درجہ';
+
+  @override
+  String get offerTie => 'برابر';
+
+  @override
+  String get netPerMaund => 'تخمینی خالص وصولی فی من';
+
+  @override
+  String get proposedGross => 'مجوزہ مجموعی رقم';
+
+  @override
+  String get knownCosts => 'فروخت کے معلوم تخمینی اخراجات';
+
+  @override
+  String get missingCouldLead =>
+      'نامعلوم اخراجات بہترین پیشکش کی ترتیب بدل سکتے ہیں۔';
+
+  @override
+  String get viewTerms => 'پیشکش کی شرائط دیکھیں';
+
+  @override
+  String get commissionPct => 'کمیشن کی شرح (مجموعی رقم کا فیصد)';
+
+  @override
   String get mkIncomingOffers => 'موصولہ پیشکشیں';
 
   @override

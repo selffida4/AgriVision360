@@ -10,6 +10,52 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get compareOffers => 'Compare offers';
+
+  @override
+  String get highestEstimate =>
+      'Highest estimated net proceeds among complete offers';
+
+  @override
+  String get completeEstimates =>
+      'Complete estimates · ranked by total net proceeds';
+
+  @override
+  String get incompleteEstimates => 'Incomplete estimates · unranked';
+
+  @override
+  String get compareNotice =>
+      'These are estimates. Comparison does not guarantee a return or reserve stock.';
+
+  @override
+  String get maximumEstimate => 'Maximum if missing costs were zero';
+
+  @override
+  String get offerRank => 'Rank';
+
+  @override
+  String get offerTie => 'Tie';
+
+  @override
+  String get netPerMaund => 'Estimated net per maund';
+
+  @override
+  String get proposedGross => 'Proposed gross value';
+
+  @override
+  String get knownCosts => 'Known estimated selling costs';
+
+  @override
+  String get missingCouldLead =>
+      'Missing costs could affect which offer leads.';
+
+  @override
+  String get viewTerms => 'View offer terms';
+
+  @override
+  String get commissionPct => 'Commission rate (% of gross value)';
+
+  @override
   String get mkIncomingOffers => 'Incoming offers';
 
   @override

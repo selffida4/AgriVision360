@@ -419,6 +419,7 @@ class _EditorState extends State<OfferEditor> {
                 Text(l.mkCosts),
                 for (final k in costKeys)
                   field('estimated_costs.$k', offerLabel(l, k), number: true),
+                field('estimated_costs.commission_pct',l.commissionPct,number:true),
                 Text(l.mkWarning),
                 FilledButton(
                   onPressed:
@@ -451,6 +452,7 @@ class _EditorState extends State<OfferEditor> {
                                 : int.tryParse(fields['valid_minutes'] ?? '') ??
                                       0,
                             costs: {
+                                if((fields['estimated_costs.commission_pct']??'').isNotEmpty)'commission_pct':fields['estimated_costs.commission_pct'],
                               for (final k in costKeys)
                                 k: (fields['estimated_costs.$k'] ?? '').isEmpty
                                     ? null

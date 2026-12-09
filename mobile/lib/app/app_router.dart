@@ -36,6 +36,9 @@ import '../features/farms/presentation/farm_screens.dart';
 import '../features/farms/presentation/farms_view_model.dart';
 import '../l10n/app_localizations.dart';
 import 'session_controller.dart';
+import '../features/sales/data/comparison_repository.dart';
+import '../features/sales/presentation/comparison_view_model.dart';
+import '../features/sales/presentation/comparison_screen.dart';
 import '../features/marketplace/data/market_repository.dart';
 import '../features/marketplace/presentation/crop_listing_editor.dart';
 import '../features/marketplace/presentation/listing_detail.dart';
@@ -76,6 +79,18 @@ GoRouter createRouter(SessionController session) => GoRouter(
     return null;
   },
   routes: [
+    GoRoute(
+      path: '/marketplace/listing/:id/compare',
+      redirect: (_, _) =>
+          session.account?.role == AccountRole.farmer ? null : '/home',
+      builder: (c, s) => ChangeNotifierProvider(
+        create: (_) => ComparisonViewModel(
+          ComparisonRepository(c.read<ApiClient>()),
+          int.tryParse(s.pathParameters['id']!) ?? 0,
+        ),
+        child: const FarmDesign(child: ComparisonScreen()),
+      ),
+    ),
     GoRoute(
       path: '/offers',
       builder: (_, s) =>
