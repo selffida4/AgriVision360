@@ -93,13 +93,13 @@ class MarketplaceListingController
 
         return $page->map(function (Listing $row) use ($saved, $images, $batches, $request) {
             $batch = $batches->get($row->harvest_id);
-            $balance = $batch ? app(HarvestStock::class)->balance($batch->quantity_kg, $batch->lost, $batch->reserved) : null;
+            $balance = $batch ? app(HarvestStock::class)->balance($batch->quantity_kg, $batch->lost, $batch->reserved,$batch->sold) : null;
             $status = $row->status;
             if ($row->expires_at?->isPast() && ! in_array($status, ['closed', 'removed'], true)) {
                 $status = 'expired';
             } elseif (in_array($status, ['active', 'partially_available'], true) && ($balance['remaining_kg'] ?? null) === '0.000') {
                 $status = 'unavailable';
-            } elseif ($status === 'active' && $balance && $balance['reserved_kg'] !== '0.000') {
+            } elseif ($status === 'active' && $balance && ($balance['reserved_kg'] !== '0.000'||$balance['sold_kg']!=='0.000')) {
                 $status = 'partially_available';
             }
 

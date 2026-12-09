@@ -44,6 +44,7 @@ class ExpenseLedger
             $this->conflict('archived_read_only');
         }
         if ($expense->exists) {
+            app(SaleCosts::class)->protectExpense($expense,$values);
             $allocated = DB::table('expense_crop_shares')->where('expense_id', $expense->id)->sum('amount_pkr');
             if (BigDecimal::of($values['amount_pkr'])->isLessThan((string) $allocated)) {
                 $this->conflict('share_cap');

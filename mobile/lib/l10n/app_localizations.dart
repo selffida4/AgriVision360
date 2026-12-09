@@ -95,6 +95,222 @@ abstract class AppLocalizations {
     Locale('ur'),
   ];
 
+  /// No description provided for @missingPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycles without a recorded budget'**
+  String get missingPlans;
+
+  /// No description provided for @dashboardEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No records yet'**
+  String get dashboardEmpty;
+
+  /// No description provided for @removeRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove allocation row'**
+  String get removeRow;
+
+  /// No description provided for @saleBatchMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch allocations must add up to the sold quantity.'**
+  String get saleBatchMismatch;
+
+  /// No description provided for @saleCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale completed'**
+  String get saleCompleted;
+
+  /// No description provided for @salesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded sales'**
+  String get salesTitle;
+
+  /// No description provided for @recordSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Record sale'**
+  String get recordSale;
+
+  /// No description provided for @saleDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale details'**
+  String get saleDetails;
+
+  /// No description provided for @saleBuyer.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyer description'**
+  String get saleBuyer;
+
+  /// No description provided for @saleDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale date'**
+  String get saleDate;
+
+  /// No description provided for @soldQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold quantity'**
+  String get soldQuantity;
+
+  /// No description provided for @achievedPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Achieved price (PKR)'**
+  String get achievedPrice;
+
+  /// No description provided for @saleBatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest allocations'**
+  String get saleBatches;
+
+  /// No description provided for @addBatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Add batch'**
+  String get addBatch;
+
+  /// No description provided for @sellingAlloc.
+  ///
+  /// In en, this message translates to:
+  /// **'Allocate selling cost'**
+  String get sellingAlloc;
+
+  /// No description provided for @actualCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Allocated recorded selling costs'**
+  String get actualCosts;
+
+  /// No description provided for @grossPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Unconfirmed gross preview'**
+  String get grossPreview;
+
+  /// No description provided for @saleRevenue.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded sale revenue'**
+  String get saleRevenue;
+
+  /// No description provided for @saleNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded net proceeds'**
+  String get saleNet;
+
+  /// No description provided for @saleCostNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on allocated actual selling costs. Farmer-entered; not independently verified or final crop profit.'**
+  String get saleCostNote;
+
+  /// No description provided for @costIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Selling costs are incomplete; unknown amounts are excluded.'**
+  String get costIncomplete;
+
+  /// No description provided for @costComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'I have recorded and allocated all selling costs for this sale.'**
+  String get costComplete;
+
+  /// No description provided for @externalSale.
+  ///
+  /// In en, this message translates to:
+  /// **'External sale'**
+  String get externalSale;
+
+  /// No description provided for @linkedOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked accepted offer'**
+  String get linkedOffer;
+
+  /// No description provided for @linkCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Link actual selling expense'**
+  String get linkCost;
+
+  /// No description provided for @confirmSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm sale record'**
+  String get confirmSale;
+
+  /// No description provided for @saleUnconfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale outcome unconfirmed. Retry the same submission to check its receipt.'**
+  String get saleUnconfirmed;
+
+  /// No description provided for @noSales.
+  ///
+  /// In en, this message translates to:
+  /// **'No recorded sales for this crop.'**
+  String get noSales;
+
+  /// No description provided for @cropShareCap.
+  ///
+  /// In en, this message translates to:
+  /// **'Eligible crop-share cap'**
+  String get cropShareCap;
+
+  /// No description provided for @saleCostLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Available for sale allocation'**
+  String get saleCostLeft;
+
+  /// No description provided for @saleChooseCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select crop cycle'**
+  String get saleChooseCycle;
+
+  /// No description provided for @saleHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'View recorded sales'**
+  String get saleHistory;
+
+  /// No description provided for @saleCostsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Selling expenses for this crop'**
+  String get saleCostsHeader;
+
+  /// No description provided for @saleCostTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Allocated to sales'**
+  String get saleCostTotal;
+
+  /// No description provided for @confirmSaleMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Record this completed sale and deduct the allocated harvest quantities?'**
+  String get confirmSaleMessage;
+
+  /// No description provided for @soldStockNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining stock accounts for recorded losses, completed sales and accepted reservations.'**
+  String get soldStockNotice;
+
   /// No description provided for @compareOffers.
   ///
   /// In en, this message translates to:

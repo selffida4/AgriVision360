@@ -5,10 +5,12 @@ class HarvestBalance {
     this.remainingMaund,
     this.lossKg, [
     this.reservedKg,
+    this.soldKg,
   ]);
   final String harvestedKg, remainingKg, remainingMaund;
   final String? lossKg;
   final String? reservedKg;
+  final String? soldKg;
 }
 
 typedef LossInput = ({

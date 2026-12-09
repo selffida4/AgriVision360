@@ -26,6 +26,16 @@ Route::post('/auth/password/recovery', [AuthController::class, 'requestReset'])-
 Route::post('/auth/password/reset', [AuthController::class, 'reset'])->middleware('throttle:recovery');
 
 Route::middleware(['auth:sanctum', 'mobile.account'])->name('mobile.')->group(function (): void {
+    Route::get('/dashboard/{section}',\App\Http\Controllers\Api\DashboardSectionController::class);
+    Route::controller(\App\Http\Controllers\Api\SaleController::class)->group(function(){
+        Route::get('/sale-cycles','cycles');
+        Route::get('/sale-cycles/{cycle}/options','options')->whereNumber('cycle');
+        Route::post('/sale-cycles/{cycle}/preview','preview')->whereNumber('cycle');
+        Route::get('/sale-cycles/{cycle}/sales','index')->whereNumber('cycle');
+        Route::post('/sale-cycles/{cycle}/sales','store')->whereNumber('cycle');
+        Route::get('/sales/{id}','detail')->whereNumber('id');
+        Route::match(['get','put'],'/sale-cycles/{cycle}/expenses/{expense}/sale-allocations','costs')->whereNumber(['cycle','expense']);
+    });
     Route::get('/marketplace/listings/{id}/comparison', \App\Http\Controllers\Api\OfferComparisonController::class)->whereNumber('id');
     Route::get('/marketplace/options', [MarketplaceListingController::class, 'options']);
     Route::get('/marketplace/offers', [MarketOfferController::class, 'index']);

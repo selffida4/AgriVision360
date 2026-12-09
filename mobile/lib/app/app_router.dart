@@ -36,6 +36,11 @@ import '../features/farms/presentation/farm_screens.dart';
 import '../features/farms/presentation/farms_view_model.dart';
 import '../l10n/app_localizations.dart';
 import 'session_controller.dart';
+import '../features/home/data/dashboard_repository.dart';
+import '../features/home/presentation/dashboard_view_model.dart';
+import '../features/sales/data/sale_repository.dart';
+import '../features/sales/presentation/sale_view_model.dart';
+import '../features/sales/presentation/sale_screens.dart';
 import '../features/sales/data/comparison_repository.dart';
 import '../features/sales/presentation/comparison_view_model.dart';
 import '../features/sales/presentation/comparison_screen.dart';
@@ -69,6 +74,9 @@ GoRouter createRouter(SessionController session) => GoRouter(
       return path == '/change-password' ? null : '/change-password';
     }
     if (path == '/session' || public.contains(path)) return '/home';
+    if ((path.startsWith('/sales') || path.startsWith('/sale-cycles')) &&
+        session.account!.role != AccountRole.farmer)
+      return '/home';
     if ((path == '/farm' ||
             path.startsWith('/farm/') ||
             path == '/activities' ||
@@ -79,6 +87,28 @@ GoRouter createRouter(SessionController session) => GoRouter(
     return null;
   },
   routes: [
+    for (final path in [
+      '/sales',
+      '/sales/:sale',
+      '/sale-cycles/:cycle',
+      '/sale-cycles/:cycle/new',
+      '/sale-cycles/:cycle/expenses/:expense',
+    ])
+      GoRoute(
+        path: path,
+        builder: (c, s) => ChangeNotifierProvider(
+          create: (_) => SaleViewModel(SaleRepository(c.read<ApiClient>())),
+          child: FarmDesign(
+            child: SaleScreen(
+              cycle: int.tryParse(s.pathParameters['cycle'] ?? ''),
+              sale: int.tryParse(s.pathParameters['sale'] ?? ''),
+              expense: int.tryParse(s.pathParameters['expense'] ?? ''),
+              offer: int.tryParse(s.uri.queryParameters['offer'] ?? ''),
+              create: path.endsWith('/new'),
+            ),
+          ),
+        ),
+      ),
     GoRoute(
       path: '/marketplace/listing/:id/compare',
       redirect: (_, _) =>
@@ -358,7 +388,14 @@ GoRouter createRouter(SessionController session) => GoRouter(
       builder: (_, state, child) =>
           DashboardScaffold(currentPath: state.uri.path, child: child),
       routes: [
-        GoRoute(path: '/home', builder: (_, _) => const HomeScreen()),
+        GoRoute(
+          path: '/home',
+          builder: (c, _) => ChangeNotifierProvider(
+            create: (_) =>
+                DashboardViewModel(DashboardRepository(c.read<ApiClient>())),
+            child: const HomeScreen(),
+          ),
+        ),
         GoRoute(
           path: '/farm',
           builder: (_, _) => _farmView(const FarmScreen()),

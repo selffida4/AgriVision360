@@ -5,6 +5,9 @@ import 'package:provider/provider.dart';
 import '../../../app/session_controller.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/models/account.dart';
+import 'dashboard_view_model.dart';
+import '../../marketplace/presentation/offer_screens.dart' show offerLabel;
+import '../../expenses/presentation/expense_screen.dart' show money;
 
 class DashboardScaffold extends StatelessWidget {
   const DashboardScaffold({
@@ -83,65 +86,123 @@ class DashboardScaffold extends StatelessWidget {
   }
 }
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+  @override
+  State<HomeScreen> createState() => _HomeState();
+}
+
+class _HomeState extends State<HomeScreen> {
+  List<String> get keys =>
+      context.read<SessionController>().account?.role == AccountRole.farmer
+      ? [
+          'activities',
+          'budget',
+          'stock',
+          'offers',
+          'enquiries',
+          'notifications',
+        ]
+      : ['listings', 'discovery', 'offers', 'notifications'];
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) refresh();
+    });
+  }
+
+  Future<void> refresh() async {
+    final vm = context.read<DashboardViewModel>();
+    await Future.wait(keys.map(vm.load));
+  }
 
   @override
   Widget build(BuildContext context) {
     final account = context.watch<SessionController>().account;
     if (account == null) return const SizedBox.shrink();
-    final l10n = AppLocalizations.of(context);
-    final sections = account.role == AccountRole.farmer
-        ? [
-            (l10n.dueActivities, Icons.event_outlined),
-            (l10n.budget, Icons.account_balance_wallet_outlined),
-            (l10n.harvest, Icons.grass_outlined),
-            (l10n.offers, Icons.local_offer_outlined),
-          ]
-        : [
-            (l10n.myListings, Icons.list_alt_outlined),
-            (l10n.cropDiscovery, Icons.search),
-            (l10n.offers, Icons.local_offer_outlined),
-          ];
+    final l = AppLocalizations.of(context),
+        vm = context.watch<DashboardViewModel>();
+    final config = {
+      'activities': (l.dueActivities, Icons.event_outlined, '/activities'),
+      'budget': (l.budget, Icons.account_balance_wallet_outlined, '/farm'),
+      'stock': (l.harvest, Icons.grass_outlined, '/farm'),
+      'offers': (l.offers, Icons.local_offer_outlined, '/offers'),
+      'enquiries': (l.marketEnquiries, Icons.mail_outline, '/enquiries'),
+      'notifications': (
+        l.mkNotice,
+        Icons.notifications_outlined,
+        '/notifications',
+      ),
+      'listings': (l.myListings, Icons.list_alt_outlined, '/listings'),
+      'discovery': (l.cropDiscovery, Icons.search, '/marketplace'),
+    };
+    String label(String key) => switch (key) {
+      'planned_pkr' => l.budgetHeading,
+      'estimated_pkr' => l.expEstimatedOne,
+      'actual_pkr' => l.expSpent,
+      'missing_plans' => l.missingPlans,
+      'sold_kg' => l.soldQuantity,
+      'reserved_kg' => l.mkReserve,
+      'remaining_kg' => l.remainingQuantity,
+      'harvested_kg' => l.recordedHarvest,
+      'due' => l.dueActivities,
+      'overdue' => l.overdueLabel,
+      'incoming' => l.marketIncoming,
+      'eligible' => l.cropDiscovery,
+      'unread' => l.mkUnread,
+      _ => offerLabel(l, key),
+    };
+    Future<void> open(String path) async {
+      await context.push(path);
+      if (mounted) await refresh();
+    }
 
     return SafeArea(
-      child: ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          Text(account.name, style: Theme.of(context).textTheme.headlineSmall),
-          const SizedBox(height: 16),
-          for (final (label, icon) in sections)
-            Card(
-              child: ListTile(
-                leading: Icon(icon),
-                title: Text(label),
-                subtitle:
-                    [
-                      l10n.offers,
-                      l10n.myListings,
-                      l10n.cropDiscovery,
-                    ].contains(label)
-                    ? null
-                    : Text(l10n.stageOneEmpty),
-                onTap:
-                    account.role == AccountRole.farmer &&
-                        label == l10n.dueActivities
-                    ? () => context.push('/activities')
-                    : label == l10n.offers
-                    ? () => context.push('/offers')
-                    : label == l10n.myListings
-                    ? () => context.go('/listings')
-                    : label == l10n.cropDiscovery
-                    ? () => context.go('/marketplace')
-                    : null,
-              ),
+      child: RefreshIndicator(
+        onRefresh: refresh,
+        child: ListView(
+          padding: const EdgeInsets.all(20),
+          children: [
+            Text(
+              account.name,
+              style: Theme.of(context).textTheme.headlineSmall,
             ),
-          ListTile(
-            leading: const Icon(Icons.notifications_outlined),
-            title: Text(l10n.mkNotice),
-            onTap: () => context.push('/notifications'),
-          ),
-        ],
+            const SizedBox(height: 16),
+            for (final key in keys)
+              Card(
+                child: ListTile(
+                  leading: Icon(config[key]!.$2),
+                  title: Text(config[key]!.$1),
+                  onTap: () => open(config[key]!.$3),
+                  subtitle: vm.errors[key] != null
+                      ? TextButton(
+                          onPressed: () => vm.load(key),
+                          child: Text(l.retry),
+                        )
+                      : vm.data[key] == null
+                      ? const LinearProgressIndicator()
+                      : vm.data[key]!.isEmpty
+                      ? Text(l.dashboardEmpty)
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            for (final item in vm.data[key]!)
+                              Text(
+                                '${label(item.label)} · ${item.money ? money(l, item.value) : item.value ?? l.notRecorded}${item.kg ? ' ${l.unitKg}' : ''}',
+                              ),
+                          ],
+                        ),
+                ),
+              ),
+            if (account.role == AccountRole.farmer)
+              OutlinedButton.icon(
+                onPressed: () => open('/sales'),
+                icon: const Icon(Icons.receipt_long),
+                label: Text(l.salesTitle),
+              ),
+          ],
+        ),
       ),
     );
   }

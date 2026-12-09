@@ -10,6 +10,121 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get missingPlans => 'Cycles without a recorded budget';
+
+  @override
+  String get dashboardEmpty => 'No records yet';
+
+  @override
+  String get removeRow => 'Remove allocation row';
+
+  @override
+  String get saleBatchMismatch =>
+      'Batch allocations must add up to the sold quantity.';
+
+  @override
+  String get saleCompleted => 'Sale completed';
+
+  @override
+  String get salesTitle => 'Recorded sales';
+
+  @override
+  String get recordSale => 'Record sale';
+
+  @override
+  String get saleDetails => 'Sale details';
+
+  @override
+  String get saleBuyer => 'Buyer description';
+
+  @override
+  String get saleDate => 'Sale date';
+
+  @override
+  String get soldQuantity => 'Sold quantity';
+
+  @override
+  String get achievedPrice => 'Achieved price (PKR)';
+
+  @override
+  String get saleBatches => 'Harvest allocations';
+
+  @override
+  String get addBatch => 'Add batch';
+
+  @override
+  String get sellingAlloc => 'Allocate selling cost';
+
+  @override
+  String get actualCosts => 'Allocated recorded selling costs';
+
+  @override
+  String get grossPreview => 'Unconfirmed gross preview';
+
+  @override
+  String get saleRevenue => 'Recorded sale revenue';
+
+  @override
+  String get saleNet => 'Recorded net proceeds';
+
+  @override
+  String get saleCostNote =>
+      'Based on allocated actual selling costs. Farmer-entered; not independently verified or final crop profit.';
+
+  @override
+  String get costIncomplete =>
+      'Selling costs are incomplete; unknown amounts are excluded.';
+
+  @override
+  String get costComplete =>
+      'I have recorded and allocated all selling costs for this sale.';
+
+  @override
+  String get externalSale => 'External sale';
+
+  @override
+  String get linkedOffer => 'Linked accepted offer';
+
+  @override
+  String get linkCost => 'Link actual selling expense';
+
+  @override
+  String get confirmSale => 'Confirm sale record';
+
+  @override
+  String get saleUnconfirmed =>
+      'Sale outcome unconfirmed. Retry the same submission to check its receipt.';
+
+  @override
+  String get noSales => 'No recorded sales for this crop.';
+
+  @override
+  String get cropShareCap => 'Eligible crop-share cap';
+
+  @override
+  String get saleCostLeft => 'Available for sale allocation';
+
+  @override
+  String get saleChooseCycle => 'Select crop cycle';
+
+  @override
+  String get saleHistory => 'View recorded sales';
+
+  @override
+  String get saleCostsHeader => 'Selling expenses for this crop';
+
+  @override
+  String get saleCostTotal => 'Allocated to sales';
+
+  @override
+  String get confirmSaleMessage =>
+      'Record this completed sale and deduct the allocated harvest quantities?';
+
+  @override
+  String get soldStockNotice =>
+      'Remaining stock accounts for recorded losses, completed sales and accepted reservations.';
+
+  @override
   String get compareOffers => 'Compare offers';
 
   @override

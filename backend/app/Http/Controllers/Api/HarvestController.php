@@ -65,7 +65,7 @@ class HarvestController
                     return response()->json(['code' => 'stale_version'], 409);
                 }
                 $balance = $this->stock->batch($record);
-                if (BigDecimal::of($values['quantity_kg'])->isLessThan(BigDecimal::of($balance['loss_kg'])->plus($balance['reserved_kg']))) {
+                if (BigDecimal::of($values['quantity_kg'])->isLessThan(BigDecimal::of($balance['loss_kg'])->plus($balance['reserved_kg'])->plus($balance['sold_kg']))) {
                     return response()->json(['code' => 'insufficient_stock'], 409);
                 }
                 DB::table('record_corrections')->insert([

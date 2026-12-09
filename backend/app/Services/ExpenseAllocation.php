@@ -77,6 +77,7 @@ class ExpenseAllocation
             $rows[] = ['expense_id' => $expense->id, 'crop_cycle_id' => (int) $share['cycle_id'], 'amount_pkr' => (string) $amount];
         }
         $before = $this->state($expense);
+        app(SaleCosts::class)->protectShares($expense->id,$rows);
         $query = DB::table('expense_crop_shares')->where('expense_id', $expense->id);
         $query->whereNotIn('crop_cycle_id', array_column($rows, 'crop_cycle_id'))->delete();
         if ($rows) {

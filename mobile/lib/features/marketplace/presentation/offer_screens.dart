@@ -18,6 +18,7 @@ const costKeys = [
   'other',
 ];
 String offerLabel(AppLocalizations l, String key) => switch (key) {
+  'offer_completed'||'completed'=>l.saleCompleted,
   'proposed' => l.mkProposed,
   'accepted' || 'offer_accepted' => l.mkAccepted,
   'withdrawn' || 'offer_withdrawn' => l.mkWithdrawn,

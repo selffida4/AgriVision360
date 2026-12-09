@@ -10,6 +10,121 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
+  String get missingPlans => 'بجٹ کے بغیر فصل کے دور';
+
+  @override
+  String get dashboardEmpty => 'ابھی کوئی ریکارڈ نہیں';
+
+  @override
+  String get removeRow => 'تقسیم کی سطر ہٹائیں';
+
+  @override
+  String get saleBatchMismatch =>
+      'کھیپوں کی تقسیم کا مجموعہ فروخت شدہ مقدار کے برابر ہونا چاہیے۔';
+
+  @override
+  String get saleCompleted => 'فروخت مکمل';
+
+  @override
+  String get salesTitle => 'درج شدہ فروخت';
+
+  @override
+  String get recordSale => 'فروخت درج کریں';
+
+  @override
+  String get saleDetails => 'فروخت کی تفصیل';
+
+  @override
+  String get saleBuyer => 'خریدار کی تفصیل';
+
+  @override
+  String get saleDate => 'فروخت کی تاریخ';
+
+  @override
+  String get soldQuantity => 'فروخت شدہ مقدار';
+
+  @override
+  String get achievedPrice => 'حاصل شدہ قیمت (روپے)';
+
+  @override
+  String get saleBatches => 'کٹائی کی تقسیم';
+
+  @override
+  String get addBatch => 'کھیپ شامل کریں';
+
+  @override
+  String get sellingAlloc => 'فروخت کا خرچ تقسیم کریں';
+
+  @override
+  String get actualCosts => 'تقسیم شدہ درج شدہ فروخت کے اخراجات';
+
+  @override
+  String get grossPreview => 'غیر تصدیق شدہ مجموعی رقم';
+
+  @override
+  String get saleRevenue => 'درج شدہ فروخت کی آمدن';
+
+  @override
+  String get saleNet => 'درج شدہ خالص وصولی';
+
+  @override
+  String get saleCostNote =>
+      'تقسیم شدہ اصل فروخت اخراجات کی بنیاد پر۔ کسان کا اندراج ہے، آزادانہ تصدیق یا حتمی فصل منافع نہیں۔';
+
+  @override
+  String get costIncomplete =>
+      'فروخت کے اخراجات نامکمل ہیں؛ نامعلوم رقم شامل نہیں۔';
+
+  @override
+  String get costComplete =>
+      'میں نے اس فروخت کے تمام اخراجات درج اور تقسیم کر دیے ہیں۔';
+
+  @override
+  String get externalSale => 'بیرونی فروخت';
+
+  @override
+  String get linkedOffer => 'منسلک منظور شدہ پیشکش';
+
+  @override
+  String get linkCost => 'اصل فروخت خرچ منسلک کریں';
+
+  @override
+  String get confirmSale => 'فروخت کے اندراج کی تصدیق کریں';
+
+  @override
+  String get saleUnconfirmed =>
+      'فروخت کا نتیجہ غیر تصدیق شدہ ہے۔ رسید کے لیے یہی درخواست دوبارہ بھیجیں۔';
+
+  @override
+  String get noSales => 'اس فصل کی کوئی فروخت درج نہیں۔';
+
+  @override
+  String get cropShareCap => 'فصل کے حصے کی حد';
+
+  @override
+  String get saleCostLeft => 'فروخت کی تقسیم کے لیے باقی';
+
+  @override
+  String get saleChooseCycle => 'فصل کا دور منتخب کریں';
+
+  @override
+  String get saleHistory => 'درج شدہ فروخت دیکھیں';
+
+  @override
+  String get saleCostsHeader => 'اس فصل کے فروخت اخراجات';
+
+  @override
+  String get saleCostTotal => 'فروخت پر تقسیم شدہ رقم';
+
+  @override
+  String get confirmSaleMessage =>
+      'یہ مکمل فروخت درج کر کے متعلقہ کھیپوں کی مقدار کم کریں؟';
+
+  @override
+  String get soldStockNotice =>
+      'باقی ذخیرے میں درج نقصان، مکمل فروخت اور قبول شدہ پیشکشوں کی محفوظ مقدار شامل حساب ہے۔';
+
+  @override
   String get compareOffers => 'پیشکشوں کا موازنہ';
 
   @override

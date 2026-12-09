@@ -30,12 +30,14 @@ class ApiClient {
     bool authenticated = false,
     Map<String, String>? query,
     bool includeEnvelope = false,
+    String? idempotencyKey,
   }) async {
     final uri = _uri(path, query);
     final request = http.Request(method, uri)
       ..followRedirects = false
       ..headers['Accept'] = 'application/json';
     if (authenticated) await _authorize(request);
+    if(idempotencyKey!=null)request.headers['Idempotency-Key']=idempotencyKey;
     if (body != null) {
       request.headers['Content-Type'] = 'application/json';
       request.body = jsonEncode(body);

@@ -172,6 +172,7 @@ class _CycleScreenState extends State<CycleScreen> {
           label: Text(l.harvestRecords),
         ),
       );
+        children.add(OutlinedButton.icon(onPressed:()=>open('/sale-cycles/${r.id}'),icon:const Icon(Icons.receipt_long),label:Text(l.salesTitle)));
     }
     final actions = <String, String>{};
     if (r != null && !widget.readOnly && !r.parentArchived) {

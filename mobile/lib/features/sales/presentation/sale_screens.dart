@@ -1,0 +1,532 @@
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import '../../../core/ui/farm_design.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../auth/presentation/form_elements.dart';
+import '../../expenses/presentation/expense_labels.dart';
+import '../../expenses/presentation/expense_screen.dart' show money;
+import '../../marketplace/presentation/market_labels.dart';
+import '../../marketplace/presentation/offer_screens.dart' show confirmOffer;
+import '../data/sale_repository.dart';
+import 'sale_view_model.dart';
+
+class SaleScreen extends StatefulWidget {
+  const SaleScreen({
+    this.cycle,
+    this.sale,
+    this.expense,
+    this.offer,
+    this.create = false,
+    super.key,
+  });
+  final int? cycle, sale, expense, offer;
+  final bool create;
+  @override
+  State<SaleScreen> createState() => _SaleState();
+}
+
+class _BatchDraft {
+  int? id;
+  String qty = '', unit = 'kg';
+}
+
+class _CostDraft {
+  int? id;
+  String amount = '';
+}
+
+class _SaleState extends State<SaleScreen> {
+  final form = GlobalKey<FormState>();
+  final batches = [_BatchDraft()], costs = <_CostDraft>[];
+  final amounts = <int, String>{};
+  String buyer = '', qty = '', unit = 'kg', price = '', basis = 'per_kg';
+  late String date = DateTime.now().toIso8601String().substring(0, 10);
+  late int? offer = widget.offer;
+  int? listing;
+  bool complete = false;
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) load();
+    });
+  }
+
+  Future<void> load() async {
+    final vm = context.read<SaleViewModel>();
+    if (widget.expense != null) {
+      await vm.loadCosts(widget.cycle!, widget.expense!);
+    } else if (widget.sale != null) {
+      await vm.loadDetail(widget.sale!);
+    } else if (widget.cycle != null) {
+      await vm.load(widget.cycle!, vm.page);
+    } else {
+      await vm.loadCycles();
+    }
+  }
+
+  Future<void> open(String path) async {
+    await context.push(path);
+    if (mounted) await load();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context),
+        vm = context.watch<SaleViewModel>(),
+        o = vm.options,
+        s = vm.detail,
+        c = vm.state;
+    final locked = vm.busy || vm.unknown;
+    Widget selector<T>(
+      String key,
+      String label,
+      T? val,
+      Map<T, String> choices,
+      ValueChanged<T?> change, {
+      bool required = true,
+    }) => DropdownButtonFormField<T>(
+      key: ValueKey(key),
+      initialValue: choices.containsKey(val) ? val : null,
+      isExpanded: true,
+      decoration: InputDecoration(
+        labelText: label,
+        errorText: vm.error?.fields.containsKey(key) == true
+            ? l.marketInvalid
+            : null,
+      ),
+      items: [
+        for (final e in choices.entries)
+          DropdownMenuItem(
+            value: e.key,
+            child: Text(e.value, overflow: TextOverflow.ellipsis),
+          ),
+      ],
+      validator: (v) => required && v == null ? l.requiredField : null,
+      onChanged: locked ? null : change,
+    );
+    Widget input(
+      String key,
+      String label,
+      String initial,
+      ValueChanged<String> change, {
+      bool numeric = true,
+      bool optional = false,
+    }) => TextFormField(
+      key: ValueKey(key),
+      initialValue: initial,
+      enabled: !locked,
+      decoration: InputDecoration(
+        labelText: label,
+        errorText: vm.error?.fields.containsKey(key) == true
+            ? l.marketInvalid
+            : null,
+      ),
+      keyboardType: numeric
+          ? const TextInputType.numberWithOptions(decimal: true)
+          : null,
+      validator: (v) =>
+          !optional && (v ?? '').trim().isEmpty ? l.requiredField : null,
+      onChanged: (v) => change(v.trim()),
+    );
+    final units = {
+          for (final k in ['kg', 'maund']) k: marketLabel(l, k),
+        },
+        prices = {
+          for (final k in ['per_kg', 'per_maund']) k: marketLabel(l, k),
+        };
+    final widgets = <Widget>[
+      if (vm.busy) const LinearProgressIndicator(),
+      if (vm.error != null)
+        FarmNotice(
+          vm.unknown ? l.saleUnconfirmed : requestError(l, vm.error!),
+          icon: Icons.info_outline,
+          action: vm.unknown ? null : l.retry,
+          onAction: vm.unknown ? null : load,
+        ),
+    ];
+    if (widget.expense != null && c != null) {
+      widgets.addAll([
+        _Summary(
+          l.originalExpense,
+          money(l, c.original),
+          expenseLabel(l, c.category),
+        ),
+        Text(c.status == 'actual' ? l.expActualOne : l.expEstimatedOne),
+        Text('${l.cropShareCap} · ${money(l, c.cap)}'),
+        Text('${l.unallocated} · ${money(l, c.unallocated)}'),
+        for (final r in c.sales)
+          input(
+            'rows.${r.id}.amount_pkr',
+            '#${r.id} · ${r.buyer}',
+            amounts[r.id] ?? r.amount ?? '',
+            (v) => amounts[r.id] = v,
+            optional: true,
+          ),
+        Text('${l.saleCostTotal} · ${money(l, c.allocated)}'),
+        _Summary(l.saleCostLeft, money(l, c.available), l.cropShareCap),
+        FilledButton(
+          onPressed: c.status != 'actual' || locked
+              ? null
+              : () async {
+                  final submitted = <CostLine>[];
+                  for (final r in c.sales) {
+                    final v = amounts[r.id] ?? r.amount ?? '';
+                    if (v.isNotEmpty) submitted.add((id: r.id, amount: v));
+                  }
+                  if (await vm.saveCosts(
+                        widget.cycle!,
+                        widget.expense!,
+                        submitted,
+                      ) &&
+                      context.mounted) {
+                    amounts.clear();
+                    showStatus(context, l.farmSaved);
+                  }
+                },
+          child: Text(l.save),
+        ),
+      ]);
+    } else if (widget.sale != null && s != null) {
+      widgets.addAll([
+        _Summary(l.saleNet, money(l, s.net), l.saleCostNote),
+        Text('${l.saleBuyer} · ${s.buyer}'),
+        Text('${l.saleDate} · ${s.date}'),
+        Text('${l.soldQuantity} · ${s.quantity} ${marketLabel(l, s.unit)}'),
+        Text(
+          '${l.achievedPrice} · ${money(l, s.price)} ${marketLabel(l, s.basis!)}',
+        ),
+        Text('${l.saleRevenue} · ${money(l, s.gross)}'),
+        Text('${l.actualCosts} · ${money(l, s.allocated)}'),
+        if (!s.complete) FarmNotice(l.costIncomplete, icon: Icons.info_outline),
+        Text(l.saleBatches),
+        for (final b in s.batches)
+          ListTile(
+            title: Text('${l.harvestBatch} ${b.id}'),
+            trailing: Text('${b.quantity} ${marketLabel(l, b.unit)}'),
+          ),
+        if (s.offer != null)
+          TextButton(
+            onPressed: () => open('/offers/${s.offer}'),
+            child: Text('${l.linkedOffer} #${s.offer}'),
+          ),
+        for (final e in s.costs)
+          ListTile(
+            title: Text('${l.sellingAlloc} #${e.id}'),
+            subtitle: Text(money(l, e.amount)),
+            onTap: () => open('/sale-cycles/${s.cycle}/expenses/${e.id}'),
+          ),
+      ]);
+    } else if (widget.create && o != null) {
+      widgets.addAll([
+        Text(o.crop, style: Theme.of(context).textTheme.headlineSmall),
+        selector(
+          'offer_id',
+          l.linkedOffer,
+          offer ?? 0,
+          {
+            0: l.externalSale,
+            for (final r in o.offers) r.id: '#${r.id} · ${r.kg} ${l.unitKg}',
+          },
+          (v) => setState(() {
+            offer = v == 0 ? null : v;
+            listing = null;
+          }),
+        ),
+        if (offer == null)
+          selector('listing_id', l.mkListingId, listing ?? 0, {
+            0: l.expNone,
+            for (final id in o.listings) id: '#$id',
+          }, (v) => setState(() => listing = v == 0 ? null : v)),
+        input('buyer', l.saleBuyer, buyer, (v) => buyer = v, numeric: false),
+        OutlinedButton(
+          onPressed: locked
+              ? null
+              : () async {
+                  final d = await showDatePicker(
+                    context: context,
+                    initialDate: DateTime.parse(date),
+                    firstDate: DateTime(1900),
+                    lastDate: DateTime.now(),
+                  );
+                  if (d != null)
+                    setState(() => date = d.toIso8601String().substring(0, 10));
+                },
+          child: Text('${l.saleDate} · $date'),
+        ),
+        input('quantity', l.soldQuantity, qty, (v) {
+          qty = v;
+          setState(() => vm.gross = null);
+        }),
+        selector(
+          'unit',
+          l.soldQuantity,
+          unit,
+          units,
+          (v) => setState(() {
+            unit = v!;
+            vm.gross = null;
+          }),
+        ),
+        input('price_pkr', l.achievedPrice, price, (v) {
+          price = v;
+          setState(() => vm.gross = null);
+        }),
+        selector(
+          'price_basis',
+          l.marketBilling,
+          basis,
+          prices,
+          (v) => setState(() {
+            basis = v!;
+            vm.gross = null;
+          }),
+        ),
+        Text(l.saleBatches, style: Theme.of(context).textTheme.titleLarge),
+        for (final (i, b) in batches.indexed)
+          KeyedSubtree(
+            key: ObjectKey(b),
+            child: FarmPanel(
+              child: Column(
+                spacing: 8,
+                children: [
+                  selector('batches.$i.harvest_id', l.harvestBatch, b.id, {
+                    for (final r in o.batches)
+                      r.id: '#${r.id} · ${r.remaining} ${l.unitKg}',
+                  }, (v) => setState(() => b.id = v)),
+                  input(
+                    'batches.$i.quantity',
+                    l.soldQuantity,
+                    b.qty,
+                    (v) => b.qty = v,
+                  ),
+                  selector(
+                    'batches.$i.unit',
+                    l.soldQuantity,
+                    b.unit,
+                    units,
+                    (v) => setState(() => b.unit = v!),
+                  ),
+                  if (batches.length > 1)
+                    IconButton(
+                      onPressed: locked
+                          ? null
+                          : () => setState(() => batches.remove(b)),
+                      icon: const Icon(Icons.remove_circle_outline),
+                      tooltip: l.removeRow,
+                    ),
+                ],
+              ),
+            ),
+          ),
+        if (vm.error?.fields.containsKey('batches') == true)
+          Text(l.saleBatchMismatch),
+        TextButton.icon(
+          onPressed: locked
+              ? null
+              : () => setState(() => batches.add(_BatchDraft())),
+          icon: const Icon(Icons.add),
+          label: Text(l.addBatch),
+        ),
+        Text(l.actualCosts, style: Theme.of(context).textTheme.titleLarge),
+        for (final (i, e) in costs.indexed)
+          KeyedSubtree(
+            key: ObjectKey(e),
+            child: FarmPanel(
+              child: Column(
+                children: [
+                  selector('costs.$i.expense_id', l.linkCost, e.id, {
+                    for (final r in o.costs.where((r) => r.status == 'actual'))
+                      r.id:
+                          '#${r.id} · ${expenseLabel(l, r.category)} · ${money(l, r.cap)}',
+                  }, (v) => setState(() => e.id = v)),
+                  input(
+                    'costs.$i.amount_pkr',
+                    l.expAmount,
+                    e.amount,
+                    (v) => e.amount = v,
+                  ),
+                  IconButton(
+                    onPressed: locked
+                        ? null
+                        : () => setState(() => costs.remove(e)),
+                    icon: const Icon(Icons.remove_circle_outline),
+                    tooltip: l.removeRow,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        if (o.costs.any((r) => r.status == 'actual'))
+          TextButton(
+            onPressed: locked
+                ? null
+                : () => setState(() => costs.add(_CostDraft())),
+            child: Text(l.linkCost),
+          ),
+        for (final r in o.costs.where((r) => r.status == 'estimated'))
+          Text(
+            '${l.expEstimatedOne} · ${expenseLabel(l, r.category)} · ${money(l, r.cap)}',
+          ),
+        CheckboxListTile(
+          value: complete,
+          onChanged: locked ? null : (v) => setState(() => complete = v!),
+          title: Text(l.costComplete),
+        ),
+        if (!complete) Text(l.costIncomplete),
+        OutlinedButton(
+          onPressed: locked
+              ? null
+              : () => vm.preview(widget.cycle!, qty, unit, price, basis),
+          child: Text(l.grossPreview),
+        ),
+        if (vm.gross != null)
+          _Summary(l.grossPreview, money(l, vm.gross), l.saleCostNote),
+        FilledButton(
+          onPressed: vm.busy || !o.editable
+              ? null
+              : () async {
+                  if (!vm.unknown &&
+                      (!form.currentState!.validate() ||
+                          !await confirmOffer(
+                            context,
+                            l.confirmSale,
+                            l.confirmSaleMessage,
+                          )))
+                    return;
+                  if (!context.mounted) return;
+                  final draft = vm.pending != null && vm.unknown
+                      ? vm.pending!
+                      : (
+                          buyer: buyer,
+                          date: date,
+                          quantity: qty,
+                          unit: unit,
+                          price: price,
+                          basis: basis,
+                          offer: offer,
+                          listing: listing,
+                          complete: complete,
+                          batches: [
+                            for (final b in batches)
+                              (id: b.id!, quantity: b.qty, unit: b.unit),
+                          ],
+                          costs: [
+                            for (final e in costs)
+                              (id: e.id!, amount: e.amount),
+                          ],
+                        );
+                  if (await vm.record(widget.cycle!, draft) && context.mounted)
+                    context.replace('/sales/${vm.detail!.id}');
+                },
+          child: Text(vm.unknown ? l.retry : l.confirmSale),
+        ),
+      ]);
+    } else if (widget.cycle != null && o != null) {
+      widgets.addAll([
+        Text(o.crop, style: Theme.of(context).textTheme.headlineSmall),
+        if (o.editable)
+          FilledButton.icon(
+            onPressed: () => open('/sale-cycles/${widget.cycle}/new'),
+            icon: const Icon(Icons.add),
+            label: Text(l.recordSale),
+          ),
+        if (vm.rows.isEmpty) Text(l.noSales),
+        for (final row in vm.rows)
+          Card(
+            child: ListTile(
+              title: Text(row.buyer),
+              subtitle: Text(
+                '${row.date} · ${row.quantity} ${marketLabel(l, row.unit)}',
+              ),
+              trailing: Text(money(l, row.gross)),
+              onTap: () => open('/sales/${row.id}'),
+            ),
+          ),
+        Wrap(
+          children: [
+            if (vm.page > 1)
+              TextButton(
+                onPressed: () => vm.load(widget.cycle!, vm.page - 1),
+                child: Text(l.marketPrevious),
+              ),
+            if (vm.page < vm.last)
+              TextButton(
+                onPressed: () => vm.load(widget.cycle!, vm.page + 1),
+                child: Text(l.marketNext),
+              ),
+          ],
+        ),
+        Text(l.saleCostsHeader),
+        for (final e in o.costs)
+          ListTile(
+            title: Text(expenseLabel(l, e.category)),
+            subtitle: Text(
+              e.status == 'actual' ? l.expActualOne : l.expEstimatedOne,
+            ),
+            trailing: Text(money(l, e.cap)),
+            onTap: () => open('/sale-cycles/${widget.cycle}/expenses/${e.id}'),
+          ),
+      ]);
+    } else if (widget.cycle == null && widget.sale == null) {
+      widgets.addAll([
+        Text(l.saleChooseCycle),
+        for (final c in vm.cycles)
+          ListTile(
+            title: Text(c.label),
+            onTap: () => open('/sale-cycles/${c.id}'),
+          ),
+      ]);
+    }
+    return PopScope(
+      canPop: !vm.unknown && !vm.busy,
+      child: Scaffold(
+        appBar: farmBar(
+          context,
+          widget.expense != null
+              ? l.sellingAlloc
+              : widget.create
+              ? l.recordSale
+              : widget.sale != null
+              ? l.saleDetails
+              : l.salesTitle,
+        ),
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: Form(
+              key: form,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 14,
+                children: widgets,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Summary extends StatelessWidget {
+  const _Summary(this.label, this.value, this.note);
+  final String label, value, note;
+  @override
+  Widget build(BuildContext c) => FarmPanel(
+    highlight: true,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final item in [
+          (label, Theme.of(c).textTheme.titleMedium),
+          (value, Theme.of(c).textTheme.headlineMedium),
+          (note, Theme.of(c).textTheme.bodySmall),
+        ])
+          Text(item.$1, style: item.$2?.copyWith(color: Colors.white)),
+      ],
+    ),
+  );
+}

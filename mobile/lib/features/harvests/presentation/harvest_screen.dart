@@ -208,7 +208,7 @@ class HarvestSummary extends StatelessWidget {
               Text('${l.mkReserve} · ${balance.reservedKg} ${l.unitKg}'),
             const SizedBox(height: 8),
             Text(
-              l.stockSourcesNotice,
+              l.soldStockNotice,
               style: const TextStyle(color: FieldPalette.badge, fontSize: 13),
             ),
           ],
