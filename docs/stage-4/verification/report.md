@@ -50,3 +50,5 @@ The [physical screenshots](vivo/) are distinct from the host-render overviews ab
 Flutter analysis was clean. The full Flutter suite passed 52 tests and the separate bilingual host-render suite passed 22 cases. The signed Vivo package is `com.agrivision.agrivision360.stage4review` (minSdk 24, ARM64); SHA-256 `4cb117935421995fde244a448aaea3bc5ea38a63e92d6e01d3d64a7787165909`. The reviewed feature commit is `bf19b91`.
 
 Android photo/contact handoffs, measured device frame timings, the full NFR-01 load profile, Pixel 8 run and lower-end release smoke run remain outstanding. Final owner acceptance remains open.
+
+The subsequent [physical testing handoff](../resume.md) records offer acceptance and cancellation on the same batch, loss reversal, shared estimate confirmation, review-app restart and the next 08:00 alarm.

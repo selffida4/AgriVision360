@@ -1,0 +1,4 @@
+﻿Device time 2026-12-10_07:57:28_PKT
+RTC_WAKEUP #1: Alarm{5e6069f type 0 origWhen 1796871600000 flags 5 windowLength 0 whenElapsed 1278488011 maxWhenElapsed 1278488011 repeatInterval 0 com.agrivision.agrivision360.stage4review}
+      tag=*walarm*:com.agrivision.agrivision360.ACTIVITY_DUE
+      type=RTC_WAKEUP origWhen=2026-12-10 08:00:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5
