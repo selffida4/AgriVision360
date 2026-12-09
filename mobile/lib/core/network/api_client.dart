@@ -31,6 +31,20 @@ class ApiClient {
     Map<String, String>? query,
     bool includeEnvelope = false,
   }) async {
+    final uri = _uri(path, query);
+    final request = http.Request(method, uri)
+      ..followRedirects = false
+      ..headers['Accept'] = 'application/json';
+    if (authenticated) await _authorize(request);
+    if (body != null) {
+      request.headers['Content-Type'] = 'application/json';
+      request.body = jsonEncode(body);
+    }
+    final response = await _send(request);
+    return _decode(response, includeEnvelope);
+  }
+
+  Uri _uri(String path, Map<String, String>? query) {
     final base = _base;
     if (base == null ||
         !base.hasAuthority ||
@@ -41,32 +55,41 @@ class ApiClient {
       throw const ApiFailure(0, code: 'configuration');
     }
 
-    final uri = base.replace(
+    return base.replace(
       path: base.path.replaceFirst(RegExp(r'/+$'), '') + path,
       queryParameters: query,
     );
-    final request = http.Request(method, uri)
+  }
+
+  Future<void> _authorize(http.BaseRequest request) async {
+    final token = _token();
+    if (token == null) throw const ApiFailure(401);
+    request.headers['Authorization'] = 'Bearer $token';
+  }
+
+  Future<int> uploadPhoto(String path, Uint8List bytes, String key) async {
+    final request = http.MultipartRequest('POST', _uri(path, null))
       ..followRedirects = false
-      ..headers['Accept'] = 'application/json';
-    if (authenticated) {
-      final token = _token();
-      if (token == null) throw const ApiFailure(401);
-      request.headers['Authorization'] = 'Bearer $token';
-    }
-    if (body != null) {
-      request.headers['Content-Type'] = 'application/json';
-      request.body = jsonEncode(body);
-    }
+      ..headers['Accept'] = 'application/json'
+      ..fields['upload_key'] = key
+      ..files.add(
+        http.MultipartFile.fromBytes('image', bytes, filename: 'listing-photo'),
+      );
+    await _authorize(request);
+    final row = _decode(await _send(request), false) as Map<String, Object?>;
+    return row['id'] as int;
+  }
 
-    final http.Response response;
-    try {
-      response = await _send(request).timeout(const Duration(seconds: 15));
-    } on TimeoutException {
-      throw const ApiFailure(0, code: 'network');
-    } on http.ClientException {
-      throw const ApiFailure(0, code: 'network');
-    }
+  Future<Uint8List> readPhoto(String path) async {
+    final request = http.Request('GET', _uri(path, null))
+      ..followRedirects = false;
+    await _authorize(request);
+    final response = await _send(request);
+    if (response.statusCode != 200) throw ApiFailure(response.statusCode);
+    return response.bodyBytes;
+  }
 
+  Object? _decode(http.Response response, bool includeEnvelope) {
     Map<String, Object?> decoded;
     try {
       decoded = jsonDecode(response.body) as Map<String, Object?>;
@@ -95,8 +118,17 @@ class ApiClient {
     return includeEnvelope ? decoded : decoded['data'];
   }
 
-  Future<http.Response> _send(http.Request request) async {
-    return http.Response.fromStream(await _client.send(request));
+  Future<http.Response> _send(http.BaseRequest request) async {
+    try {
+      return await _client
+          .send(request)
+          .then(http.Response.fromStream)
+          .timeout(const Duration(seconds: 15));
+    } on TimeoutException {
+      throw const ApiFailure(0, code: 'network');
+    } on http.ClientException {
+      throw const ApiFailure(0, code: 'network');
+    }
   }
 
   bool _isAllowed(Uri uri) {

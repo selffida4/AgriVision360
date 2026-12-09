@@ -2,9 +2,17 @@
 
 use App\Http\Controllers\Api\ActivityController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CropListingController;
+use App\Http\Controllers\Api\CropShareController;
 use App\Http\Controllers\Api\CycleController;
+use App\Http\Controllers\Api\ExpenseController;
 use App\Http\Controllers\Api\FarmController;
 use App\Http\Controllers\Api\HarvestController;
+use App\Http\Controllers\Api\ListingImageController;
+use App\Http\Controllers\Api\LossController;
+use App\Http\Controllers\Api\MarketplaceHarvestController;
+use App\Http\Controllers\Api\MarketplaceListingController;
+use App\Http\Controllers\Api\MarketReportController;
 use App\Models\Farm;
 use Illuminate\Support\Facades\Route;
 
@@ -15,6 +23,20 @@ Route::post('/auth/password/recovery', [AuthController::class, 'requestReset'])-
 Route::post('/auth/password/reset', [AuthController::class, 'reset'])->middleware('throttle:recovery');
 
 Route::middleware(['auth:sanctum', 'mobile.account'])->name('mobile.')->group(function (): void {
+    Route::get('/marketplace/options', [MarketplaceListingController::class, 'options']);
+    Route::get('/marketplace/listings', [MarketplaceListingController::class, 'index']);
+    Route::get('/marketplace/listings/{id}', [MarketplaceListingController::class, 'show'])->whereNumber('id');
+    Route::post('/marketplace/listings/{id}/{action}', [MarketplaceListingController::class, 'transition'])->whereNumber('id')->whereIn('action', ['pause', 'resume', 'close']);
+    Route::get('/marketplace/listings/{id}/images/{image}', [ListingImageController::class, 'show'])->whereNumber(['id', 'image']);
+    Route::post('/marketplace/listings/{id}/images', [ListingImageController::class, 'store'])->whereNumber('id');
+    Route::delete('/marketplace/listings/{id}/images/{image}', [ListingImageController::class, 'destroy'])->whereNumber(['id', 'image']);
+    Route::put('/marketplace/listings/{id}/favourite', [MarketplaceListingController::class, 'favourite'])->whereNumber('id');
+    Route::post('/marketplace/provider-listings', [MarketplaceListingController::class, 'save']);
+    Route::post('/marketplace/crop-listings', [CropListingController::class, 'save']);
+    Route::put('/marketplace/crop-listings/{id}', [CropListingController::class, 'save'])->whereNumber('id');
+    Route::put('/marketplace/provider-listings/{id}', [MarketplaceListingController::class, 'save'])->whereNumber('id');
+    Route::post('/marketplace/reports', MarketReportController::class);
+    Route::get('/marketplace/report-targets/{type}/{id}', [MarketReportController::class, 'target'])->whereNumber('id');
     Route::get('/me', [AuthController::class, 'me'])->name('me');
     Route::put('/profile', [AuthController::class, 'profile'])->name('profile');
     Route::post('/auth/logout', [AuthController::class, 'logout'])->name('logout');
@@ -22,7 +44,7 @@ Route::middleware(['auth:sanctum', 'mobile.account'])->name('mobile.')->group(fu
         ->middleware('throttle:recovery')->name('password.change');
 
     Route::middleware('can:viewAny,'.Farm::class)->controller(FarmController::class)->group(function (): void {
-        Route::get('/marketplace/harvest-batches', \App\Http\Controllers\Api\MarketplaceHarvestController::class);
+        Route::get('/marketplace/harvest-batches', MarketplaceHarvestController::class);
         Route::controller(ActivityController::class)->group(function (): void {
             Route::get('/activities', 'index')->name('activities.index');
             Route::get('/activities/reminders', 'reminders')->name('activities.reminders');
@@ -51,11 +73,11 @@ Route::middleware(['auth:sanctum', 'mobile.account'])->name('mobile.')->group(fu
                 Route::post('/{cycle}/archive', 'archive')->whereNumber('cycle')->name('cycles.archive');
                 Route::post('/{cycle}/activities', [ActivityController::class, 'store'])->whereNumber('cycle')->name('activities.store');
                 Route::get('/{cycle}', 'show')->whereNumber('cycle')->name('cycles.show');
-                Route::prefix('{cycle}/expenses')->whereNumber('cycle')->controller(\App\Http\Controllers\Api\ExpenseController::class)->group(function (): void {
+                Route::prefix('{cycle}/expenses')->whereNumber('cycle')->controller(ExpenseController::class)->group(function (): void {
                     Route::get('/', 'read');
                     Route::get('/options', 'options');
-                    Route::get('/{expense}/crop-shares', [\App\Http\Controllers\Api\CropShareController::class, 'show'])->whereNumber('expense');
-                    Route::put('/{expense}/crop-shares', [\App\Http\Controllers\Api\CropShareController::class, 'save'])->whereNumber('expense');
+                    Route::get('/{expense}/crop-shares', [CropShareController::class, 'show'])->whereNumber('expense');
+                    Route::put('/{expense}/crop-shares', [CropShareController::class, 'save'])->whereNumber('expense');
                     Route::get('/{expense}', 'read')->whereNumber('expense');
                     Route::post('/', 'save');
                     Route::put('/{expense}', 'save')->whereNumber('expense');
@@ -66,7 +88,7 @@ Route::middleware(['auth:sanctum', 'mobile.account'])->name('mobile.')->group(fu
                     Route::get('/{harvest}', 'read')->whereNumber('harvest');
                     Route::post('/', 'save');
                     Route::put('/{harvest}', 'save')->whereNumber('harvest');
-                    Route::prefix('{harvest}/losses')->whereNumber('harvest')->controller(\App\Http\Controllers\Api\LossController::class)->group(function (): void {
+                    Route::prefix('{harvest}/losses')->whereNumber('harvest')->controller(LossController::class)->group(function (): void {
                         Route::get('/', 'index');
                         Route::post('/', 'save');
                         Route::put('/{loss}', 'save')->whereNumber('loss');

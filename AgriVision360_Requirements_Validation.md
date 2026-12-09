@@ -283,3 +283,9 @@ The architecture and UI development order are approved. Physical tables and keys
 **Approval record** · The project owner approved the traceability baseline in this chat on 7 December 2026. Latest decisions and clarification answers are incorporated above. Final public website copy is the sole outstanding item identified by the owner.
 
 
+
+## Owner clarification · Stage 4 M20 and M37
+
+FR-006–008 (M20). Provider listings use these stable identifiers and allowed billing units. Machinery sales (`machinery_sales`) accept `per_item`. Machinery rental (`machinery_rental`) accepts `per_hour`, `per_day`, or `per_acre`. Labour (`labour`) and agricultural services (`agricultural_services`) also accept `per_job`, in addition to the three rental units. Flutter filters the choices and clears an incompatible unit on a category change. Laravel validates the category/unit pair on both creation and edit. Amounts are decimal PKR strings.
+
+FR-036/063 (M37). Use `suspected_fraud`, `misleading_information`, `abusive_or_inappropriate_content`, `spam`, and `other`. Every reason supports an optional explanation. Display localized English and Urdu labels. Keep reporter, authorized target, submitted reason, explanation and time. Save the receipt and audit in one transaction. A retry of the same submission returns its receipt. A new report may refer to the same subject. A report is an allegation for Admin review and has no automatic moderation effect.

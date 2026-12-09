@@ -20,4 +20,16 @@ The first farmer editor endpoint is `GET /api/v1/marketplace/harvest-batches`. I
 
 The editor batch endpoint passed on the dedicated MySQL test instance (26 feature tests, 445 assertions). The new case records a 2.000025-maund harvest, records a 1.001 kg loss and reads back 79.000 kg. It also checks a second Farmer, a Service Provider and a completed cycle. The existing Flutter suite passed all 42 tests. Stage 4 mobile screens, image uploads, reservations, reports and notifications are still pending. The Android emulator inventory returned no configured virtual device.
 
-The briefing §5.6 allows both mobile roles to browse machinery and services. Only providers can discover other farmers' crop listings. Existing provider registration categories describe services offered, not billing units. The reviewed requirements specify a pricing unit for machinery and labour/services but do not enumerate the units. M37 requires a report reason category without supplying the category list. Record the owner's answers before implementing the corresponding selectors and server validators.
+The briefing §5.6 allows both mobile roles to browse machinery and services. Only providers can discover other farmers' crop listings. The owner subsequently supplied the billing units and report reason list below.
+
+## Owner clarification · Stage 4 M20 and M37
+
+FR-006–008 (M20). Provider listings use these stable identifiers and allowed billing units. Machinery sales (`machinery_sales`) accept `per_item`. Machinery rental (`machinery_rental`) accepts `per_hour`, `per_day`, or `per_acre`. Labour (`labour`) and agricultural services (`agricultural_services`) also accept `per_job`, in addition to the three rental units. Flutter filters the choices and clears an incompatible unit on a category change. Laravel validates the category/unit pair on both creation and edit. Amounts are decimal PKR strings.
+
+FR-036/063 (M37). Use `suspected_fraud`, `misleading_information`, `abusive_or_inappropriate_content`, `spam`, and `other`. Every reason supports an optional explanation. Display localized English and Urdu labels. Keep reporter, authorized target, submitted reason, explanation and time. Save the receipt and audit in one transaction. A retry of the same submission returns its receipt. A new report may refer to the same subject. A report is an allegation for Admin review and has no automatic moderation effect.
+
+## Listings and report intake checkpoint
+
+M17–M20 now support authenticated discovery, filters, favourites, listing detail, owner actions, crop/provider forms and private listing photos. M37 uses authorized target lookups and an atomic report/audit write. A crop publication and a resume for the same harvest were exercised on two independent MySQL connections. One writer waited, the retry returned a conflict, and exactly one active listing remained. The MySQL regression passed 33 tests with 601 assertions. The Flutter suite passed 47 tests. The interim release APK is 55,600,088 bytes with SHA-256 `d5f61a4f23e30cfdfa86d03e04d54cb7f01a6a6c8701ddd814316a33dcc44ff8`.
+
+Zero-stock discovery/favourites visibility and authority to close a responded enquiry await owner clarification. Stock write restrictions are already specified. End-to-end offer, notification and device evidence remains pending.

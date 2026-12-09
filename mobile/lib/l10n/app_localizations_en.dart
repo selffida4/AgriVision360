@@ -10,6 +10,175 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get marketPriceUpdated => 'Price updated';
+
+  @override
+  String get marketExpires => 'Listing expires';
+
+  @override
+  String get marketFilters => 'Listing filters';
+
+  @override
+  String get marketAll => 'All types';
+
+  @override
+  String get marketApply => 'Apply filters';
+
+  @override
+  String get marketDetails => 'Listing details';
+
+  @override
+  String get marketActive => 'Active';
+
+  @override
+  String get marketPaused => 'Paused';
+
+  @override
+  String get marketClosed => 'Closed';
+
+  @override
+  String get marketExpired => 'Expired';
+
+  @override
+  String get marketUnavailable => 'Unavailable';
+
+  @override
+  String get marketPartial => 'Partially available';
+
+  @override
+  String get marketDraftStatus => 'Draft';
+
+  @override
+  String get marketPause => 'Pause listing';
+
+  @override
+  String get marketResume => 'Resume listing';
+
+  @override
+  String get marketClose => 'Close listing';
+
+  @override
+  String get marketAdvertised => 'Advertised quantity';
+
+  @override
+  String get marketOptionalPrice => 'Asking price (PKR, optional)';
+
+  @override
+  String get marketStale => 'Price may be outdated';
+
+  @override
+  String get marketContactForPrice => 'Contact farmer for price';
+
+  @override
+  String get marketPerKg => 'Per kg';
+
+  @override
+  String get marketPerMaund => 'Per maund';
+
+  @override
+  String get marketRemovePhoto => 'Remove photo';
+
+  @override
+  String get marketSelectPhoto => 'Select a photo';
+
+  @override
+  String get marketUploadPhoto => 'Upload selected photo';
+
+  @override
+  String get marketImageRules =>
+      'Choose a JPG, PNG or WebP image up to 2 MB. Maximum five photos.';
+
+  @override
+  String get marketSearch => 'Search listings';
+
+  @override
+  String get marketFavourites => 'Favourites';
+
+  @override
+  String get marketEdit => 'Edit listing';
+
+  @override
+  String get marketBilling => 'Billing unit';
+
+  @override
+  String get marketCategory => 'Listing type';
+
+  @override
+  String get marketTitle => 'Title';
+
+  @override
+  String get marketAvailability => 'Availability';
+
+  @override
+  String get marketCreate => 'Create listing';
+
+  @override
+  String get marketPublish => 'Publish';
+
+  @override
+  String get marketDraft => 'Save draft';
+
+  @override
+  String get marketReport => 'Report';
+
+  @override
+  String get marketReportOwner => 'Report listing owner';
+
+  @override
+  String get marketReason => 'Reason for reporting';
+
+  @override
+  String get marketExplain => 'Explanation (optional)';
+
+  @override
+  String get marketReceipt => 'Your report was received for admin review.';
+
+  @override
+  String get marketSubmit => 'Submit report';
+
+  @override
+  String get marketEmpty => 'No listings found.';
+
+  @override
+  String get marketNext => 'Next page';
+
+  @override
+  String get marketPrevious => 'Previous page';
+
+  @override
+  String get marketItem => 'Per item';
+
+  @override
+  String get marketHour => 'Per hour';
+
+  @override
+  String get marketDay => 'Per day';
+
+  @override
+  String get marketAcre => 'Per acre';
+
+  @override
+  String get marketJob => 'Per job';
+
+  @override
+  String get marketFraud => 'Suspected fraud';
+
+  @override
+  String get marketMisleading => 'Misleading information';
+
+  @override
+  String get marketAbuse => 'Abusive or inappropriate content';
+
+  @override
+  String get marketSpam => 'Spam';
+
+  @override
+  String get marketOther => 'Other';
+
+  @override
+  String get marketInvalid => 'Review this value.';
+
+  @override
   String get sharedExpense => 'Shared expense';
 
   @override

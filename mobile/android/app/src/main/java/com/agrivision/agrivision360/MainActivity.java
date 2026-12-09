@@ -4,6 +4,8 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import io.flutter.embedding.android.FlutterActivity;
 import io.flutter.embedding.engine.FlutterEngine;
 import io.flutter.plugin.common.MethodChannel;
@@ -14,10 +16,22 @@ import org.json.JSONObject;
 
 public class MainActivity extends FlutterActivity {
   private MethodChannel reminders;
+  private MethodChannel.Result photoResult;
+  private static final int PICK_LISTING_PHOTO = 7105;
   private static final int REQUEST_NOTIFICATIONS = 7104;
   @Override
   public void configureFlutterEngine(FlutterEngine engine) {
     super.configureFlutterEngine(engine);
+    new MethodChannel(engine.getDartExecutor().getBinaryMessenger(),"agrivision360/listing_photos")
+        .setMethodCallHandler((call,result)->{
+          if (!"pick".equals(call.method)) {result.notImplemented(); return;}
+          if (photoResult != null) { result.error("busy","",null); return; }
+          Intent picker=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+              .setType("image/*").putExtra(Intent.EXTRA_MIME_TYPES,new String[]{"image/jpeg","image/png","image/webp"});
+          photoResult=result;
+          try {startActivityForResult(picker,PICK_LISTING_PHOTO);}
+          catch(android.content.ActivityNotFoundException error){photoResult=null;result.error("picker_unavailable","",null);}
+        });
     reminders = new MethodChannel(
         engine.getDartExecutor().getBinaryMessenger(), "agrivision360/activities");
     reminders.setMethodCallHandler((call, result) -> {
@@ -80,6 +94,29 @@ public class MainActivity extends FlutterActivity {
         result.error("reminder_unavailable", "Device reminder unavailable", null);
       }
     });
+  }
+  @Override
+  protected void onActivityResult(int request,int status,Intent data){
+    super.onActivityResult(request,status,data);
+    if(request!=PICK_LISTING_PHOTO || photoResult==null)return;
+    MethodChannel.Result result=photoResult;
+    photoResult=null;
+    if(status!=RESULT_OK || data==null || data.getData()==null){result.success(null);return;}
+    Uri uri=data.getData();
+    new Thread(()->{
+      try(InputStream input=getContentResolver().openInputStream(uri)){
+        if(input==null)throw new java.io.IOException();
+        ByteArrayOutputStream output=new ByteArrayOutputStream();
+        byte[] buffer=new byte[8192];
+        int count;
+        while((count=input.read(buffer))!=-1){
+          if(output.size()+count>2*1024*1024){runOnUiThread(()->result.error("too_large","",null));return;}
+          output.write(buffer,0,count);
+        }
+        byte[] bytes=output.toByteArray();
+        runOnUiThread(()->result.success(bytes));
+      }catch(Exception error){runOnUiThread(()->result.error("unreadable","",null));}
+    }).start();
   }
   @Override
   protected void onNewIntent(Intent intent) {

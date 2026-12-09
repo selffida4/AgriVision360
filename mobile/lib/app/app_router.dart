@@ -36,6 +36,16 @@ import '../features/farms/presentation/farm_screens.dart';
 import '../features/farms/presentation/farms_view_model.dart';
 import '../l10n/app_localizations.dart';
 import 'session_controller.dart';
+import '../features/marketplace/data/market_repository.dart';
+import '../features/marketplace/presentation/crop_listing_editor.dart';
+import '../features/marketplace/presentation/listing_detail.dart';
+import '../features/marketplace/presentation/market_screens.dart';
+import '../features/marketplace/presentation/market_view_model.dart';
+
+Widget _market(Widget child) => ChangeNotifierProvider(
+  create: (c) => MarketViewModel(MarketRepository(c.read<ApiClient>())),
+  child: FarmDesign(child: child),
+);
 
 GoRouter createRouter(SessionController session) => GoRouter(
   initialLocation: '/session',
@@ -64,6 +74,32 @@ GoRouter createRouter(SessionController session) => GoRouter(
     return null;
   },
   routes: [
+    GoRoute(
+      path: '/marketplace/listing/:id',
+      builder: (_, s) =>
+          _market(ListingDetail(int.tryParse(s.pathParameters['id']!) ?? 0)),
+    ),
+    GoRoute(
+      path: '/listings/editor',
+      builder: (_, s) => _market(
+        session.account?.role == AccountRole.farmer
+            ? CropListingEditor(row: s.extra as MarketListing?)
+            : MarketFormScreen.editor(listing: s.extra as MarketListing?),
+      ),
+    ),
+    GoRoute(
+      path: '/reports/:type/:id',
+      builder: (c, s) {
+        final id = int.tryParse(s.pathParameters['id']!);
+        if (id == null ||
+            !{'listing', 'offer', 'user'}.contains(s.pathParameters['type'])) {
+          return const DashboardEmpty();
+        }
+        return _market(
+          MarketFormScreen.report(type: s.pathParameters['type'], id: id),
+        );
+      },
+    ),
     for (final suffix in [
       '',
       '/new',
@@ -275,7 +311,14 @@ GoRouter createRouter(SessionController session) => GoRouter(
           path: '/farm',
           builder: (_, _) => _farmView(const FarmScreen()),
         ),
-        for (final path in ['/marketplace', '/listings', '/knowledge'])
+        for (final path in ['/marketplace', '/listings'])
+          GoRoute(
+            path: path,
+            builder: (_, _) => _market(
+              MarketIndexScreen(key: ValueKey(path), mine: path == '/listings'),
+            ),
+          ),
+        for (final path in ['/knowledge'])
           GoRoute(path: path, builder: (_, _) => const DashboardEmpty()),
         GoRoute(
           path: '/profile',

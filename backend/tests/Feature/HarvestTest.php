@@ -4,8 +4,12 @@ namespace Tests\Feature;
 
 use App\Models\CropCycle;
 use App\Models\Farm;
+use App\Models\HarvestLoss;
+use App\Models\Listing;
 use App\Models\User;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
@@ -14,8 +18,11 @@ class HarvestTest extends TestCase
     use RefreshDatabase;
 
     private User $owner;
+
     private CropCycle $cycle;
+
     private string $path;
+
     private array $payload = [
         'quantity' => '2.000025', 'unit' => 'maund', 'harvest_date' => '2026-12-08',
         'submission_key' => 'test-harvest-00001', 'grade' => 'A', 'notes' => 'First cutting',
@@ -64,6 +71,29 @@ class HarvestTest extends TestCase
         $this->postJson("$url/$id/reverse", ['version' => 3])->assertForbidden();
     }
 
+    public function test_crop_publication_checks_stock_and_preserves_the_asking_price_history_clock(): void
+    {
+        $this->cycle->forceFill(['crop' => 'wheat'])->save();
+        $batch = $this->postJson($this->path, $this->payload)->assertCreated()->json('data.id');
+        $url = '/api/v1/marketplace/crop-listings';
+        $draft = ['harvest_id' => $batch, 'location' => 'Village', 'quantity_unit' => 'kg', 'advertised_quantity' => '80.002', 'publish' => true];
+        $this->postJson($url, $draft)->assertUnprocessable()->assertJsonValidationErrors('advertised_quantity');
+        $draft['advertised_quantity'] = '80.001';
+        $listing = $this->postJson($url, $draft)->assertCreated()->assertJsonPath('data.price_pkr', null)->json('data');
+        $this->postJson($url, $draft)->assertConflict();
+        $this->putJson($url.'/'.$listing['id'], [...$draft, 'price_pkr' => '123.45', 'billing_unit' => 'per_kg'])->assertOk()
+            ->assertJsonPath('data.price_pkr', '123.45')->assertJsonPath('data.first_activated_at', $listing['first_activated_at']);
+        $this->assertDatabaseCount('listings', 1);
+        $route = '/api/v1/marketplace/listings/'.$listing['id'];
+        $this->postJson($route.'/pause')->assertOk();
+        $this->travel(14)->days();
+        $this->postJson($route.'/resume')->assertOk()->assertJsonPath('data.expires_at', $listing['expires_at']);
+        $this->getJson($route)->assertOk()->assertJsonPath('data.stale_price', true)->assertJsonPath('data.remaining_kg', '80.001');
+        $this->postJson($route.'/close')->assertOk();
+        Sanctum::actingAs($this->account('03000000455', User::PROVIDER));
+        $this->getJson($route)->assertNotFound();
+    }
+
     public function test_marketplace_batch_picker_uses_owned_editable_harvests_and_current_balance(): void
     {
         $picker = '/api/v1/marketplace/harvest-batches';
@@ -90,7 +120,9 @@ class HarvestTest extends TestCase
         $url = $this->path.'/'.$batch.'/losses';
         $draft = ['quantity' => '5', 'unit' => 'kg', 'loss_date' => '2026-12-08', 'submission_key' => 'loss-000000000001'];
         $id = $this->postJson($url, $draft)->assertCreated()->json('data.id');
-        \App\Models\HarvestLoss::updating(function () { throw new \RuntimeException('Injected rollback check'); });
+        HarvestLoss::updating(function () {
+            throw new \RuntimeException('Injected rollback check');
+        });
         $this->postJson("$url/$id/reverse", ['version' => 1])->assertServerError();
         $this->assertDatabaseHas('harvest_losses', ['id' => $id, 'reversed_at' => null, 'version' => 1]);
         $this->assertDatabaseCount('record_corrections', 0);
@@ -116,7 +148,7 @@ class HarvestTest extends TestCase
 
     public function test_competing_loss_writer_must_recheck_committed_stock_on_mysql(): void
     {
-        $db = \Illuminate\Support\Facades\DB::class;
+        $db = DB::class;
         $primary = $db::getDefaultConnection();
         if ($db::connection()->getDriverName() !== 'mysql') {
             $this->markTestSkipped('InnoDB row locks required.');
@@ -127,30 +159,30 @@ class HarvestTest extends TestCase
         $farmer = $this->account('03000000399', User::FARMER);
         Sanctum::actingAs($farmer);
         $farm = Farm::forceCreate(['name' => 'Race', 'location' => 'Test', 'user_id' => $farmer->id]);
-        $field = $farm->fields()->create(['name'=>'Test','location'=>'Test','area'=>'1','area_unit'=>'acre']);
+        $field = $farm->fields()->create(['name' => 'Test', 'location' => 'Test', 'area' => '1', 'area_unit' => 'acre']);
         $cycle = $field->cycles()->create();
         $path = "/api/v1/farms/$farm->id/fields/$field->id/cycles/$cycle->id/harvests";
-        $batch = $this->postJson($path, [...$this->payload,'quantity'=>'10','unit'=>'kg'])->assertCreated()->json('data.id');
+        $batch = $this->postJson($path, [...$this->payload, 'quantity' => '10', 'unit' => 'kg'])->assertCreated()->json('data.id');
         $url = "$path/$batch/losses";
         $second = $db::connection('loss_second');
         $second->statement('SET SESSION innodb_lock_wait_timeout = 1');
         $blocked = false;
         try {
             $this->assertTrue($second->table('harvests')->where('id', $batch)->exists());
-            \App\Models\HarvestLoss::creating(function () use ($second, $batch, &$blocked) {
+            HarvestLoss::creating(function () use ($second, $batch, &$blocked) {
                 try {
                     $second->transaction(fn () => $second->table('harvests')->where('id', $batch)->lockForUpdate()->first());
-                } catch (\Illuminate\Database\QueryException $e) {
+                } catch (QueryException $e) {
                     $this->assertSame(1205, $e->errorInfo[1]);
                     $blocked = true;
                 }
             });
-            $draft = ['quantity'=>'7','unit'=>'kg','loss_date'=>'2026-12-08','submission_key'=>'concurrent-loss-01'];
+            $draft = ['quantity' => '7', 'unit' => 'kg', 'loss_date' => '2026-12-08', 'submission_key' => 'concurrent-loss-01'];
             $this->postJson($url, $draft)->assertCreated();
             $this->assertTrue($blocked);
             $db::setDefaultConnection('loss_second');
-            $this->postJson($url, [...$draft,'submission_key'=>'concurrent-loss-02'])->assertConflict();
-            $this->getJson($url)->assertOk()->assertJsonPath('balance.remaining_kg','3.000');
+            $this->postJson($url, [...$draft, 'submission_key' => 'concurrent-loss-02'])->assertConflict();
+            $this->getJson($url)->assertOk()->assertJsonPath('balance.remaining_kg', '3.000');
         } finally {
             $db::setDefaultConnection('loss_first');
             $db::table('harvest_losses')->where('harvest_id', $batch)->delete();
@@ -162,6 +194,60 @@ class HarvestTest extends TestCase
             $db::setDefaultConnection($primary);
             $db::purge('loss_first');
             $db::purge('loss_second');
+        }
+    }
+
+    public function test_publication_and_resumption_competing_for_one_batch(): void
+    {
+        if (DB::connection()->getDriverName() !== 'mysql') {
+            $this->markTestSkipped('Requires independent MySQL connections.');
+        }
+        $primary = DB::getDefaultConnection();
+        $settings = config('database.connections.'.$primary);
+        config(['database.connections.publisher' => $settings, 'database.connections.resumer' => $settings]);
+        DB::setDefaultConnection('publisher');
+        $owner = $this->account('03000000398', User::FARMER);
+        Sanctum::actingAs($owner);
+        $farm = Farm::forceCreate(['user_id' => $owner->id, 'name' => 'Race', 'location' => 'Test']);
+        $field = $farm->fields()->create(['name' => 'North', 'location' => 'Test', 'area' => '1', 'area_unit' => 'acre']);
+        $cycle = $field->cycles()->create();
+        $cycle->forceFill(['crop' => 'rice'])->save();
+        $batch = $this->postJson("/api/v1/farms/$farm->id/fields/$field->id/cycles/$cycle->id/harvests", $this->payload)->assertCreated()->json('data.id');
+        $path = '/api/v1/marketplace/crop-listings';
+        $input = ['harvest_id' => $batch, 'location' => 'Farm', 'advertised_quantity' => '1', 'quantity_unit' => 'kg', 'publish' => true];
+        try {
+            $paused = $this->postJson($path, $input)->assertCreated()->json('data.id');
+            $this->postJson("/api/v1/marketplace/listings/$paused/pause")->assertOk();
+            DB::connection('resumer')->statement('SET SESSION innodb_lock_wait_timeout = 1');
+            $blocked = false;
+            Listing::creating(function () use ($paused, &$blocked) {
+                DB::setDefaultConnection('resumer');
+                try {
+                    $this->withoutExceptionHandling()->postJson("/api/v1/marketplace/listings/$paused/resume");
+                } catch (QueryException $e) {
+                    $this->assertSame(1205, $e->errorInfo[1]);
+                    $blocked = true;
+                } finally {
+                    DB::setDefaultConnection('publisher');
+                    $this->withExceptionHandling();
+                }
+            });
+            $this->postJson($path, $input)->assertCreated();
+            $this->assertTrue($blocked);
+            DB::setDefaultConnection('resumer');
+            $this->postJson("/api/v1/marketplace/listings/$paused/resume")->assertConflict();
+            $this->assertSame(1, DB::table('listings')->where('harvest_id', $batch)->where('status', 'active')->count());
+        } finally {
+            DB::setDefaultConnection('publisher');
+            DB::table('listings')->where('harvest_id', $batch)->delete();
+            DB::table('harvests')->where('id', $batch)->delete();
+            $cycle->delete();
+            $field->delete();
+            $farm->delete();
+            $owner->delete();
+            DB::setDefaultConnection($primary);
+            DB::purge('publisher');
+            DB::purge('resumer');
         }
     }
 

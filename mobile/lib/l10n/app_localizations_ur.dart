@@ -10,6 +10,176 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
+  String get marketPriceUpdated => 'قیمت کی آخری تبدیلی';
+
+  @override
+  String get marketExpires => 'اشتہار کی آخری تاریخ';
+
+  @override
+  String get marketFilters => 'اشتہارات کے فلٹر';
+
+  @override
+  String get marketAll => 'تمام اقسام';
+
+  @override
+  String get marketApply => 'فلٹر لگائیں';
+
+  @override
+  String get marketDetails => 'اشتہار کی تفصیل';
+
+  @override
+  String get marketActive => 'فعال';
+
+  @override
+  String get marketPaused => 'روکا گیا';
+
+  @override
+  String get marketClosed => 'بند';
+
+  @override
+  String get marketExpired => 'مدت ختم';
+
+  @override
+  String get marketUnavailable => 'دستیاب نہیں';
+
+  @override
+  String get marketPartial => 'جزوی طور پر دستیاب';
+
+  @override
+  String get marketDraftStatus => 'مسودہ';
+
+  @override
+  String get marketPause => 'اشتہار روکیں';
+
+  @override
+  String get marketResume => 'اشتہار بحال کریں';
+
+  @override
+  String get marketClose => 'اشتہار بند کریں';
+
+  @override
+  String get marketAdvertised => 'مشتہر مقدار';
+
+  @override
+  String get marketOptionalPrice => 'مطلوبہ قیمت (روپے، اختیاری)';
+
+  @override
+  String get marketStale => 'قیمت پرانی ہو سکتی ہے';
+
+  @override
+  String get marketContactForPrice => 'قیمت کے لیے کسان سے رابطہ کریں';
+
+  @override
+  String get marketPerKg => 'فی کلوگرام';
+
+  @override
+  String get marketPerMaund => 'فی من';
+
+  @override
+  String get marketRemovePhoto => 'تصویر ہٹائیں';
+
+  @override
+  String get marketSelectPhoto => 'تصویر منتخب کریں';
+
+  @override
+  String get marketUploadPhoto => 'منتخب تصویر اپ لوڈ کریں';
+
+  @override
+  String get marketImageRules =>
+      'دو ایم بی تک JPG، PNG یا WebP تصویر منتخب کریں۔ زیادہ سے زیادہ پانچ تصاویر۔';
+
+  @override
+  String get marketSearch => 'اشتہارات تلاش کریں';
+
+  @override
+  String get marketFavourites => 'پسندیدہ اشتہارات';
+
+  @override
+  String get marketEdit => 'اشتہار میں ترمیم کریں';
+
+  @override
+  String get marketBilling => 'چارج کی اکائی';
+
+  @override
+  String get marketCategory => 'اشتہار کی قسم';
+
+  @override
+  String get marketTitle => 'عنوان';
+
+  @override
+  String get marketAvailability => 'دستیابی';
+
+  @override
+  String get marketCreate => 'اشتہار بنائیں';
+
+  @override
+  String get marketPublish => 'شائع کریں';
+
+  @override
+  String get marketDraft => 'مسودہ محفوظ کریں';
+
+  @override
+  String get marketReport => 'رپورٹ کریں';
+
+  @override
+  String get marketReportOwner => 'اشتہار دینے والے کی رپورٹ کریں';
+
+  @override
+  String get marketReason => 'رپورٹ کی وجہ';
+
+  @override
+  String get marketExplain => 'وضاحت (اختیاری)';
+
+  @override
+  String get marketReceipt =>
+      'آپ کی رپورٹ منتظم کے جائزے کے لیے موصول ہو گئی ہے۔';
+
+  @override
+  String get marketSubmit => 'رپورٹ جمع کریں';
+
+  @override
+  String get marketEmpty => 'کوئی اشتہار نہیں ملا۔';
+
+  @override
+  String get marketNext => 'اگلا صفحہ';
+
+  @override
+  String get marketPrevious => 'پچھلا صفحہ';
+
+  @override
+  String get marketItem => 'فی عدد';
+
+  @override
+  String get marketHour => 'فی گھنٹہ';
+
+  @override
+  String get marketDay => 'فی دن';
+
+  @override
+  String get marketAcre => 'فی ایکڑ';
+
+  @override
+  String get marketJob => 'فی کام';
+
+  @override
+  String get marketFraud => 'دھوکا دہی کا شبہ';
+
+  @override
+  String get marketMisleading => 'گمراہ کن معلومات';
+
+  @override
+  String get marketAbuse => 'بدسلوکی یا نامناسب مواد';
+
+  @override
+  String get marketSpam => 'اسپام';
+
+  @override
+  String get marketOther => 'دیگر';
+
+  @override
+  String get marketInvalid => 'یہ قدر دوبارہ چیک کریں۔';
+
+  @override
   String get sharedExpense => 'مشترکہ خرچ';
 
   @override

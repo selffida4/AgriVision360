@@ -95,6 +95,342 @@ abstract class AppLocalizations {
     Locale('ur'),
   ];
 
+  /// No description provided for @marketPriceUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Price updated'**
+  String get marketPriceUpdated;
+
+  /// No description provided for @marketExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing expires'**
+  String get marketExpires;
+
+  /// No description provided for @marketFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing filters'**
+  String get marketFilters;
+
+  /// No description provided for @marketAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All types'**
+  String get marketAll;
+
+  /// No description provided for @marketApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply filters'**
+  String get marketApply;
+
+  /// No description provided for @marketDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing details'**
+  String get marketDetails;
+
+  /// No description provided for @marketActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get marketActive;
+
+  /// No description provided for @marketPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get marketPaused;
+
+  /// No description provided for @marketClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get marketClosed;
+
+  /// No description provided for @marketExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get marketExpired;
+
+  /// No description provided for @marketUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get marketUnavailable;
+
+  /// No description provided for @marketPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partially available'**
+  String get marketPartial;
+
+  /// No description provided for @marketDraftStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get marketDraftStatus;
+
+  /// No description provided for @marketPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause listing'**
+  String get marketPause;
+
+  /// No description provided for @marketResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume listing'**
+  String get marketResume;
+
+  /// No description provided for @marketClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close listing'**
+  String get marketClose;
+
+  /// No description provided for @marketAdvertised.
+  ///
+  /// In en, this message translates to:
+  /// **'Advertised quantity'**
+  String get marketAdvertised;
+
+  /// No description provided for @marketOptionalPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking price (PKR, optional)'**
+  String get marketOptionalPrice;
+
+  /// No description provided for @marketStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Price may be outdated'**
+  String get marketStale;
+
+  /// No description provided for @marketContactForPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact farmer for price'**
+  String get marketContactForPrice;
+
+  /// No description provided for @marketPerKg.
+  ///
+  /// In en, this message translates to:
+  /// **'Per kg'**
+  String get marketPerKg;
+
+  /// No description provided for @marketPerMaund.
+  ///
+  /// In en, this message translates to:
+  /// **'Per maund'**
+  String get marketPerMaund;
+
+  /// No description provided for @marketRemovePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get marketRemovePhoto;
+
+  /// No description provided for @marketSelectPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a photo'**
+  String get marketSelectPhoto;
+
+  /// No description provided for @marketUploadPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload selected photo'**
+  String get marketUploadPhoto;
+
+  /// No description provided for @marketImageRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a JPG, PNG or WebP image up to 2 MB. Maximum five photos.'**
+  String get marketImageRules;
+
+  /// No description provided for @marketSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search listings'**
+  String get marketSearch;
+
+  /// No description provided for @marketFavourites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourites'**
+  String get marketFavourites;
+
+  /// No description provided for @marketEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit listing'**
+  String get marketEdit;
+
+  /// No description provided for @marketBilling.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing unit'**
+  String get marketBilling;
+
+  /// No description provided for @marketCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing type'**
+  String get marketCategory;
+
+  /// No description provided for @marketTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get marketTitle;
+
+  /// No description provided for @marketAvailability.
+  ///
+  /// In en, this message translates to:
+  /// **'Availability'**
+  String get marketAvailability;
+
+  /// No description provided for @marketCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create listing'**
+  String get marketCreate;
+
+  /// No description provided for @marketPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish'**
+  String get marketPublish;
+
+  /// No description provided for @marketDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get marketDraft;
+
+  /// No description provided for @marketReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get marketReport;
+
+  /// No description provided for @marketReportOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Report listing owner'**
+  String get marketReportOwner;
+
+  /// No description provided for @marketReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for reporting'**
+  String get marketReason;
+
+  /// No description provided for @marketExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Explanation (optional)'**
+  String get marketExplain;
+
+  /// No description provided for @marketReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Your report was received for admin review.'**
+  String get marketReceipt;
+
+  /// No description provided for @marketSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit report'**
+  String get marketSubmit;
+
+  /// No description provided for @marketEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No listings found.'**
+  String get marketEmpty;
+
+  /// No description provided for @marketNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get marketNext;
+
+  /// No description provided for @marketPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get marketPrevious;
+
+  /// No description provided for @marketItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Per item'**
+  String get marketItem;
+
+  /// No description provided for @marketHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Per hour'**
+  String get marketHour;
+
+  /// No description provided for @marketDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Per day'**
+  String get marketDay;
+
+  /// No description provided for @marketAcre.
+  ///
+  /// In en, this message translates to:
+  /// **'Per acre'**
+  String get marketAcre;
+
+  /// No description provided for @marketJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Per job'**
+  String get marketJob;
+
+  /// No description provided for @marketFraud.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspected fraud'**
+  String get marketFraud;
+
+  /// No description provided for @marketMisleading.
+  ///
+  /// In en, this message translates to:
+  /// **'Misleading information'**
+  String get marketMisleading;
+
+  /// No description provided for @marketAbuse.
+  ///
+  /// In en, this message translates to:
+  /// **'Abusive or inappropriate content'**
+  String get marketAbuse;
+
+  /// No description provided for @marketSpam.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam'**
+  String get marketSpam;
+
+  /// No description provided for @marketOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get marketOther;
+
+  /// No description provided for @marketInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Review this value.'**
+  String get marketInvalid;
+
   /// No description provided for @sharedExpense.
   ///
   /// In en, this message translates to:

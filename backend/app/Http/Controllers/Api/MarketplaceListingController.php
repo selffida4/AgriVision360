@@ -1,0 +1,138 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Requests\ProviderListingRequest;
+use App\Models\Harvest;
+use App\Models\Listing;
+use App\Services\HarvestStock;
+use App\Services\ListingLifecycle;
+use App\Services\MarketReportIntake;
+use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+
+class MarketplaceListingController
+{
+    public function transition(Request $request, int $id, string $action, ListingLifecycle $lifecycle)
+    {
+        return response()->json(['data' => $lifecycle->change($request->user(), $id, $action)]);
+    }
+
+    public function options()
+    {
+        return response()->json(['data' => ['billing_units' => Listing::BILLING, 'report_reasons' => MarketReportIntake::REASONS]]);
+    }
+
+    public function index(Request $request)
+    {
+        $query = $request->boolean('mine') ? Listing::where('user_id', $request->user()->id) : Listing::discoverable($request->user());
+        $filters = $request->validate([
+            'q' => ['nullable', 'string', 'max:255'], 'category' => ['nullable', 'string', 'max:32'],
+            'crop' => ['nullable', 'string', 'max:255'], 'location' => ['nullable', 'string', 'max:255'],
+            'availability' => ['nullable', 'string', 'max:255'],
+        ]);
+        foreach (['q' => 'title', 'crop' => 'title', 'location' => 'location', 'availability' => 'availability'] as $key => $column) {
+            if (isset($filters[$key])) {
+                $query->where($column, 'like', '%'.$filters[$key].'%');
+            }
+        }
+        if (isset($filters['crop'])) {
+            $query->where('category', 'crop');
+        }
+        if (isset($filters['category'])) {
+            $query->where('category', $filters['category']);
+        }
+        $favourites = DB::table('listing_favourites')->where('user_id', $request->user()->id);
+        if ($request->boolean('saved')) {
+            $query->whereIn('id', (clone $favourites)->select('listing_id'));
+        }
+        $page = $query->orderByDesc('id')->paginate(20);
+        $page->setCollection($this->projectRows($page->getCollection(), $request));
+
+        return $page;
+    }
+
+    public function show(Request $request, int $id)
+    {
+        $rows = Listing::whereKey($id)->where(fn ($q) => $q->where('user_id', $request->user()->id)
+            ->orWhereIn('id', Listing::discoverable($request->user())->select('id')))->get();
+        abort_if($rows->isEmpty(), 404);
+
+        return response()->json(['data' => $this->projectRows($rows, $request)->first()]);
+    }
+
+    private function projectRows(Collection $page, Request $request): Collection
+    {
+        $saved = DB::table('listing_favourites')->where('user_id', $request->user()->id)->whereIn('listing_id', $page->pluck('id'))->pluck('listing_id')->flip();
+
+        $images = DB::table('listing_images')->whereIn('listing_id', $page->pluck('id'))->orderBy('id')->get(['id', 'listing_id'])->groupBy('listing_id');
+
+        $batches = Harvest::whereIn('id', $page->pluck('harvest_id')->filter())
+            ->withSum(['losses as lost_kg' => fn ($q) => $q->whereNull('reversed_at')], 'quantity_kg')->get()->keyBy('id');
+
+        return $page->map(function (Listing $row) use ($saved, $images, $batches, $request) {
+            $batch = $batches->get($row->harvest_id);
+            $balance = $batch ? app(HarvestStock::class)->batch($batch) : null;
+            $status = $row->status;
+            if ($row->expires_at?->isPast() && ! in_array($status, ['closed', 'removed'], true)) {
+                $status = 'expired';
+            } elseif ($status === 'active' && ($balance['remaining_kg'] ?? null) === '0.000') {
+                $status = 'unavailable';
+            }
+
+            return array_merge($this->projection($row, $saved->has($row->id)), [
+                'status' => $status, 'remaining_kg' => $balance['remaining_kg'] ?? null,
+                'harvest_id' => $row->user_id === $request->user()->id ? $row->harvest_id : null,
+                'stale_price' => $row->category === 'crop' && $row->price_pkr !== null && $row->price_updated_at?->addDays(14)->lte(now()),
+                'image_ids' => $images->get($row->id, collect())->pluck('id'),
+            ]);
+        });
+    }
+
+    private function projection(Listing $row, bool $saved): array
+    {
+        return $row->only(['id', 'user_id', 'category', 'title', 'location', 'description', 'availability', 'status',
+            'advertised_quantity', 'quantity_unit', 'price_pkr', 'billing_unit', 'price_updated_at', 'expires_at'])
+            + ['favourite' => $saved];
+    }
+
+    public function favourite(Request $request, int $id)
+    {
+        $values = $request->validate(['saved' => ['required', 'boolean']]);
+        $actor = $request->user();
+
+        return DB::transaction(function () use ($values, $actor, $id) {
+            $key = ['user_id' => $actor->id, 'listing_id' => $id];
+            if ($values['saved']) {
+                Listing::discoverable($actor)->where('user_id', '!=', $actor->id)->lockForUpdate()->findOrFail($id);
+                DB::table('listing_favourites')->insertOrIgnore($key);
+            } else {
+                DB::table('listing_favourites')->where($key)->delete();
+            }
+
+            return response()->json(['data' => ['saved' => (bool) $values['saved']]]);
+        });
+    }
+
+    public function save(ProviderListingRequest $request, ?int $id = null)
+    {
+        return DB::transaction(function () use ($request, $id) {
+            $row = $id === null ? new Listing : Listing::where('user_id', $request->user()->id)->lockForUpdate()->findOrFail($id);
+            abort_if($row->exists && (! in_array($row->status, ['draft', 'active', 'paused'], true) || $row->expires_at?->isPast()), 409);
+            $row->user_id = $request->user()->id;
+            $row->fill($request->safe()->except('publish'));
+            if ($row->isDirty(['price_pkr', 'billing_unit'])) {
+                $row->price_updated_at = now();
+            }
+            if ($request->boolean('publish') && $row->first_activated_at === null) {
+                $row->status = 'active';
+                $row->first_activated_at = now();
+                $row->expires_at = $row->first_activated_at->addDays(30);
+            }
+            $row->save();
+
+            return response()->json(['data' => $row->fresh()], $id === null ? 201 : 200);
+        });
+    }
+}
