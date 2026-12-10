@@ -1,0 +1,17 @@
+﻿id	version	quantity_kg	price_pkr	gross_pkr	allocated_pkr	net_pkr	costs_complete
+1	7	25.000	118.40	2960.0000000000	175.40	2784.6000000000	1
+sale_id	harvest_id	harvested_kg	sold_kg	remaining_kg
+1	1	80.000	15.000	65.000
+1	2	60.000	10.000	50.000
+status	agreed_kg
+completed	40.000
+action	reason
+costs_confirmed	Farmer confirmed all applicable actual selling costs.
+corrected	Mill scale ticket
+costs_confirmed	Farmer confirmed all applicable actual selling costs.
+corrected	QA second session buyer clarification
+costs_confirmed	Farmer confirmed all applicable actual selling costs.
+completion_events
+2
+recorded_crop_expense
+625.40

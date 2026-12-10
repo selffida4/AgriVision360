@@ -1,5 +1,9 @@
 # Stage 5 implementation and verification checkpoint
 
+**Physical verification update:** the subsequent [Stage 5 Vivo report](vivo/report.md) supersedes the earlier device-availability note below. It includes real handset captures of all six screens in English and Urdu, SQL reconciliation, stale-write protection and network recovery.
+
+**Subsequent physical run, 10 December 2026:** the authorized Vivo 1907 (Android 12) ran a separate Stage 5 review build against a dedicated Laravel/MySQL environment. See the [physical test record](vivo/report.md), [post-restart receipt](vivo/M29-reopened-en.png) and [independent SQL figures](vivo/reconciliation.txt).
+
 | Screen | Implemented | Verified |
 |---|---|---|
 | M25 | Farmer-owned proposed offers, actual quantities, unit conversion, fixed/percentage commission, complete ranks, exact ties and unranked missing-cost ceilings | AT-07/08/09/21/25. The worked offers net Rs 285,000 and Rs 280,000. Three percent of Rs 301,333 is Rs 9,039.99. Equal display values can have different ranks. Comparison leaves stock and offer history unchanged. |
