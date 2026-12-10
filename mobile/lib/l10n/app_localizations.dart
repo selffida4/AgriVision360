@@ -95,6 +95,168 @@ abstract class AppLocalizations {
     Locale('ur'),
   ];
 
+  /// No description provided for @harvestDifference.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded harvest minus expected harvest'**
+  String get harvestDifference;
+
+  /// No description provided for @cropAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommendations'**
+  String get cropAdvice;
+
+  /// No description provided for @noAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'No current recommendations.'**
+  String get noAdvice;
+
+  /// No description provided for @adviceRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule'**
+  String get adviceRule;
+
+  /// No description provided for @overdueAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Review this unfinished activity. Its planned date has passed.'**
+  String get overdueAdvice;
+
+  /// No description provided for @overrunAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Review spending. Recorded actual costs exceed the planned budget.'**
+  String get overrunAdvice;
+
+  /// No description provided for @missingAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the missing information before relying on the financial result.'**
+  String get missingAdvice;
+
+  /// No description provided for @adviceLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on your records. Check uncertain field conditions with a qualified local adviser.'**
+  String get adviceLimit;
+
+  /// No description provided for @reviewRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Review source record'**
+  String get reviewRecord;
+
+  /// No description provided for @dismissAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss suggestion'**
+  String get dismissAdvice;
+
+  /// No description provided for @adviceDismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestion dismissed.'**
+  String get adviceDismissed;
+
+  /// No description provided for @closureChecklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop closure checklist'**
+  String get closureChecklist;
+
+  /// No description provided for @cropFinancialReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop financial report'**
+  String get cropFinancialReport;
+
+  /// No description provided for @soldQuantityReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity report'**
+  String get soldQuantityReport;
+
+  /// No description provided for @reportSeason.
+  ///
+  /// In en, this message translates to:
+  /// **'Season'**
+  String get reportSeason;
+
+  /// No description provided for @harvestCompleteCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvesting complete'**
+  String get harvestCompleteCheck;
+
+  /// No description provided for @blockingListing.
+  ///
+  /// In en, this message translates to:
+  /// **'Open listing'**
+  String get blockingListing;
+
+  /// No description provided for @blockingOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending accepted offer'**
+  String get blockingOffer;
+
+  /// No description provided for @unsoldRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded unsold quantity'**
+  String get unsoldRecorded;
+
+  /// No description provided for @reportPrintPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Print preview'**
+  String get reportPrintPreview;
+
+  /// No description provided for @finalCropProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Final recorded crop profit'**
+  String get finalCropProfit;
+
+  /// No description provided for @cropResultToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded result to date'**
+  String get cropResultToDate;
+
+  /// No description provided for @reportBasis.
+  ///
+  /// In en, this message translates to:
+  /// **'Basis of report'**
+  String get reportBasis;
+
+  /// No description provided for @reportLimitations.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on Farmer records. Unsold produce earns no recorded revenue. Unrecorded family labour, rent or financing costs may affect the outcome.'**
+  String get reportLimitations;
+
+  /// No description provided for @printDialogOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'Print options opened. Check the device for job status.'**
+  String get printDialogOpened;
+
+  /// No description provided for @printUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to open device print options.'**
+  String get printUnavailable;
+
+  /// No description provided for @printSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Print or save'**
+  String get printSave;
+
   /// No description provided for @correctSale.
   ///
   /// In en, this message translates to:

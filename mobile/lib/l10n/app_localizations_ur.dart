@@ -10,6 +10,93 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
+  String get harvestDifference => 'درج شدہ پیداوار منفی متوقع پیداوار';
+
+  @override
+  String get cropAdvice => 'تجاویز';
+
+  @override
+  String get noAdvice => 'فی الحال کوئی تجویز نہیں۔';
+
+  @override
+  String get adviceRule => 'قاعدہ';
+
+  @override
+  String get overdueAdvice =>
+      'یہ کام نامکمل ہے اور اس کی مقررہ تاریخ گزر چکی ہے۔ اس کا جائزہ لیں۔';
+
+  @override
+  String get overrunAdvice =>
+      'اخراجات کا جائزہ لیں۔ درج اصل خرچ مقررہ بجٹ سے زیادہ ہے۔';
+
+  @override
+  String get missingAdvice =>
+      'مالی نتیجے پر انحصار کرنے سے پہلے نامکمل معلومات کا جائزہ لیں۔';
+
+  @override
+  String get adviceLimit =>
+      'یہ آپ کے ریکارڈ پر مبنی ہے۔ کھیت کی غیر یقینی صورت حال پر مقامی ماہر سے مشورہ کریں۔';
+
+  @override
+  String get reviewRecord => 'اصل ریکارڈ دیکھیں';
+
+  @override
+  String get dismissAdvice => 'تجویز ہٹائیں';
+
+  @override
+  String get adviceDismissed => 'تجویز ہٹا دی گئی۔';
+
+  @override
+  String get closureChecklist => 'فصل بند کرنے کی فہرست';
+
+  @override
+  String get cropFinancialReport => 'فصل کی مالی رپورٹ';
+
+  @override
+  String get soldQuantityReport => 'مقدار کی رپورٹ';
+
+  @override
+  String get reportSeason => 'موسم';
+
+  @override
+  String get harvestCompleteCheck => 'کٹائی مکمل';
+
+  @override
+  String get blockingListing => 'کھلا اشتہار';
+
+  @override
+  String get blockingOffer => 'زیر التوا قبول شدہ پیشکش';
+
+  @override
+  String get unsoldRecorded => 'درج شدہ غیر فروخت شدہ مقدار';
+
+  @override
+  String get reportPrintPreview => 'پرنٹ کا پیش منظر';
+
+  @override
+  String get finalCropProfit => 'فصل کا حتمی درج شدہ منافع';
+
+  @override
+  String get cropResultToDate => 'اب تک کا درج شدہ نتیجہ';
+
+  @override
+  String get reportBasis => 'رپورٹ کی بنیاد';
+
+  @override
+  String get reportLimitations =>
+      'کسان کے ریکارڈ پر مبنی ہے۔ غیر فروخت شدہ پیداوار کی آمدن درج نہیں ہوتی۔ غیر درج شدہ خاندانی محنت، کرایہ یا مالی اخراجات نتیجہ بدل سکتے ہیں۔';
+
+  @override
+  String get printDialogOpened =>
+      'پرنٹ کے اختیارات کھل گئے۔ کام کی حالت آلے پر دیکھیں۔';
+
+  @override
+  String get printUnavailable => 'آلے پر پرنٹ کے اختیارات نہیں کھل سکے۔';
+
+  @override
+  String get printSave => 'پرنٹ یا محفوظ کریں';
+
+  @override
   String get correctSale => 'مکمل فروخت درست کریں';
 
   @override

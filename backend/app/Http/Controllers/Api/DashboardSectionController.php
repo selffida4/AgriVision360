@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Models\Listing;
 use App\Models\User;
+use App\Services\CropAdvice;
 use App\Services\HarvestStock;
 use App\Services\SaleLedger;
 use Illuminate\Http\Request;
@@ -16,6 +17,12 @@ class DashboardSectionController
         $actor = $request->user();
         $id = $actor->id;
         $farmer = $actor->role === User::FARMER;
+        if ($section === 'recommendations') {
+            abort_unless($farmer, 403);
+            $v = $request->validate(['offset_minutes' => ['required', 'integer', 'between:-840,840']]);
+
+            return response()->json(['data' => ['current' => count(app(CropAdvice::class)->current($actor, now('UTC')->addMinutes((int) $v['offset_minutes'])->toDateString()))]]);
+        }
         $cycles = DB::table('crop_cycles as c')->join('fields as f', 'f.id', '=', 'c.field_id')->join('farms as a', 'a.id', '=', 'f.farm_id')->where('a.user_id', $id)->select('c.id');
         $listings = DB::table('listings')->where('user_id', $id);
         if ($farmer && in_array($section, ['fields', 'cycles'], true)) {
@@ -55,7 +62,7 @@ class DashboardSectionController
             $cost = DB::query()->fromSub($direct->unionAll($shared), 'attributed')->selectRaw('status,SUM(amount_pkr) amount')->groupBy('status')->pluck('amount', 'status');
             $data = ['planned_pkr' => $planned->planned === null ? null : SaleLedger::money($planned->planned), 'missing_plans' => (int) $planned->missing, 'actual_pkr' => SaleLedger::money($cost['actual'] ?? '0'), 'estimated_pkr' => SaleLedger::money($cost['estimated'] ?? '0')];
         } elseif ($section === 'enquiries') {
-            $data = ['incoming' => DB::table('market_enquiries')->whereIn('listing_id',$listings->select('id'))->count()];
+            $data = ['incoming' => DB::table('market_enquiries')->whereIn('listing_id', $listings->select('id'))->count()];
         } else {
             abort(404);
         }

@@ -174,6 +174,10 @@ class _CycleScreenState extends State<CycleScreen> {
       );
         children.add(OutlinedButton.icon(onPressed:()=>open('/sale-cycles/${r.id}'),icon:const Icon(Icons.receipt_long),label:Text(l.salesTitle)));
     }
+    if(r!=null) {
+      children.addAll([OutlinedButton.icon(onPressed:()=>open('/crop-reports/${r.id}/closure'),icon:const Icon(Icons.checklist),label:Text(l.closureChecklist)),
+      OutlinedButton.icon(onPressed:()=>open('/crop-reports/${r.id}/summary'),icon:const Icon(Icons.bar_chart),label:Text(l.cropFinancialReport))]);
+    }
     final actions = <String, String>{};
     if (r != null && !widget.readOnly && !r.parentArchived) {
       final labels = {

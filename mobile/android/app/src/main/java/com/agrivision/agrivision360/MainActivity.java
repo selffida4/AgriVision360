@@ -22,6 +22,29 @@ public class MainActivity extends FlutterActivity {
   @Override
   public void configureFlutterEngine(FlutterEngine engine) {
     super.configureFlutterEngine(engine);
+    new MethodChannel(engine.getDartExecutor().getBinaryMessenger(),"agrivision360/reports")
+        .setMethodCallHandler((call,result)->{
+          if(!"print".equals(call.method)){result.notImplemented();return;}
+          String html=call.argument("html"), title=call.argument("title");
+          android.print.PrintManager manager=(android.print.PrintManager)getSystemService(PRINT_SERVICE);
+          if(manager==null || html==null || title==null || isFinishing()){result.error("print_unavailable","",null);return;}
+          android.webkit.WebView page=new android.webkit.WebView(this);
+          page.getSettings().setBlockNetworkLoads(true);
+          page.getSettings().setAllowFileAccess(false);
+          page.getSettings().setAllowContentAccess(false);
+          page.setWebViewClient(new android.webkit.WebViewClient(){
+            private boolean handedOff;
+            @Override public void onPageFinished(android.webkit.WebView view,String url){
+              if(handedOff)return;
+              handedOff=true;
+              try {
+                manager.print(title,new ReportPrintAdapter(view,title),new android.print.PrintAttributes.Builder().build());
+                result.success(null);
+              } catch(RuntimeException failure){view.destroy();result.error("print_unavailable","",null);}
+            }
+          });
+          page.loadDataWithBaseURL(null,html,"text/html","UTF-8",null);
+        });
     new MethodChannel(engine.getDartExecutor().getBinaryMessenger(), "agrivision360/market_contact")
         .setMethodCallHandler((call, result) -> {
           String phone = call.argument("phone");

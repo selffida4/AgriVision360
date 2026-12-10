@@ -10,6 +10,93 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get harvestDifference => 'Recorded harvest minus expected harvest';
+
+  @override
+  String get cropAdvice => 'Recommendations';
+
+  @override
+  String get noAdvice => 'No current recommendations.';
+
+  @override
+  String get adviceRule => 'Rule';
+
+  @override
+  String get overdueAdvice =>
+      'Review this unfinished activity. Its planned date has passed.';
+
+  @override
+  String get overrunAdvice =>
+      'Review spending. Recorded actual costs exceed the planned budget.';
+
+  @override
+  String get missingAdvice =>
+      'Review the missing information before relying on the financial result.';
+
+  @override
+  String get adviceLimit =>
+      'Based on your records. Check uncertain field conditions with a qualified local adviser.';
+
+  @override
+  String get reviewRecord => 'Review source record';
+
+  @override
+  String get dismissAdvice => 'Dismiss suggestion';
+
+  @override
+  String get adviceDismissed => 'Suggestion dismissed.';
+
+  @override
+  String get closureChecklist => 'Crop closure checklist';
+
+  @override
+  String get cropFinancialReport => 'Crop financial report';
+
+  @override
+  String get soldQuantityReport => 'Quantity report';
+
+  @override
+  String get reportSeason => 'Season';
+
+  @override
+  String get harvestCompleteCheck => 'Harvesting complete';
+
+  @override
+  String get blockingListing => 'Open listing';
+
+  @override
+  String get blockingOffer => 'Pending accepted offer';
+
+  @override
+  String get unsoldRecorded => 'Recorded unsold quantity';
+
+  @override
+  String get reportPrintPreview => 'Print preview';
+
+  @override
+  String get finalCropProfit => 'Final recorded crop profit';
+
+  @override
+  String get cropResultToDate => 'Recorded result to date';
+
+  @override
+  String get reportBasis => 'Basis of report';
+
+  @override
+  String get reportLimitations =>
+      'Based on Farmer records. Unsold produce earns no recorded revenue. Unrecorded family labour, rent or financing costs may affect the outcome.';
+
+  @override
+  String get printDialogOpened =>
+      'Print options opened. Check the device for job status.';
+
+  @override
+  String get printUnavailable => 'Unable to open device print options.';
+
+  @override
+  String get printSave => 'Print or save';
+
+  @override
   String get correctSale => 'Correct completed sale';
 
   @override

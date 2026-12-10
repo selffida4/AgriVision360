@@ -99,6 +99,7 @@ class _HomeState extends State<HomeScreen> {
       context.read<SessionController>().account?.role == AccountRole.farmer
       ? [
           'activities',
+          'recommendations',
           'budget',
           'stock',
           'offers',
@@ -127,6 +128,7 @@ class _HomeState extends State<HomeScreen> {
         vm = context.watch<DashboardViewModel>();
     final config = {
       'activities': (l.dueActivities, Icons.event_outlined, '/activities'),
+      'recommendations':(l.cropAdvice,Icons.lightbulb_outline,'/crop-advice'),
       'budget': (l.budget, Icons.account_balance_wallet_outlined, '/farm'),
       'stock': (l.harvest, Icons.grass_outlined, '/farm'),
       'offers': (l.offers, Icons.local_offer_outlined, '/offers'),
@@ -153,6 +155,7 @@ class _HomeState extends State<HomeScreen> {
       'incoming' => l.marketIncoming,
       'eligible' => l.cropDiscovery,
       'unread' => l.mkUnread,
+      'current'=>l.cropAdvice,
       _ => offerLabel(l, key),
     };
     Future<void> open(String path) async {

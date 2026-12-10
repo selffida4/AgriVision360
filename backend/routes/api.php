@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\Api\ActivityController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CropAdviceController;
 use App\Http\Controllers\Api\CropListingController;
+use App\Http\Controllers\Api\CropReportController;
 use App\Http\Controllers\Api\CropShareController;
 use App\Http\Controllers\Api\CycleController;
 use App\Http\Controllers\Api\DashboardSectionController;
@@ -29,6 +31,12 @@ Route::post('/auth/password/recovery', [AuthController::class, 'requestReset'])-
 Route::post('/auth/password/reset', [AuthController::class, 'reset'])->middleware('throttle:recovery');
 
 Route::middleware(['auth:sanctum', 'mobile.account'])->name('mobile.')->group(function (): void {
+    Route::get('/recommendations', CropAdviceController::class);
+    Route::post('/recommendations/dismiss', CropAdviceController::class);
+    Route::get('/reports/season', [CropReportController::class, 'season']);
+    Route::get('/reports/crops', [CropReportController::class, 'index']);
+    Route::get('/reports/crops/{id}', [CropReportController::class, 'show'])->whereNumber('id');
+    Route::get('/reports/crops/{id}/closure', [CropReportController::class, 'readiness'])->whereNumber('id');
     Route::get('/dashboard/{section}', DashboardSectionController::class);
     Route::controller(SaleController::class)->group(function () {
         Route::get('/sale-cycles', 'cycles');

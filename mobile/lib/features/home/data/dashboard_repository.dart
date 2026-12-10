@@ -31,7 +31,7 @@ class DashboardRepository {
       'GET',
       '/dashboard/$section',
       authenticated: true,
-      query: section == 'activities'
+      query: ['activities','recommendations'].contains(section)
           ? {'offset_minutes': '${DateTime.now().timeZoneOffset.inMinutes}'}
           : null,
     ) as Map<String, dynamic>;

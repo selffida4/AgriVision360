@@ -36,6 +36,10 @@ import '../features/farms/presentation/farm_screens.dart';
 import '../features/farms/presentation/farms_view_model.dart';
 import '../l10n/app_localizations.dart';
 import 'session_controller.dart';
+import '../features/reports/data/report_repository.dart';
+import '../features/reports/presentation/report_view_model.dart';
+import '../features/reports/presentation/report_screen.dart';
+import '../features/reports/presentation/advice_screen.dart';
 import '../features/home/data/dashboard_repository.dart';
 import '../features/home/presentation/dashboard_view_model.dart';
 import '../features/sales/data/sale_repository.dart';
@@ -88,6 +92,30 @@ GoRouter createRouter(SessionController session) => GoRouter(
     return null;
   },
   routes: [
+    GoRoute(
+      path: '/crop-advice',
+      redirect: (_, _) =>
+          session.account?.role == AccountRole.farmer ? null : '/home',
+      builder: (c, _) => ChangeNotifierProvider(
+        create: (_) => AdviceViewModel(ReportRepository(c.read<ApiClient>())),
+        child: const FarmDesign(child: AdviceScreen()),
+      ),
+    ),
+    for (final suffix in ['summary', 'closure'])
+      GoRoute(
+        path: '/crop-reports/:cycle/$suffix',
+        redirect: (_, _) =>
+            session.account?.role == AccountRole.farmer ? null : '/home',
+        builder: (c, s) => ChangeNotifierProvider(
+          create: (_) => ReportViewModel(ReportRepository(c.read<ApiClient>())),
+          child: FarmDesign(
+            child: ReportScreen(
+              int.tryParse(s.pathParameters['cycle']!) ?? 0,
+              checklist: suffix == 'closure',
+            ),
+          ),
+        ),
+      ),
     for (final path in [
       '/sales',
       '/sales/:sale',
