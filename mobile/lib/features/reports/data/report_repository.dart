@@ -78,16 +78,64 @@ class Readiness {
     : report = CropReportData.fromJson(r['report']),
       harvested = r['report']['harvesting_complete'],
       archived = r['archived'],
+      canClose = r['can_close'],
+      revision = r['revision'],
+      missingSales = List<int>.from(r['missing_cost_sales']),
+      pending = [
+        for (final e in r['report']['estimates'])
+          (
+            id: e['id'] as int,
+            version: e['version'] as int,
+            original: e['original_pkr'] as String,
+            shared: e['shared'] as bool,
+          ),
+      ],
       listings = List<int>.from(r['active_listings']),
       offers = List<int>.from(r['accepted_offers']);
   final CropReportData report;
   final bool harvested, archived;
+  final bool canClose;
+  final String revision;
+  final List<int> missingSales;
+  final List<({int id, int version, String original, bool shared})> pending;
   final List<int> listings, offers;
 }
 
 class ReportRepository {
   ReportRepository(this.api);
   final ApiClient api;
+  Future<Readiness> transition(
+    int id,
+    String action,
+    String revision, {
+    String? reason,
+  }) async => Readiness.fromJson(
+    await api.send(
+      'POST',
+      '/reports/crops/$id/$action',
+      authenticated: true,
+      body: {
+        'revision': revision,
+        if (action == 'close') ...{
+          'sales_recorded': true,
+          'expenses_recorded': true,
+          'exclude_unsold': true,
+        } else ...{
+          'confirmed': true,
+          'reason': reason,
+        },
+      },
+    ) as Map<String, dynamic>,
+  );
+  Future<void> resolveEstimate(int id, int version, String reason) async {
+    await api.send(
+      'POST',
+      '/reports/estimates/$id/not-incurred',
+      authenticated: true,
+      body: {'confirmed': true, 'version': version, 'reason': reason},
+    );
+  }
+
   Future<List<CropAdviceItem>> advice(CropAdviceItem? dismiss) async {
     final offset = DateTime.now().timeZoneOffset.inMinutes;
     final rows = await api.send(
@@ -142,6 +190,26 @@ class CropAdviceItem {
       crop = r['crop'] ?? '',
       path = r['action'],
       date = r['facts']['planned_date'],
+      expectedDate = r['facts']['expected_date'],
+      tasks = [
+        for (final t in r['facts']['activities'] ?? [])
+          (
+            id: t['id'] as int,
+            type: t['type'] as String,
+            date: t['date'] as String,
+          ),
+      ],
+      ranked = List<int>.from(r['facts']['ranked'] ?? []),
+      unranked = List<int>.from(r['facts']['unranked'] ?? []),
+      expected = r['facts']['expected'],
+      observed = r['facts']['actual'],
+      difference = r['facts']['absolute'],
+      percent = r['facts']['percentage'],
+      unit = r['facts']['unit'],
+      direction = r['facts']['direction'],
+      sources = List<int>.from(
+        r['facts']['source_ids'] ?? r['facts']['expense_ids'] ?? [],
+      ),
       activity = r['facts']['activity_id'],
       planned = r['facts']['planned_pkr'],
       actual = r['facts']['actual_pkr'],
@@ -154,4 +222,13 @@ class CropAdviceItem {
   final String id, hash, rule, crop, path;
   final String? date, planned, actual, overrun, missing, estimate, note;
   final int? activity, expense, sale;
+  final String? expectedDate,
+      expected,
+      observed,
+      difference,
+      percent,
+      unit,
+      direction;
+  final List<int> ranked, unranked, sources;
+  final List<({int id, String type, String date})> tasks;
 }

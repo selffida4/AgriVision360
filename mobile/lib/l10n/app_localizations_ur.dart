@@ -10,6 +10,64 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
+  String get decisionReason => 'وجہ (لازمی)';
+
+  @override
+  String get closureConflict =>
+      'ریکارڈ یا فہرست تبدیل ہو گئی ہے۔ دوبارہ لوڈ کر کے رکاوٹیں دیکھیں۔';
+
+  @override
+  String get resolveEstimate => 'خرچ نہیں ہوا';
+
+  @override
+  String get resolveExplain =>
+      'پورے تخمینے کو ایسا خرچ قرار دیں جو نہیں ہوا؟ اصل رقم اور تمام حصے تاریخ میں محفوظ رہیں گے۔';
+
+  @override
+  String get allSalesRecorded => 'تمام متعلقہ مکمل فروخت درج کر دی گئی ہیں۔';
+
+  @override
+  String get allExpensesRecorded => 'تمام متعلقہ اخراجات درج کر دیے گئے ہیں۔';
+
+  @override
+  String get excludeUnsold =>
+      'میں تصدیق کرتا ہوں کہ غیر فروخت شدہ پیداوار سے آمدن یا حتمی منافع شمار نہیں ہوگا۔';
+
+  @override
+  String get closeCrop => 'فصل کا دور بند کریں';
+
+  @override
+  String get reopenCrop => 'فصل کا دور دوبارہ کھولیں';
+
+  @override
+  String get reopenExplain =>
+      'فصل دوبارہ کٹائی مکمل کی حالت میں آئے گی۔ فہرست کی دوبارہ تکمیل تک رپورٹ میں اب تک کا نتیجہ دکھایا جائے گا۔';
+
+  @override
+  String get approachingAdvice =>
+      'آج سے اگلے سات دن تک متوقع کٹائی کی تاریخ سے پہلے یا اسی دن مقرر نامکمل کام دیکھیں۔';
+
+  @override
+  String get compareAdvice =>
+      'اس اشتہار کی موجودہ پیشکشیں دیکھیں۔ صرف مکمل اخراجات والی پیشکشوں کی درجہ بندی کی جاتی ہے۔';
+
+  @override
+  String get performanceAdvice =>
+      'منصوبے اور درج شدہ نتیجے کے فرق کا جائزہ لیں۔';
+
+  @override
+  String get expectedFigure => 'متوقع';
+
+  @override
+  String get recordedFigure => 'درج شدہ';
+
+  @override
+  String get belowPlan => 'منصوبے سے کم';
+
+  @override
+  String get abovePlan => 'منصوبے سے زیادہ';
+
+  @override
   String get harvestDifference => 'درج شدہ پیداوار منفی متوقع پیداوار';
 
   @override

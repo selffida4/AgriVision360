@@ -30,7 +30,7 @@ class CropReport
         $revenue = BigDecimal::of((string) (clone $sales)->sum('gross_pkr'));
         $allocated = DB::table('sale_expense_allocations')->whereIn('sale_id', (clone $sales)->select('id'))->sum('amount_pkr');
         $estimates = $this->budget->items($id)->where('status', 'estimated')->where(fn ($q) => $q->where('is_shared', false)->orWhereNotNull('s.id'))->get()
-            ->map(fn ($e) => ['id' => $e->id, 'amount_pkr' => SaleLedger::money($e->crop_amount_pkr), 'category' => $e->category])->values();
+            ->map(fn ($e) => ['id' => $e->id, 'version' => $e->version, 'original_pkr' => $e->amount_pkr, 'shared' => (bool) $e->is_shared, 'amount_pkr' => SaleLedger::money($e->crop_amount_pkr), 'category' => $e->category])->values();
         $result = $revenue->minus($budget['spent_pkr']);
         $harvestCount = DB::table('harvests')->where('crop_cycle_id', $id)->count();
         $variance = null;
@@ -38,7 +38,7 @@ class CropReport
             $delta = BigDecimal::of($stock['harvested_kg'])->minus($crop->expected_kg);
             $variance = ['expected_kg' => (string) $crop->expected_kg, 'actual_kg' => $stock['harvested_kg'], 'difference_kg' => (string) $delta, 'difference_maund' => (string) $delta->dividedByExact(40)->strippedOfTrailingZeros()];
         }
-        $shared = DB::table('expenses as e')->where('crop_cycle_id', $id)->where('is_shared', true)
+        $shared = DB::table('expenses as e')->where('crop_cycle_id', $id)->where('is_shared', true)->where('status', '!=', 'not_incurred')
             ->select(['e.id', 'e.amount_pkr', 'e.status'])->selectSub(DB::table('expense_crop_shares')->selectRaw('COALESCE(SUM(amount_pkr),0)')->whereColumn('expense_id', 'e.id'), 'assigned')->get()
             ->map(fn ($e) => ['expense_id' => $e->id, 'original_pkr' => $e->amount_pkr, 'status' => $e->status, 'unallocated_pkr' => SaleLedger::money(BigDecimal::of($e->amount_pkr)->minus($e->assigned))]);
 
@@ -88,7 +88,7 @@ class CropReport
         $sales = DB::table('sales')->whereIn('crop_cycle_id', $ids);
         $revenue = BigDecimal::of((string) (clone $sales)->sum('gross_pkr'));
         $allocated = DB::table('sale_expense_allocations')->whereIn('sale_id', (clone $sales)->select('id'))->sum('amount_pkr');
-        $shared = DB::table('expenses as e')->whereIn('crop_cycle_id', $ids)->where('is_shared', true)->select(['e.id', 'e.amount_pkr', 'e.status'])
+        $shared = DB::table('expenses as e')->whereIn('crop_cycle_id', $ids)->where('is_shared', true)->where('status', '!=', 'not_incurred')->select(['e.id', 'e.amount_pkr', 'e.status'])
             ->selectSub(DB::table('expense_crop_shares')->selectRaw('COALESCE(SUM(amount_pkr),0)')->whereColumn('expense_id', 'e.id'), 'assigned')->get()
             ->map(fn ($e) => ['expense_id' => $e->id, 'original_pkr' => $e->amount_pkr, 'status' => $e->status, 'unallocated_pkr' => SaleLedger::money(BigDecimal::of($e->amount_pkr)->minus($e->assigned))]);
 
@@ -103,8 +103,14 @@ class CropReport
         $report = $this->cycle($crop);
         $listings = DB::table('listings as l')->join('harvests as h', 'h.id', '=', 'l.harvest_id')->where('h.crop_cycle_id', $crop->id);
 
-        return ['report' => $report, 'archived' => (bool) ($crop->field_archived || $crop->farm_archived || $crop->status === 'archived'),
+        $ready = ['report' => $report, 'archived' => (bool) ($crop->field_archived || $crop->farm_archived || $crop->status === 'archived'),
             'active_listings' => (clone $listings)->whereIn('l.status', ['active', 'partially_available', 'unavailable'])->where('l.expires_at', '>', now())->pluck('l.id'),
             'accepted_offers' => DB::table('crop_offers')->where('status', 'accepted')->whereIn('listing_id', $listings->select('l.id'))->pluck('id')];
+        $ready['missing_cost_sales'] = DB::table('sales')->where('crop_cycle_id', $crop->id)->whereNotNull('missing_costs')->where('missing_costs', '!=', '')->pluck('id');
+        $ready['can_close'] = ! $ready['archived'] && $crop->status === 'harvested' && $report['harvesting_complete'] && $ready['active_listings']->isEmpty() && $ready['accepted_offers']->isEmpty() && $report['estimates']->isEmpty() && $report['incomplete_sales']->isEmpty() && $ready['missing_cost_sales']->isEmpty();
+        $last = DB::table('crop_decisions')->where('crop_cycle_id', $crop->id)->whereIn('action', ['close', 'reopen'])->max('id');
+        $ready['revision'] = hash('sha256', json_encode([$last, $ready], JSON_THROW_ON_ERROR));
+
+        return $ready;
     }
 }

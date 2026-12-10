@@ -84,6 +84,7 @@ class _CropShareScreenState extends State<CropShareScreen> {
     final editable =
         opts?.editable == true &&
         a != null &&
+        a.status != 'not_incurred' &&
         a.shares.every(
           (s) => opts!.cycles.any((c) => c.id == s.cycle && c.editable),
         );
@@ -133,6 +134,8 @@ class _CropShareScreenState extends State<CropShareScreen> {
                           Text(
                             a.status == 'estimated'
                                 ? l.expEstimatedOne
+                                : a.status == 'not_incurred'
+                                ? l.resolveEstimate
                                 : l.expActualOne,
                           ),
                           Text(

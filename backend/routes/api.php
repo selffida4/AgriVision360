@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\ActivityController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CropAdviceController;
+use App\Http\Controllers\Api\CropDecisionController;
 use App\Http\Controllers\Api\CropListingController;
 use App\Http\Controllers\Api\CropReportController;
 use App\Http\Controllers\Api\CropShareController;
@@ -31,6 +32,8 @@ Route::post('/auth/password/recovery', [AuthController::class, 'requestReset'])-
 Route::post('/auth/password/reset', [AuthController::class, 'reset'])->middleware('throttle:recovery');
 
 Route::middleware(['auth:sanctum', 'mobile.account'])->name('mobile.')->group(function (): void {
+    Route::post('/reports/crops/{id}/{action}', [CropDecisionController::class, 'transition'])->whereNumber('id')->whereIn('action', ['close', 'reopen']);
+    Route::post('/reports/estimates/{id}/not-incurred', [CropDecisionController::class, 'notIncurred'])->whereNumber('id');
     Route::get('/recommendations', CropAdviceController::class);
     Route::post('/recommendations/dismiss', CropAdviceController::class);
     Route::get('/reports/season', [CropReportController::class, 'season']);

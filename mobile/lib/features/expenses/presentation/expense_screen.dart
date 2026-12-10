@@ -204,9 +204,18 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
               : (v) => vm.load(overview: true, phase: v == '' ? null : v),
         ),
         Text(l.expExplain),
-        for (final status in ['actual', 'estimated']) ...[
+        for (final status in [
+          'actual',
+          'estimated',
+          if (p.items.any((r) => r.input.status == 'not_incurred'))
+            'not_incurred',
+        ]) ...[
           Text(
-            status == 'actual' ? l.expActual : l.expEstimate,
+            status == 'actual'
+                ? l.expActual
+                : status == 'estimated'
+                ? l.expEstimate
+                : l.resolveEstimate,
             style: Theme.of(context).textTheme.titleLarge,
           ),
           if (!p.items.any((r) => r.input.status == status))
@@ -284,6 +293,8 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
               Text(
                 row.input.status == 'estimated'
                     ? l.expEstimatedOne
+                    : row.input.status == 'not_incurred'
+                    ? l.resolveEstimate
                     : l.expActualOne,
                 style: Theme.of(context).textTheme.titleMedium,
               ),
@@ -304,18 +315,66 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
             ],
           ),
         ),
-        if (opts.editable || row.shared)
+        if ((opts.editable || row.shared) && row.input.status != 'not_incurred')
           OutlinedButton.icon(
             onPressed: () => open('${widget.path}/${row.id}/shares'),
             icon: const Icon(Icons.splitscreen_outlined),
             label: Text(l.expAllocate),
           ),
-        if (row.input.phase == 'selling')
+        if (row.input.phase == 'selling' && row.input.status != 'not_incurred')
           OutlinedButton.icon(
             onPressed: () =>
                 open('/sale-cycles/${widget.cycle}/expenses/${row.id}'),
             icon: const Icon(Icons.receipt_long),
             label: Text(l.sellingAlloc),
+          ),
+        if (opts.editable && row.input.status == 'estimated')
+          OutlinedButton(
+            onPressed: vm.busy
+                ? null
+                : () async {
+                    String reason = '';
+                    final ok = await showDialog<bool>(
+                      context: context,
+                      builder: (c) => StatefulBuilder(
+                        builder: (c, update) => AlertDialog(
+                          title: Text(l.resolveEstimate),
+                          content: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(l.resolveExplain),
+                              TextField(
+                                decoration: InputDecoration(
+                                  labelText: l.decisionReason,
+                                ),
+                                onChanged: (v) =>
+                                    update(() => reason = v.trim()),
+                              ),
+                            ],
+                          ),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.pop(c, false),
+                              child: Text(l.farmCancel),
+                            ),
+                            FilledButton(
+                              onPressed: reason.isEmpty
+                                  ? null
+                                  : () => Navigator.pop(c, true),
+                              child: Text(l.mkConfirm),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                    if (ok == true &&
+                        mounted &&
+                        await vm.notIncurred(reason) &&
+                        context.mounted) {
+                      showStatus(context, l.farmSaved);
+                    }
+                  },
+            child: Text(l.resolveEstimate),
           ),
         if (opts.editable && row.input.status == 'estimated')
           FilledButton.icon(
@@ -327,7 +386,9 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
     ];
     final editable = widget.id == null
         ? p?.editable == true
-        : opts?.editable == true && row != null;
+        : opts?.editable == true &&
+              row != null &&
+              row.input.status != 'not_incurred';
     return Scaffold(
       appBar: farmBar(context, widget.id == null ? l.expHeading : l.expDetail),
       bottomNavigationBar: editable

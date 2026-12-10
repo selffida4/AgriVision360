@@ -1,0 +1,275 @@
+{
+    "id": 13,
+    "choices": [
+        {
+            "id": 15,
+            "crop": "Cotton",
+            "season": "Kharif",
+            "field": "North",
+            "farm": "East",
+            "status": "archived"
+        },
+        {
+            "id": 14,
+            "crop": "Barley",
+            "season": "Rabi",
+            "field": "North",
+            "farm": "East",
+            "status": "completed"
+        },
+        {
+            "id": 13,
+            "crop": "Wheat",
+            "season": "Rabi",
+            "field": "North",
+            "farm": "East",
+            "status": "harvested"
+        }
+    ],
+    "report": {
+        "id": 13,
+        "crop": "Wheat",
+        "season": "Rabi",
+        "farm": "East",
+        "field": "North",
+        "status": "harvested",
+        "harvesting_complete": true,
+        "budget": {
+            "planned_pkr": "115000.00",
+            "spent_pkr": "120000.00",
+            "actual_count": 3,
+            "remaining_pkr": "-5000.00",
+            "overrun_pkr": "5000.00",
+            "utilization_pct": "104.35",
+            "phases": {
+                "cultivation": "100000.00",
+                "harvest_post_harvest": "12000.00",
+                "selling": "8000.00"
+            },
+            "phase_percentages": {
+                "cultivation": "83.33",
+                "harvest_post_harvest": "10.00",
+                "selling": "6.67"
+            }
+        },
+        "stock": {
+            "harvested_kg": "4000.000",
+            "remaining_kg": "800.000",
+            "remaining_maund": "20",
+            "loss_kg": "0.000",
+            "sold_kg": "3200.000",
+            "reserved_kg": "0.000"
+        },
+        "harvest_count": 1,
+        "harvest_variance": null,
+        "sale_count": 1,
+        "incomplete_sales": [],
+        "estimates": [
+            {
+                "id": 8,
+                "version": 1,
+                "original_pkr": "200.00",
+                "shared": false,
+                "amount_pkr": "200.00",
+                "category": "seeds"
+            }
+        ],
+        "shared": [
+            {
+                "expense_id": 7,
+                "original_pkr": "15000.00",
+                "status": "actual",
+                "unallocated_pkr": "15000.00"
+            }
+        ],
+        "revenue_pkr": "180000.00",
+        "allocated_selling_pkr": "8000.00",
+        "sale_net_pkr": "172000.00",
+        "result_pkr": "60000.00",
+        "final": false,
+        "unsold_kg": "800.000",
+        "revenue_exact": "180000.0000000000"
+    },
+    "closure": {
+        "report": {
+            "id": 13,
+            "crop": "Wheat",
+            "season": "Rabi",
+            "farm": "East",
+            "field": "North",
+            "status": "harvested",
+            "harvesting_complete": true,
+            "budget": {
+                "planned_pkr": "115000.00",
+                "spent_pkr": "120000.00",
+                "actual_count": 3,
+                "remaining_pkr": "-5000.00",
+                "overrun_pkr": "5000.00",
+                "utilization_pct": "104.35",
+                "phases": {
+                    "cultivation": "100000.00",
+                    "harvest_post_harvest": "12000.00",
+                    "selling": "8000.00"
+                },
+                "phase_percentages": {
+                    "cultivation": "83.33",
+                    "harvest_post_harvest": "10.00",
+                    "selling": "6.67"
+                }
+            },
+            "stock": {
+                "harvested_kg": "4000.000",
+                "remaining_kg": "800.000",
+                "remaining_maund": "20",
+                "loss_kg": "0.000",
+                "sold_kg": "3200.000",
+                "reserved_kg": "0.000"
+            },
+            "harvest_count": 1,
+            "harvest_variance": null,
+            "sale_count": 1,
+            "incomplete_sales": [],
+            "estimates": [
+                {
+                    "id": 8,
+                    "version": 1,
+                    "original_pkr": "200.00",
+                    "shared": false,
+                    "amount_pkr": "200.00",
+                    "category": "seeds"
+                }
+            ],
+            "shared": [
+                {
+                    "expense_id": 7,
+                    "original_pkr": "15000.00",
+                    "status": "actual",
+                    "unallocated_pkr": "15000.00"
+                }
+            ],
+            "revenue_pkr": "180000.00",
+            "allocated_selling_pkr": "8000.00",
+            "sale_net_pkr": "172000.00",
+            "result_pkr": "60000.00",
+            "final": false,
+            "unsold_kg": "800.000",
+            "revenue_exact": "180000.0000000000"
+        },
+        "archived": false,
+        "active_listings": [],
+        "accepted_offers": [],
+        "missing_cost_sales": [],
+        "can_close": false,
+        "revision": "cd784d9e9a893fead869844f76f35102b3be86e2a63dbf90d767ab1a74f04b7c"
+    },
+    "advice": [
+        {
+            "identity": "B:13:budget",
+            "facts_hash": "64ececc3ee2451aee27dd9ee6438b713fbb821528be260f9bb35321abdfbd013",
+            "rule": "B",
+            "crop": "Wheat",
+            "cycle_id": 13,
+            "action": "\/farm\/12\/fields\/12\/cycles\/13\/expenses",
+            "facts": {
+                "planned_pkr": "115000.00",
+                "actual_pkr": "120000.00",
+                "overrun_pkr": "5000.00",
+                "expense_ids": [
+                    4,
+                    5,
+                    6
+                ]
+            }
+        },
+        {
+            "identity": "D:13:estimate-8",
+            "facts_hash": "5850e1bf702416bc3793c8aab1b48516c64e0b359a369c99aced9cf0e95a9c4e",
+            "rule": "D",
+            "crop": "Wheat",
+            "cycle_id": 13,
+            "action": "\/farm\/12\/fields\/12\/cycles\/13\/expenses",
+            "facts": {
+                "expense_id": 8,
+                "estimated_pkr": "200.00",
+                "missing": "actual_expense"
+            }
+        },
+        {
+            "identity": "F:13:expenses",
+            "facts_hash": "e562bd0bec41ed97ca4d57b4470280c9b3cdaa8f5f5af38cdd732385e5cfaa86",
+            "rule": "F",
+            "crop": "Wheat",
+            "cycle_id": 13,
+            "action": "\/crop-reports\/13\/summary",
+            "facts": {
+                "measure": "expenses",
+                "unit": "PKR",
+                "source_ids": [
+                    4,
+                    5,
+                    6
+                ],
+                "expected": "115000.00",
+                "actual": "120000.00",
+                "absolute": "5000.00",
+                "direction": "above",
+                "percentage": "4.35"
+            }
+        }
+    ],
+    "season": {
+        "season": "Rabi",
+        "cycles": [
+            {
+                "id": 13,
+                "crop": "Wheat",
+                "status": "harvested"
+            },
+            {
+                "id": 14,
+                "crop": "Barley",
+                "status": "completed"
+            }
+        ],
+        "budget": {
+            "planned_pkr": null,
+            "missing_plans": 1,
+            "actual_count": 3,
+            "spent_pkr": "120000.00",
+            "remaining_pkr": null,
+            "overrun_pkr": null,
+            "utilization_pct": null,
+            "phases": {
+                "cultivation": "100000.00",
+                "harvest_post_harvest": "12000.00",
+                "selling": "8000.00"
+            }
+        },
+        "stock": {
+            "harvested_kg": "4000.000",
+            "remaining_kg": "800.000",
+            "remaining_maund": "20",
+            "loss_kg": "0.000",
+            "sold_kg": "3200.000",
+            "reserved_kg": "0.000"
+        },
+        "harvest_count": 1,
+        "estimated_pkr": "200.00",
+        "sale_count": 1,
+        "incomplete_sales": [],
+        "shared": [
+            {
+                "expense_id": 7,
+                "original_pkr": "15000.00",
+                "status": "actual",
+                "unallocated_pkr": "15000.00"
+            }
+        ],
+        "revenue_pkr": "180000.00",
+        "allocated_selling_pkr": "8000.00",
+        "sale_net_pkr": "172000.00",
+        "result_pkr": "60000.00",
+        "final": false,
+        "unsold_kg": "800.000"
+    }
+}

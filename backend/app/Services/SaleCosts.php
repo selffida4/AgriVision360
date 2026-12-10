@@ -40,7 +40,7 @@ class SaleCosts
     {
         app(SaleLedger::class)->cycle($actor, $cycle);
         $e = app(CropBudget::class)->items($cycle)->where('expenses.id', $expense)->firstOrFail();
-        abort_unless($e->phase === 'selling', 422);
+        abort_unless($e->phase === 'selling' && $e->status !== 'not_incurred', 422);
         $alloc = $this->allocated($expense, $cycle)->orderBy('sale_id')->pluck('a.amount_pkr', 'sale_id');
         $used = BigDecimal::zero();
         foreach ($alloc as $n) {

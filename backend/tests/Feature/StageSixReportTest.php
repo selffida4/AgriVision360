@@ -106,12 +106,20 @@ class StageSixReportTest extends TestCase
         $advice = '/api/v1/recommendations?offset_minutes=300';
         $item = $this->getJson($advice)->assertOk()->assertJsonPath('data.0.rule', 'B')->assertJsonPath('data.0.facts.overrun_pkr', '10000.00')->json('data.0');
         $dismiss = ['identity' => $item['identity'], 'facts_hash' => $item['facts_hash'], 'offset_minutes' => 300];
-        $this->postJson('/api/v1/recommendations/dismiss', $dismiss)->assertOk()->assertJsonCount(0, 'data');
-        $this->getJson('/api/v1/dashboard/recommendations?offset_minutes=300')->assertJsonPath('data.current', 0);
+        $this->postJson('/api/v1/recommendations/dismiss', $dismiss)->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.rule', 'F');
+        $this->getJson('/api/v1/dashboard/recommendations?offset_minutes=300')->assertJsonPath('data.current', 1);
         $this->postJson("$base/expenses", ['category' => 'seeds', 'amount_pkr' => '200', 'status' => 'estimated', 'expense_date' => '2026-12-10', 'submission_key' => (string) Str::uuid()])->assertCreated();
-        $this->getJson($advice)->assertJsonCount(1, 'data')->assertJsonPath('data.0.rule', 'D');
+        $this->getJson($advice)->assertJsonCount(2, 'data')->assertJsonPath('data.0.rule', 'D');
         $cycle->forceFill(['budget_pkr' => '115000'])->save();
-        $this->getJson($advice)->assertJsonCount(2, 'data')->assertJsonPath('data.0.facts.overrun_pkr', '5000.00');
+        $this->getJson($advice)->assertJsonCount(3, 'data')->assertJsonPath('data.0.facts.overrun_pkr', '5000.00');
+        if (getenv('AV6_CAPTURE') === '1') {
+            $paths = ['choices' => '/api/v1/reports/crops', 'report' => $url, 'closure' => "$url/closure", 'advice' => $advice, 'season' => '/api/v1/reports/season?season=Rabi'];
+            $capture = ['id' => $cycle->id];
+            foreach ($paths as $name => $path) {
+                $capture[$name] = $this->getJson($path)->assertOk()->json('data');
+            }
+            file_put_contents(base_path('../docs/stage-6/verification/review-data.json'), json_encode($capture, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
+        }
         foreach ([[User::FARMER, 404], [User::PROVIDER, 403]] as $i => [$role,$code]) {
             Sanctum::actingAs(User::create(['name' => 'Other', 'phone' => '0306000001'.$i, 'role' => $role, 'password' => 'fixture', 'account_status' => 'active']));
             $this->getJson($url)->assertStatus($code);

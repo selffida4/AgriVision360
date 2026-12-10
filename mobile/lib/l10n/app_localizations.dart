@@ -95,6 +95,108 @@ abstract class AppLocalizations {
     Locale('ur'),
   ];
 
+  /// No description provided for @decisionReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (required)'**
+  String get decisionReason;
+
+  /// No description provided for @closureConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'The record or checklist has changed. Reload and check the blockers.'**
+  String get closureConflict;
+
+  /// No description provided for @resolveEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Did not occur'**
+  String get resolveEstimate;
+
+  /// No description provided for @resolveExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark the whole estimate as not incurred? The original amount and all crop shares remain in history.'**
+  String get resolveExplain;
+
+  /// No description provided for @allSalesRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'All applicable completed sales have been recorded.'**
+  String get allSalesRecorded;
+
+  /// No description provided for @allExpensesRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'All applicable expenses have been recorded.'**
+  String get allExpensesRecorded;
+
+  /// No description provided for @excludeUnsold.
+  ///
+  /// In en, this message translates to:
+  /// **'I confirm unsold produce contributes no revenue or final profit.'**
+  String get excludeUnsold;
+
+  /// No description provided for @closeCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Close crop cycle'**
+  String get closeCrop;
+
+  /// No description provided for @reopenCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen crop cycle'**
+  String get reopenCrop;
+
+  /// No description provided for @reopenExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'The crop will return to harvested. Reports will show result to date until the checklist is completed again.'**
+  String get reopenExplain;
+
+  /// No description provided for @approachingAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Review unfinished work scheduled by the expected harvest date in the next seven days, including today.'**
+  String get approachingAdvice;
+
+  /// No description provided for @compareAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare live proposals on this listing. Cost completeness determines which offers can be ranked.'**
+  String get compareAdvice;
+
+  /// No description provided for @performanceAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the difference between the plan and the recorded outcome.'**
+  String get performanceAdvice;
+
+  /// No description provided for @expectedFigure.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected'**
+  String get expectedFigure;
+
+  /// No description provided for @recordedFigure.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded'**
+  String get recordedFigure;
+
+  /// No description provided for @belowPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Below plan'**
+  String get belowPlan;
+
+  /// No description provided for @abovePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Above plan'**
+  String get abovePlan;
+
   /// No description provided for @harvestDifference.
   ///
   /// In en, this message translates to:

@@ -17,6 +17,7 @@ class ExpenseLedger
     public function save(User $actor, CropCycle $cycle, array $input, ?int $id, bool $confirm): array
     {
         $expense = $id === null ? new Expense : Expense::where('crop_cycle_id', $cycle->id)->lockForUpdate()->findOrFail($id);
+        abort_if($expense->status === 'not_incurred', 409);
         if ($confirm) {
             $values = ['status' => 'actual', 'amount_pkr' => $input['amount_pkr'] ?? $expense->amount_pkr];
         } else {

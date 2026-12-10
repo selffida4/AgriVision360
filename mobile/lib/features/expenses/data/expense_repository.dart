@@ -180,4 +180,13 @@ class ExpenseRepository {
           body: {'amount_pkr': amount, 'version': original.version},
         ) as _Json,
       );
+  Future<ExpenseRecord> notIncurred(ExpenseRecord row, String reason) async {
+    await api.send(
+      'POST',
+      '/reports/estimates/${row.id}/not-incurred',
+      authenticated: true,
+      body: {'confirmed': true, 'reason': reason, 'version': row.version},
+    );
+    return detail(row.id);
+  }
 }

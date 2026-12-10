@@ -2,6 +2,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../activities/presentation/activity_screens.dart' show activityLabel;
+
 import '../../../core/network/api_client.dart';
 import '../../../core/ui/farm_design.dart';
 import '../../../l10n/app_localizations.dart';
@@ -85,9 +87,39 @@ class _AdviceState extends State<AdviceScreen> {
                     Text(switch (a.rule) {
                       'A' => l.overdueAdvice,
                       'B' => l.overrunAdvice,
+                      'C' => l.approachingAdvice,
+                      'E' => l.compareAdvice,
+                      'F' => l.performanceAdvice,
                       _ => l.missingAdvice,
                     }),
                     if (a.date != null) Text('${l.plannedDate} · ${a.date}'),
+                    if (a.expectedDate != null)
+                      Text('${l.expectedDate} · ${a.expectedDate}'),
+                    for (final task in a.tasks)
+                      Text(
+                        '#${task.id} · ${activityLabel(l, task.type)} · ${task.date}',
+                      ),
+                    if (a.rule == 'E') ...[
+                      Text(
+                        '${l.completeEstimates} · ${a.ranked.map((id) => "#$id").join(", ")}',
+                      ),
+                      Text(
+                        '${l.incompleteEstimates} · ${a.unranked.map((id) => "#$id").join(", ")}',
+                      ),
+                      Text(l.compareNotice),
+                    ],
+                    if (a.rule == 'F') ...[
+                      Text(a.unit == 'kg' ? l.harvestDifference : l.budget),
+                      Text('${l.expectedFigure} · ${a.expected} ${a.unit}'),
+                      Text('${l.recordedFigure} · ${a.observed} ${a.unit}'),
+                      Text(
+                        '${a.direction == "below" ? l.belowPlan : l.abovePlan} · ${a.difference} ${a.unit}${a.percent == null ? "" : " (${a.percent}%)"}',
+                      ),
+                    ],
+                    if (a.sources.isNotEmpty)
+                      Text(
+                        '${l.reviewRecord} · ${a.sources.map((id) => "#$id").join(", ")}',
+                      ),
                     if (a.activity != null)
                       Text('${l.activityType} #${a.activity}'),
                     if (a.planned != null)

@@ -65,7 +65,7 @@ class SaleLedger
         $offers = (clone $links)->join('crop_offers as o', 'o.listing_id', '=', 'l.id')->where('o.status', 'accepted')->where('o.source', 'in_app')->get(['o.id', 'o.listing_id', 'l.harvest_id', 'o.quantity_kg']);
         $used = DB::table('sale_expense_allocations as a')->join('sales as s', 's.id', '=', 'a.sale_id')->where('s.crop_cycle_id', $cycle)->when($correcting, fn ($q) => $q->where('s.id', '!=', $correcting))->groupBy('a.expense_id')
             ->selectRaw('a.expense_id,SUM(a.amount_pkr) applied')->pluck('applied', 'expense_id');
-        $costs = $this->budget->items($cycle)->where('expenses.phase', 'selling')->orderBy('expenses.id')->get()->map(fn ($r) => ['id' => $r->id, 'category' => $r->category, 'status' => $r->status, 'cap_pkr' => (string) $r->crop_amount_pkr,
+        $costs = $this->budget->items($cycle)->where('expenses.phase', 'selling')->whereIn('expenses.status', ['actual', 'estimated'])->orderBy('expenses.id')->get()->map(fn ($r) => ['id' => $r->id, 'category' => $r->category, 'status' => $r->status, 'cap_pkr' => (string) $r->crop_amount_pkr,
             'available_pkr' => self::money(BigDecimal::of($r->crop_amount_pkr)->minus($used[$r->id] ?? '0'))]);
 
         return ['crop' => $path->crop, 'editable' => ! $path->farm_archived && ! $path->field_archived && ! in_array($path->status, ['completed', 'archived'], true), 'batches' => $batches, 'offers' => $offers, 'listings' => $links->orderBy('l.id')->get(['l.id', 'l.title']), 'costs' => $costs];
@@ -96,7 +96,7 @@ class SaleLedger
         $data['costs'] = $costs;
         $ids = json_decode($sale->identified_expenses ?? '[]', true, 512, JSON_THROW_ON_ERROR);
         $data['identified_expenses'] = DB::table('expenses')->whereIn('id', $ids)->get(['id', 'category', 'status', 'amount_pkr'])->map(function ($e) use ($costs) {
-            $e->resolved = $e->status === 'actual' && $costs->contains('expense_id', $e->id);
+            $e->resolved = $e->status === 'not_incurred' || ($e->status === 'actual' && $costs->contains('expense_id', $e->id));
 
             return $e;
         });

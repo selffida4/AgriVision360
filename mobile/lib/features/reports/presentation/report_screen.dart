@@ -11,6 +11,8 @@ import '../../expenses/presentation/expense_screen.dart' show money;
 import 'report_view_model.dart';
 import '../data/report_repository.dart';
 import '../data/report_print.dart';
+import '../../activities/data/reminder_coordinator.dart';
+import '../../marketplace/presentation/offer_screens.dart' show confirmOffer;
 
 class ReportScreen extends StatefulWidget {
   const ReportScreen(this.cycle, {this.checklist = false, super.key});
@@ -24,6 +26,71 @@ class _ReportState extends State<ReportScreen> {
   late int cycle = widget.cycle;
   String? season;
   String kind = 'finance';
+  bool sales = false, expenses = false, unsold = false;
+  Future<void> decide(
+    String action,
+    String title,
+    String message, {
+    int? expense,
+    int? version,
+  }) async {
+    final l = AppLocalizations.of(context);
+    String reason = '';
+    final ok = action == 'close'
+        ? await confirmOffer(context, title, message)
+        : await showDialog<bool>(
+            context: context,
+            builder: (c) => StatefulBuilder(
+              builder: (c, update) => AlertDialog(
+                title: Text(title),
+                content: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(message),
+                    TextField(
+                      decoration: InputDecoration(labelText: l.decisionReason),
+                      onChanged: (v) => update(() => reason = v.trim()),
+                    ),
+                  ],
+                ),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(c, false),
+                    child: Text(l.farmCancel),
+                  ),
+                  FilledButton(
+                    onPressed: reason.isEmpty
+                        ? null
+                        : () => Navigator.pop(c, true),
+                    child: Text(l.mkConfirm),
+                  ),
+                ],
+              ),
+            ),
+          );
+    if (ok != true || !mounted) return;
+    final vm = context.read<ReportViewModel>();
+    final success = await vm.decide(
+      cycle,
+      action,
+      reason: reason,
+      expense: expense,
+      expenseVersion: version,
+    );
+    if (!mounted) return;
+    setState(() {
+      sales = false;
+      expenses = false;
+      unsold = false;
+    });
+    if (success) {
+      if (action != 'resolve') {
+        await context.read<ReminderCoordinator?>()?.refresh();
+      }
+      if (mounted) showStatus(context, l.farmSaved);
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -32,11 +99,19 @@ class _ReportState extends State<ReportScreen> {
     });
   }
 
-  Future<void> load() => context.read<ReportViewModel>().load(
-    cycle,
-    season: season,
-    checklist: widget.checklist,
-  );
+  Future<void> load() async {
+    final vm = context.read<ReportViewModel>();
+    final revision = vm.readiness?.revision;
+    await vm.load(cycle, season: season, checklist: widget.checklist);
+    if (mounted && widget.checklist && revision != vm.readiness?.revision) {
+      setState(() {
+        sales = false;
+        expenses = false;
+        unsold = false;
+      });
+    }
+  }
+
   Future<void> open(String path) async {
     await context.push(path);
     if (mounted) await load();
@@ -66,7 +141,9 @@ class _ReportState extends State<ReportScreen> {
           if (vm.loading) const LinearProgressIndicator(),
           if (vm.error != null)
             FarmNotice(
-              requestError(l, vm.error!),
+              vm.error!.status == 409
+                  ? l.closureConflict
+                  : requestError(l, vm.error!),
               icon: Icons.info_outline,
               action: l.retry,
               onAction: load,
@@ -104,6 +181,7 @@ class _ReportState extends State<ReportScreen> {
             ),
             DropdownButtonFormField<String>(
               initialValue: kind,
+              isExpanded: true,
               items: [
                 for (final e in kinds.entries)
                   DropdownMenuItem(value: e.key, child: Text(e.value)),
@@ -135,6 +213,56 @@ class _ReportState extends State<ReportScreen> {
                   onTap: () => open('/offers/$id'),
                 ),
               Text('${l.unsoldRecorded} · ${d.unsold} ${l.unitKg}'),
+              for (final e in c.pending)
+                ListTile(
+                  title: Text(
+                    '${l.expEstimatedOne} #${e.id} · ${money(l, e.original)}',
+                  ),
+                  subtitle: Text(l.resolveEstimate),
+                  onTap: c.archived
+                      ? null
+                      : () => decide(
+                          'resolve',
+                          l.resolveEstimate,
+                          l.resolveExplain,
+                          expense: e.id,
+                          version: e.version,
+                        ),
+                ),
+              for (final id in {...d.incompleteSales, ...c.missingSales})
+                ListTile(
+                  title: Text('${l.costIncomplete} #$id'),
+                  onTap: () => open('/sales/$id'),
+                ),
+              if (!d.isFinal && !c.archived) ...[
+                CheckboxListTile(
+                  value: sales,
+                  onChanged: (v) => setState(() => sales = v!),
+                  title: Text(l.allSalesRecorded),
+                ),
+                CheckboxListTile(
+                  value: expenses,
+                  onChanged: (v) => setState(() => expenses = v!),
+                  title: Text(l.allExpensesRecorded),
+                ),
+                CheckboxListTile(
+                  value: unsold,
+                  onChanged: (v) => setState(() => unsold = v!),
+                  title: Text(l.excludeUnsold),
+                ),
+                FilledButton(
+                  onPressed: c.canClose && sales && expenses && unsold
+                      ? () => decide('close', l.closeCrop, l.excludeUnsold)
+                      : null,
+                  child: Text(l.closeCrop),
+                ),
+              ],
+              if (d.status == 'completed' && !c.archived)
+                OutlinedButton(
+                  onPressed: () =>
+                      decide('reopen', l.reopenCrop, l.reopenExplain),
+                  child: Text(l.reopenCrop),
+                ),
             ],
             for (final group in groups)
               Padding(

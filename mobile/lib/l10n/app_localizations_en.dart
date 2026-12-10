@@ -10,6 +10,66 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get decisionReason => 'Reason (required)';
+
+  @override
+  String get closureConflict =>
+      'The record or checklist has changed. Reload and check the blockers.';
+
+  @override
+  String get resolveEstimate => 'Did not occur';
+
+  @override
+  String get resolveExplain =>
+      'Mark the whole estimate as not incurred? The original amount and all crop shares remain in history.';
+
+  @override
+  String get allSalesRecorded =>
+      'All applicable completed sales have been recorded.';
+
+  @override
+  String get allExpensesRecorded =>
+      'All applicable expenses have been recorded.';
+
+  @override
+  String get excludeUnsold =>
+      'I confirm unsold produce contributes no revenue or final profit.';
+
+  @override
+  String get closeCrop => 'Close crop cycle';
+
+  @override
+  String get reopenCrop => 'Reopen crop cycle';
+
+  @override
+  String get reopenExplain =>
+      'The crop will return to harvested. Reports will show result to date until the checklist is completed again.';
+
+  @override
+  String get approachingAdvice =>
+      'Review unfinished work scheduled by the expected harvest date in the next seven days, including today.';
+
+  @override
+  String get compareAdvice =>
+      'Compare live proposals on this listing. Cost completeness determines which offers can be ranked.';
+
+  @override
+  String get performanceAdvice =>
+      'Review the difference between the plan and the recorded outcome.';
+
+  @override
+  String get expectedFigure => 'Expected';
+
+  @override
+  String get recordedFigure => 'Recorded';
+
+  @override
+  String get belowPlan => 'Below plan';
+
+  @override
+  String get abovePlan => 'Above plan';
+
+  @override
   String get harvestDifference => 'Recorded harvest minus expected harvest';
 
   @override

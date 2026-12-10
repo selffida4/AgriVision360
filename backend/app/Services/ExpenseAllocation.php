@@ -63,6 +63,7 @@ class ExpenseAllocation
 
     public function replace(User $actor, Expense $expense, array $input): array
     {
+        abort_if($expense->status === 'not_incurred', 409);
         if ($expense->version !== (int) $input['version']) {
             $this->ledger->conflict('stale_version');
         }

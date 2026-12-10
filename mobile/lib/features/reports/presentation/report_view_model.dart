@@ -12,6 +12,47 @@ class ReportViewModel extends ChangeNotifier {
   ApiFailure? error;
   bool loading = false;
   int _generation = 0;
+  Future<bool> decide(
+    int cycle,
+    String action, {
+    String? reason,
+    int? expense,
+    int? expenseVersion,
+  }) async {
+    if (loading || readiness == null) return false;
+    final generation = ++_generation;
+    loading = true;
+    error = null;
+    notifyListeners();
+    try {
+      late Readiness next;
+      if (action == 'resolve') {
+        await repo.resolveEstimate(expense!, expenseVersion!, reason!);
+        next = await repo.ready(cycle);
+      } else {
+        next = await repo.transition(
+          cycle,
+          action,
+          readiness!.revision,
+          reason: reason,
+        );
+      }
+      if (generation == _generation) {
+        readiness = next;
+        data = next.report;
+      }
+      return true;
+    } on ApiFailure catch (e) {
+      if (generation == _generation) error = e;
+      return false;
+    } finally {
+      if (generation == _generation) {
+        loading = false;
+        notifyListeners();
+      }
+    }
+  }
+
   Future<void> load(int id, {String? season, bool checklist = false}) async {
     final version = ++_generation;
     loading = true;

@@ -48,6 +48,9 @@ class ExpenseViewModel extends ChangeNotifier {
   Future<bool> confirm(String amount) => run(() async {
     original = await repo.confirm(original!, amount);
   });
+  Future<bool> notIncurred(String reason) => run(() async {
+    original = await repo.notIncurred(original!, reason);
+  });
   Future<bool> run(Future<void> Function() action) async {
     if (busy || _disposed) return false;
     busy = true;
