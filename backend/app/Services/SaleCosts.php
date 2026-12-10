@@ -78,10 +78,30 @@ class SaleCosts
             }
             $e->increment('version');
             $after = $this->state($actor, $cycle, $expense);
+            $previous = collect($before['sales'])->pluck('allocated_pkr', 'id');
+            foreach ($after['sales'] as $target) {
+                if ($target->allocated_pkr !== $previous[$target->id]) {
+                    $this->invalidate([$target->id]);
+                }
+            }
             app(ExpenseLedger::class)->audit($actor, $e, $before, $after);
 
             return $after;
         }, 3);
+    }
+
+    public function expenseChanged(int $expense, ?int $cycle = null): void
+    {
+        $q = DB::table('sale_expense_allocations as a')->join('sales as s', 's.id', '=', 'a.sale_id')->where('expense_id', $expense);
+        if ($cycle !== null) {
+            $q->where('s.crop_cycle_id', $cycle);
+        }
+        $this->invalidate($q->pluck('sale_id')->all());
+    }
+
+    private function invalidate(array $ids): void
+    {
+        DB::table('sales')->whereIn('id', $ids)->update(['version' => DB::raw('version+1'), 'costs_complete' => false, 'costs_confirmed_at' => null, 'costs_confirmed_by' => null, 'updated_at' => now()]);
     }
 
     public function protectExpense(Expense $e, array $values): void
@@ -98,7 +118,7 @@ class SaleCosts
         $used = DB::table('sale_expense_allocations as a')->join('sales as s', 's.id', '=', 'a.sale_id')->where('expense_id', $expense)->groupBy('s.crop_cycle_id')
             ->get(['s.crop_cycle_id', DB::raw('SUM(a.amount_pkr) AS assigned')]);
         foreach ($used as $row) {
-            abort_if(BigDecimal::of($row->assigned)->isGreaterThan($caps[$row->crop_cycle_id] ?? '0'),409);
+            abort_if(BigDecimal::of($row->assigned)->isGreaterThan($caps[$row->crop_cycle_id] ?? '0'), 409);
         }
     }
 }

@@ -1,4 +1,12 @@
 {
+  "correctSale": "Correct completed sale",
+  "saleCorrectionReason": "Reason for correction (required)",
+  "missingSaleCosts": "Known outstanding selling costs",
+  "saleCostApplies": "Applies to this sale",
+  "confirmSaleCosts": "Confirm selling costs complete",
+  "saleCostsConfirmed": "Selling costs confirmed by the Farmer",
+  "saleCorrected": "Sale correction recorded.",
+  "saleStale": "This sale changed. Reopen it to review the latest figures before correcting it.",
   "addCropCycle": "Add crop cycle",
   "costBreakdown": "Estimated cost breakdown",
   "missingPlans": "Cycles without a recorded budget",

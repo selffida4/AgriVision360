@@ -10,6 +10,31 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get correctSale => 'Correct completed sale';
+
+  @override
+  String get saleCorrectionReason => 'Reason for correction (required)';
+
+  @override
+  String get missingSaleCosts => 'Known outstanding selling costs';
+
+  @override
+  String get saleCostApplies => 'Applies to this sale';
+
+  @override
+  String get confirmSaleCosts => 'Confirm selling costs complete';
+
+  @override
+  String get saleCostsConfirmed => 'Selling costs confirmed by the Farmer';
+
+  @override
+  String get saleCorrected => 'Sale correction recorded.';
+
+  @override
+  String get saleStale =>
+      'This sale changed. Reopen it to review the latest figures before correcting it.';
+
+  @override
   String get addCropCycle => 'Add crop cycle';
 
   @override

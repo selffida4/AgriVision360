@@ -93,6 +93,106 @@ class StageFiveSaleTest extends TestCase
         $this->assertDatabaseCount('expenses', 1);
     }
 
+    public function test_completed_sale_correction_reconciles_prior_deductions_and_audits_without_reopening_offer(): void
+    {
+        $draft = $this->draft();
+        $s = $this->postJson($this->url, $draft, ['Idempotency-Key' => (string) Str::uuid()])->assertCreated()->json('data');
+        $url = '/api/v1/sales/'.$s['id'];
+        unset($draft['offer_id'],$draft['costs_complete']);
+        $edit = [...$draft, 'version' => $s['version'], 'reason' => 'Corrected weighbridge ticket', 'buyer' => 'New mill', 'quantity' => '60', 'batches' => [['harvest_id' => $this->a, 'quantity' => '60', 'unit' => 'maund']]];
+        $this->putJson($url, [...$edit, 'reason' => '   '])->assertUnprocessable()->assertJsonValidationErrors('reason');
+        foreach (['offer_id', 'crop_cycle_id', 'listing_id'] as $key) {
+            $this->putJson($url, [...$edit, $key => 999])->assertUnprocessable()->assertJsonValidationErrors($key);
+        }
+        $this->putJson($url, [...$edit, 'quantity' => '61'])->assertUnprocessable()->assertJsonValidationErrors('quantity');
+        $this->putJson($url, [...$edit, 'costs' => [['expense_id' => $this->expense, 'amount_pkr' => '15000.01']]])->assertUnprocessable();
+        $this->getJson($url)->assertJsonPath('data.quantity', '40')->assertJsonPath('data.version', 1);
+        $failure = true;
+        DB::connection()->beforeExecuting(function ($sql) use (&$failure) {
+            if ($failure && str_starts_with($sql, 'insert into `sale_audits`')) {
+                $failure = false;
+                throw new \RuntimeException('Test audit failure');
+            }
+        });
+        $this->putJson($url, $edit)->assertInternalServerError();
+        $this->assertDatabaseCount('sale_harvest_allocations', 2);
+        $this->assertDatabaseCount('sale_audits', 0);
+        $stock = app(HarvestStock::class);
+        $this->assertSame('70', $stock->batch(Harvest::find($this->a))['remaining_maund']);
+        $this->putJson($url, $edit)->assertOk()->assertJsonPath('data.gross_pkr', '180000.00')->assertJsonPath('data.version', 2);
+        $this->assertSame('35', $stock->batch(Harvest::find($this->a))['remaining_maund']);
+        $this->assertSame('50', $stock->batch(Harvest::find($this->b))['remaining_maund']);
+        $this->assertSame('0.000', $stock->cycle($this->cycle->id)['reserved_kg']);
+        $this->assertDatabaseHas('crop_offers', ['id' => $this->offer, 'status' => 'completed', 'quantity' => '60']);
+        $this->putJson($url, $edit)->assertConflict();
+        $audit = DB::table('sale_audits')->sole();
+        $this->assertSame($this->user->id, $audit->actor_id);
+        $this->assertSame($edit['reason'], $audit->reason);
+        $this->assertSame('40', json_decode($audit->before_values, true)['quantity']);
+        $this->assertSame('60', json_decode($audit->after_values, true)['quantity']);
+        // Only 35 maunds are free on A; the sale's previous 60 can be reused here.
+        $reduce = [...$edit, 'version' => 2, 'quantity' => '59', 'batches' => [['harvest_id' => $this->a, 'quantity' => '59', 'unit' => 'maund']]];
+        $this->putJson($url, $reduce)->assertOk()->assertJsonPath('data.version', 3);
+        $this->assertSame('36', $stock->batch(Harvest::findOrFail($this->a))['remaining_maund']);
+        $other = User::create(['name' => 'Another farmer', 'role' => User::FARMER, 'phone' => '03050000013', 'password' => 'fixture', 'account_status' => 'active']);
+        Sanctum::actingAs($other);
+        $this->putJson($url, [...$reduce, 'version' => 3])->assertNotFound();
+        $this->postJson("$url/confirm-costs", ['version' => 3, 'confirmed' => true])->assertNotFound();
+        Sanctum::actingAs($this->user);
+        foreach (['completed', 'archived'] as $status) {
+            $this->cycle->forceFill(['status' => $status])->save();
+            $this->putJson($url, [...$edit, 'version' => 3])->assertConflict();
+            $this->postJson("$url/confirm-costs", ['version' => 3, 'confirmed' => true])->assertConflict();
+        }
+        Sanctum::actingAs(User::where('role', User::PROVIDER)->firstOrFail());
+        $this->putJson($url, $edit)->assertForbidden();
+    }
+
+    public function test_cost_confirmation_requires_resolved_items_and_is_invalidated_by_material_changes(): void
+    {
+        $draft = $this->draft();
+        $draft['missing_costs'] = 'Awaiting unloading invoice';
+        $s = $this->postJson($this->url, $draft, ['Idempotency-Key' => (string) Str::uuid()])->assertCreated()->json('data');
+        $url = '/api/v1/sales/'.$s['id'];
+        $confirm = "$url/confirm-costs";
+        $this->postJson($confirm, ['version' => 1, 'confirmed' => true])->assertUnprocessable()->assertJsonValidationErrors('costs_complete');
+        unset($draft['offer_id'],$draft['costs_complete']);
+        $edit = [...$draft, 'version' => 1, 'missing_costs' => null, 'reason' => 'Unloading included in recorded charge'];
+        $this->putJson($url, $edit)->assertOk();
+        $this->postJson($confirm, ['confirmed' => true, 'version' => 1])->assertConflict();
+        $this->postJson($confirm, ['confirmed' => true, 'version' => 2])->assertOk()->assertJsonPath('data.costs_complete', true)->assertJsonPath('data.costs_confirmed_by', $this->user->id);
+        $this->putJson($url, [...$edit, 'version' => 3, 'buyer' => 'Renamed buyer'])->assertOk()->assertJsonPath('data.costs_complete', true);
+        $this->putJson($url, [...$edit, 'version' => 4, 'price_pkr' => '3100'])->assertOk()->assertJsonPath('data.costs_confirmed_at', null)->assertJsonPath('data.costs_complete', false);
+        $this->postJson($confirm, ['confirmed' => true, 'version' => 5])->assertOk();
+        $path = '/api/v1/sale-cycles/'.$this->cycle->id.'/expenses/'.$this->expense.'/sale-allocations';
+        $version = $this->getJson($path)->json('data.version');
+        $this->putJson($path, ['version' => $version, 'rows' => [['sale_id' => $s['id'], 'amount_pkr' => '8000.00']]])->assertOk();
+        $this->getJson($url)->assertJsonPath('data.costs_complete', false)->assertJsonPath('data.net_pkr', '116000.00');
+    }
+
+    public function test_identified_estimate_stays_outstanding_until_actual_and_allocated(): void
+    {
+        $root = '/api/v1/farms/'.$this->cycle->field->farm_id.'/fields/'.$this->cycle->field_id.'/cycles/'.$this->cycle->id.'/expenses';
+        $expense = ['category' => 'storage', 'phase' => 'selling', 'amount_pkr' => '500.25', 'expense_date' => '2026-12-10', 'status' => 'estimated', 'submission_key' => (string) Str::uuid()];
+        $e = $this->postJson($root, $expense)->assertCreated()->json('data');
+        $draft = [...$this->draft(), 'identified_expenses' => [$e['id']]];
+        $key = ['Idempotency-Key' => (string) Str::uuid()];
+        $this->postJson($this->url, [...$draft, 'costs_complete' => true], $key)->assertUnprocessable();
+        $sale = $this->postJson($this->url, $draft, $key)->assertCreated()->json('data');
+        $saleUrl = '/api/v1/sales/'.$sale['id'];
+        $confirm = $saleUrl.'/confirm-costs';
+        $this->postJson($confirm, ['version' => 1, 'confirmed' => true])->assertUnprocessable();
+        $this->postJson("$root/".$e['id'].'/confirm-actual', ['version' => $e['version']])->assertOk();
+        $this->postJson($confirm, ['version' => 1, 'confirmed' => true])->assertUnprocessable();
+        $alloc = '/api/v1/sale-cycles/'.$this->cycle->id.'/expenses/'.$e['id'].'/sale-allocations';
+        $this->putJson($alloc, ['version' => 2, 'rows' => [['sale_id' => $sale['id'], 'amount_pkr' => '500.25']]])->assertOk();
+        $this->postJson($confirm, ['version' => 2, 'confirmed' => true])->assertOk()->assertJsonPath('data.costs_complete', true);
+        unset($expense['submission_key']);
+        $this->putJson("$root/".$e['id'], [...$expense, 'status' => 'actual', 'amount_pkr' => '600.25', 'version' => 3])->assertOk();
+        $this->getJson($saleUrl)->assertJsonPath('data.costs_complete', false)->assertJsonPath('data.costs_confirmed_by', null)->assertJsonPath('data.version', 4);
+        $this->postJson($this->url, $draft, $key)->assertOk()->assertJsonPath('data.version', 1);
+    }
+
     public function test_partial_fulfilment_produces_one_receipt_and_releases_the_reservation(): void
     {
         $key = ['Idempotency-Key' => (string) Str::uuid()];
@@ -255,13 +355,25 @@ class StageFiveSaleTest extends TestCase
         foreach (['budget', 'stock', 'offers', 'activities?offset_minutes=300', 'notifications', 'enquiries'] as $section) {
             $take($f, "/dashboard/$section");
         }
-        Sanctum::actingAs(User::where('role',User::PROVIDER)->firstOrFail());
+        Sanctum::actingAs(User::where('role', User::PROVIDER)->firstOrFail());
         foreach (['listings', 'discovery', 'offers', 'notifications'] as $section) {
-            $take($p,"/dashboard/$section");
+            $take($p, "/dashboard/$section");
         }
         if (getenv('AV5_CAPTURE') === '1') {
+            $samples = [];
+            foreach (['offers', 'listings', 'notifications'] as $section) {
+                $ms = [];
+                for ($i = 0; $i < 10; $i++) {
+                    $start = hrtime(true);
+                    $this->getJson("$base/dashboard/$section")->assertOk();
+                    $ms[] = (hrtime(true) - $start) / 1000000;
+                }
+                sort($ms);
+                $samples[$section] = ['requests' => count($ms), 'p50_ms' => round($ms[4], 2), 'p95_ms' => round($ms[9], 2)];
+            }
+            file_put_contents(base_path('../docs/stage-5/verification/dashboard-smoke.json'), json_encode($samples, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
             $file = base_path('../docs/stage-5/verification/review-data.json');
-            file_put_contents($file,json_encode(['cycle' => $cycle, 'expense' => $this->expense, 'listing' => $listing, 'sale' => $sale, 'farmer' => $f, 'provider' => $p],JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
+            file_put_contents($file, json_encode(['cycle' => $cycle, 'expense' => $this->expense, 'listing' => $listing, 'sale' => $sale, 'farmer' => $f, 'provider' => $p], JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
         }
     }
 }

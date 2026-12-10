@@ -1,21 +1,21 @@
 {
-    "cycle": 9,
-    "expense": 7,
-    "listing": 8,
-    "sale": 11,
+    "cycle": 12,
+    "expense": 11,
+    "listing": 11,
+    "sale": 15,
     "farmer": {
-        "\/marketplace\/listings\/8\/comparison": {
+        "\/marketplace\/listings\/11\/comparison": {
             "data": {
-                "listing_id": 8,
+                "listing_id": 11,
                 "title": "Wheat",
                 "eligible_ids": [
-                    14,
-                    15,
-                    16
+                    17,
+                    18,
+                    19
                 ],
                 "complete": [
                     {
-                        "id": 15,
+                        "id": 18,
                         "source": "manual",
                         "quantity": "15",
                         "unit": "maund",
@@ -39,7 +39,7 @@
                         "tied": false
                     },
                     {
-                        "id": 14,
+                        "id": 17,
                         "source": "manual",
                         "quantity": "12.5",
                         "unit": "maund",
@@ -65,7 +65,7 @@
                 ],
                 "incomplete": [
                     {
-                        "id": 16,
+                        "id": 19,
                         "source": "manual",
                         "quantity": "20",
                         "unit": "maund",
@@ -94,13 +94,13 @@
                 ]
             }
         },
-        "\/sale-cycles\/9\/options": {
+        "\/sale-cycles\/12\/options": {
             "data": {
                 "crop": "Wheat",
                 "editable": true,
                 "batches": [
                     {
-                        "id": 14,
+                        "id": 20,
                         "harvested_kg": "4000.000",
                         "remaining_kg": "1400.000",
                         "remaining_maund": "35",
@@ -109,7 +109,7 @@
                         "reserved_kg": "2400.000"
                     },
                     {
-                        "id": 15,
+                        "id": 21,
                         "harvested_kg": "2000.000",
                         "remaining_kg": "2000.000",
                         "remaining_maund": "50",
@@ -120,21 +120,21 @@
                 ],
                 "offers": [
                     {
-                        "id": 13,
-                        "listing_id": 8,
-                        "harvest_id": 14,
+                        "id": 16,
+                        "listing_id": 11,
+                        "harvest_id": 20,
                         "quantity_kg": "2400.000"
                     }
                 ],
                 "listings": [
                     {
-                        "id": 8,
+                        "id": 11,
                         "title": "Wheat"
                     }
                 ],
                 "costs": [
                     {
-                        "id": 7,
+                        "id": 11,
                         "category": "transport",
                         "status": "actual",
                         "cap_pkr": "15000.00",
@@ -143,18 +143,18 @@
                 ]
             }
         },
-        "\/sale-cycles\/9\/sales": {
+        "\/sale-cycles\/12\/sales": {
             "data": [],
             "crop": "Wheat",
             "page": 1,
             "last": 1
         },
-        "\/sales\/11": {
+        "\/sales\/15": {
             "data": {
-                "id": 11,
-                "crop_cycle_id": 9,
-                "listing_id": 8,
-                "offer_id": 13,
+                "id": 15,
+                "crop_cycle_id": 12,
+                "listing_id": 11,
+                "offer_id": 16,
                 "sale_date": "2026-12-10",
                 "buyer": "Canal grain shop",
                 "quantity": "11.75",
@@ -165,19 +165,23 @@
                 "gross_pkr": "26623.15",
                 "costs_complete": false,
                 "version": 1,
-                "created_at": "2026-12-09 23:43:42",
-                "updated_at": "2026-12-09 23:43:42",
+                "created_at": "2026-12-10 03:08:57",
+                "updated_at": "2026-12-10 03:08:57",
+                "costs_confirmed_by": null,
+                "costs_confirmed_at": null,
+                "missing_costs": null,
+                "identified_expenses": [],
                 "allocated_pkr": "1525.90",
                 "net_pkr": "25097.25",
                 "batches": [
                     {
-                        "harvest_id": 14,
+                        "harvest_id": 20,
                         "quantity": "7.25",
                         "unit": "maund",
                         "quantity_kg": "290.000"
                     },
                     {
-                        "harvest_id": 15,
+                        "harvest_id": 21,
                         "quantity": "4.5",
                         "unit": "maund",
                         "quantity_kg": "180.000"
@@ -186,16 +190,18 @@
                 "crop": "Wheat",
                 "costs": [
                     {
-                        "expense_id": 7,
+                        "expense_id": 11,
                         "amount_pkr": "1525.90",
                         "category": "transport"
                     }
-                ]
+                ],
+                "editable": true,
+                "corrections": []
             }
         },
-        "\/sale-cycles\/9\/expenses\/7\/sale-allocations": {
+        "\/sale-cycles\/12\/expenses\/11\/sale-allocations": {
             "data": {
-                "id": 7,
+                "id": 11,
                 "version": 2,
                 "status": "actual",
                 "category": "transport",
@@ -206,7 +212,7 @@
                 "available_pkr": "13474.10",
                 "sales": [
                     {
-                        "id": 11,
+                        "id": 15,
                         "buyer": "Canal grain shop",
                         "sale_date": "2026-12-10",
                         "allocated_pkr": "1525.90"

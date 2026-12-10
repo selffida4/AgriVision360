@@ -19,10 +19,12 @@ class SaleScreen extends StatefulWidget {
     this.expense,
     this.offer,
     this.create = false,
+    this.correcting = false,
     super.key,
   });
   final int? cycle, sale, expense, offer;
   final bool create;
+  final bool correcting;
   @override
   State<SaleScreen> createState() => _SaleState();
 }
@@ -46,6 +48,9 @@ class _SaleState extends State<SaleScreen> {
   late int? offer = widget.offer;
   int? listing;
   bool complete = false;
+  String reason = '', missing = '';
+  final identified = <int>{};
+  SaleRecord? original;
   @override
   void initState() {
     super.initState();
@@ -58,6 +63,47 @@ class _SaleState extends State<SaleScreen> {
     final vm = context.read<SaleViewModel>();
     if (widget.expense != null) {
       await vm.loadCosts(widget.cycle!, widget.expense!);
+    } else if (widget.correcting) {
+      if (!await vm.loadDetail(widget.sale!) || !mounted) return;
+      final record = vm.detail!;
+      if (original != null &&
+          reason.isNotEmpty &&
+          original!.version != record.version) {
+        // Keep the draft tied to its original version. Reopen to review a competing correction.
+        return;
+      }
+      original = record;
+      buyer = record.buyer;
+      date = record.date;
+      qty = record.quantity;
+      unit = record.unit;
+      price = record.price!;
+      basis = record.basis!;
+      offer = record.offer;
+      missing = record.missing;
+      identified
+        ..clear()
+        ..addAll(record.identified.map((e) => e.id));
+      batches
+        ..clear()
+        ..addAll(
+          record.batches.map(
+            (b) => _BatchDraft()
+              ..id = b.id
+              ..qty = b.quantity
+              ..unit = b.unit,
+          ),
+        );
+      costs
+        ..clear()
+        ..addAll(
+          record.costs.map(
+            (e) => _CostDraft()
+              ..id = e.id
+              ..amount = e.amount,
+          ),
+        );
+      await vm.load(record.cycle!, 1, correcting: record.id);
     } else if (widget.sale != null) {
       await vm.loadDetail(widget.sale!);
     } else if (widget.cycle != null) {
@@ -143,7 +189,11 @@ class _SaleState extends State<SaleScreen> {
       if (vm.busy) const LinearProgressIndicator(),
       if (vm.error != null)
         FarmNotice(
-          vm.unknown ? l.saleUnconfirmed : requestError(l, vm.error!),
+          vm.unknown
+              ? l.saleUnconfirmed
+              : widget.correcting && vm.error!.status == 409
+              ? l.saleStale
+              : requestError(l, vm.error!),
           icon: Icons.info_outline,
           action: vm.unknown ? null : l.retry,
           onAction: vm.unknown ? null : load,
@@ -192,7 +242,7 @@ class _SaleState extends State<SaleScreen> {
           child: Text(l.save),
         ),
       ]);
-    } else if (widget.sale != null && s != null) {
+    } else if (!widget.correcting && widget.sale != null && s != null) {
       widgets.addAll([
         _Summary(l.saleNet, money(l, s.net), l.saleCostNote),
         FarmPanel(
@@ -224,6 +274,42 @@ class _SaleState extends State<SaleScreen> {
           ),
         ),
         if (!s.complete) FarmNotice(l.costIncomplete, icon: Icons.info_outline),
+        if (s.history.isNotEmpty) Text(l.correctionsTitle),
+        for (final h in s.history) Text('${h.at} · ${h.reason}'),
+        if (s.missing.isNotEmpty) Text('${l.missingSaleCosts} · ${s.missing}'),
+        for (final e in s.identified.where((e) => !e.resolved))
+          Text(
+            '#${e.id} · ${expenseLabel(l, e.category)} · ${e.status == "estimated" ? l.expEstimatedOne : l.linkCost}',
+          ),
+        if (s.confirmedAt != null)
+          Text('${l.saleCostsConfirmed} · ${s.confirmedAt}'),
+        if (s.editable) ...[
+          OutlinedButton(
+            onPressed: vm.busy ? null : () => open('/sales/${s.id}/correct'),
+            child: Text(l.correctSale),
+          ),
+          if (!s.complete)
+            FilledButton(
+              onPressed:
+                  vm.busy ||
+                      s.missing.isNotEmpty ||
+                      s.identified.any((e) => !e.resolved)
+                  ? null
+                  : () async {
+                      if (await confirmOffer(
+                            context,
+                            l.confirmSaleCosts,
+                            l.costComplete,
+                          ) &&
+                          context.mounted &&
+                          await vm.confirmCosts() &&
+                          context.mounted) {
+                        showStatus(context, l.saleCostsConfirmed);
+                      }
+                    },
+              child: Text(l.confirmSaleCosts),
+            ),
+        ],
         Text(l.saleBatches),
         for (final b in s.batches)
           ListTile(
@@ -242,23 +328,32 @@ class _SaleState extends State<SaleScreen> {
             onTap: () => open('/sale-cycles/${s.cycle}/expenses/${e.id}'),
           ),
       ]);
-    } else if (widget.create && o != null) {
+    } else if ((widget.create || widget.correcting) && o != null) {
       widgets.addAll([
         Text(o.crop, style: Theme.of(context).textTheme.headlineSmall),
-        selector(
-          'offer_id',
-          l.linkedOffer,
-          offer ?? 0,
-          {
-            0: l.externalSale,
-            for (final r in o.offers) r.id: '#${r.id} · ${r.kg} ${l.unitKg}',
-          },
-          (v) => setState(() {
-            offer = v == 0 ? null : v;
-            listing = null;
-          }),
-        ),
-        if (offer == null)
+        if (widget.correcting)
+          input(
+            'reason',
+            l.saleCorrectionReason,
+            reason,
+            (v) => reason = v,
+            numeric: false,
+          ),
+        if (!widget.correcting)
+          selector(
+            'offer_id',
+            l.linkedOffer,
+            offer ?? 0,
+            {
+              0: l.externalSale,
+              for (final r in o.offers) r.id: '#${r.id} · ${r.kg} ${l.unitKg}',
+            },
+            (v) => setState(() {
+              offer = v == 0 ? null : v;
+              listing = null;
+            }),
+          ),
+        if (offer == null && !widget.correcting)
           selector('listing_id', l.mkListingId, listing ?? 0, {
             0: l.expNone,
             for (final id in o.listings) id: '#$id',
@@ -403,23 +498,62 @@ class _SaleState extends State<SaleScreen> {
                 : () => setState(() => costs.add(_CostDraft())),
             child: Text(l.linkCost),
           ),
-        for (final r in o.costs.where((r) => r.status == 'estimated'))
-          Text(
-            '${l.expEstimatedOne} · ${expenseLabel(l, r.category)} · ${money(l, r.cap)}',
-          ),
-        CheckboxListTile(
-          value: complete,
-          onChanged: locked ? null : (v) => setState(() => complete = v!),
-          title: Text(l.costComplete),
+        input(
+          'missing_costs',
+          l.missingSaleCosts,
+          missing,
+          (v) => setState(() {
+            missing = v;
+            if (v.isNotEmpty) complete = false;
+          }),
+          numeric: false,
+          optional: true,
         ),
+        for (final r in o.costs.where(
+          (r) => r.status == 'estimated' || identified.contains(r.id),
+        ))
+          CheckboxListTile(
+            value: identified.contains(r.id),
+            title: Text(
+              '${l.saleCostApplies} · ${expenseLabel(l, r.category)} · ${money(l, r.cap)}',
+            ),
+            subtitle: Text(
+              r.status == 'estimated' ? l.expEstimatedOne : l.expActualOne,
+            ),
+            onChanged: locked
+                ? null
+                : (yes) => setState(() {
+                    if (yes == true) {
+                      identified.add(r.id);
+                      complete = false;
+                    } else {
+                      identified.remove(r.id);
+                    }
+                  }),
+          ),
+        if (!widget.correcting)
+          CheckboxListTile(
+            value: complete,
+            onChanged: locked || missing.isNotEmpty || identified.isNotEmpty
+                ? null
+                : (v) => setState(() => complete = v!),
+            title: Text(l.costComplete),
+          ),
         if (!complete) Text(l.costIncomplete),
         OutlinedButton(
           onPressed: locked
               ? null
-              : () => vm.preview(widget.cycle!, qty, unit, price, basis, [
-                  for (final b in batches)
-                    (id: b.id ?? 0, quantity: b.qty, unit: b.unit),
-                ]),
+              : () => vm.preview(
+                  widget.cycle ?? original!.cycle!,
+                  qty,
+                  unit,
+                  price,
+                  basis,
+                  [
+                    for (final b in batches)
+                      (id: b.id ?? 0, quantity: b.qty, unit: b.unit),
+                  ],
+                ),
           child: Text(l.grossPreview),
         ),
         if (vm.gross != null)
@@ -436,8 +570,10 @@ class _SaleState extends State<SaleScreen> {
                       (!form.currentState!.validate() ||
                           !await confirmOffer(
                             context,
-                            l.confirmSale,
-                            l.confirmSaleMessage,
+                            widget.correcting ? l.correctSale : l.confirmSale,
+                            widget.correcting
+                                ? l.confirmCorrection
+                                : l.confirmSaleMessage,
                           ))) {
                     return;
                   }
@@ -463,12 +599,37 @@ class _SaleState extends State<SaleScreen> {
                               (id: e.id!, amount: e.amount),
                           ],
                         );
-                  if (await vm.record(widget.cycle!, draft) &&
+                  if (widget.correcting) {
+                    if (await vm.correct(
+                          original!,
+                          draft,
+                          reason,
+                          missing,
+                          identified.toList(),
+                        ) &&
+                        context.mounted) {
+                      showStatus(context, l.saleCorrected);
+                      context.pop(true);
+                    }
+                    return;
+                  }
+                  if (await vm.record(
+                        widget.cycle!,
+                        draft,
+                        missingNote: missing,
+                        identifiedIds: identified.toList(),
+                      ) &&
                       context.mounted) {
                     context.replace('/sales/${vm.detail!.id}');
                   }
                 },
-          child: Text(vm.unknown ? l.retry : l.confirmSale),
+          child: Text(
+            vm.unknown
+                ? l.retry
+                : widget.correcting
+                ? l.correctSale
+                : l.confirmSale,
+          ),
         ),
       ]);
     } else if (widget.cycle != null && o != null) {
@@ -534,6 +695,8 @@ class _SaleState extends State<SaleScreen> {
           context,
           widget.expense != null
               ? l.sellingAlloc
+              : widget.correcting
+              ? l.correctSale
               : widget.create
               ? l.recordSale
               : widget.sale != null

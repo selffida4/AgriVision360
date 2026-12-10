@@ -46,8 +46,8 @@ class SaleViewModel extends ChangeNotifier {
   Future<bool> loadCycles() => run(() async {
     cycles = await repo.cycles();
   });
-  Future<bool> load(int cycle, int n) => run(() async {
-    options = await repo.options(cycle);
+  Future<bool> load(int cycle, int n, {int? correcting}) => run(() async {
+    options = await repo.options(cycle, correcting: correcting);
     final r = await repo.list(cycle, n);
     rows = r.rows;
     last = r.last;
@@ -77,9 +77,38 @@ class SaleViewModel extends ChangeNotifier {
     previewSold = r.sold;
     previewAllocated = r.allocated;
   });
-  Future<bool> record(int cycle, SaleDraft draft) async {
+  String missing = '';
+  List<int> identified = [];
+  Future<bool> confirmCosts() => run(() async {
+    detail = await repo.confirmCosts(detail!);
+  });
+  Future<bool> correct(
+    SaleRecord sale,
+    SaleDraft draft,
+    String reason,
+    String missing,
+    List<int> identified,
+  ) => run(() async {
+    detail = await repo.record(
+      sale.cycle!,
+      draft,
+      '',
+      correcting: sale,
+      reason: reason,
+      missing: missing,
+      identified: identified,
+    );
+  });
+  Future<bool> record(
+    int cycle,
+    SaleDraft draft, {
+    String missingNote = '',
+    List<int> identifiedIds = const [],
+  }) async {
     if (busy) return false;
     if (!unknown) {
+      missing = missingNote;
+      identified = List.unmodifiable(identifiedIds);
       pending = (
         buyer: draft.buyer,
         date: draft.date,
@@ -103,7 +132,13 @@ class SaleViewModel extends ChangeNotifier {
     }
     return run(() async {
       try {
-        detail = await repo.record(cycle, pending!, _key!);
+        detail = await repo.record(
+          cycle,
+          pending!,
+          _key!,
+          missing: missing,
+          identified: identified,
+        );
         unknown = false;
       } on ApiFailure catch (e) {
         unknown =

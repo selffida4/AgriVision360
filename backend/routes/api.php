@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CropListingController;
 use App\Http\Controllers\Api\CropShareController;
 use App\Http\Controllers\Api\CycleController;
+use App\Http\Controllers\Api\DashboardSectionController;
 use App\Http\Controllers\Api\ExpenseController;
 use App\Http\Controllers\Api\FarmController;
 use App\Http\Controllers\Api\HarvestController;
@@ -16,6 +17,8 @@ use App\Http\Controllers\Api\MarketOfferController;
 use App\Http\Controllers\Api\MarketplaceHarvestController;
 use App\Http\Controllers\Api\MarketplaceListingController;
 use App\Http\Controllers\Api\MarketReportController;
+use App\Http\Controllers\Api\OfferComparisonController;
+use App\Http\Controllers\Api\SaleController;
 use App\Models\Farm;
 use Illuminate\Support\Facades\Route;
 
@@ -26,17 +29,19 @@ Route::post('/auth/password/recovery', [AuthController::class, 'requestReset'])-
 Route::post('/auth/password/reset', [AuthController::class, 'reset'])->middleware('throttle:recovery');
 
 Route::middleware(['auth:sanctum', 'mobile.account'])->name('mobile.')->group(function (): void {
-    Route::get('/dashboard/{section}',\App\Http\Controllers\Api\DashboardSectionController::class);
-    Route::controller(\App\Http\Controllers\Api\SaleController::class)->group(function(){
-        Route::get('/sale-cycles','cycles');
-        Route::get('/sale-cycles/{cycle}/options','options')->whereNumber('cycle');
-        Route::post('/sale-cycles/{cycle}/preview','preview')->whereNumber('cycle');
-        Route::get('/sale-cycles/{cycle}/sales','index')->whereNumber('cycle');
-        Route::post('/sale-cycles/{cycle}/sales','store')->whereNumber('cycle');
-        Route::get('/sales/{id}','detail')->whereNumber('id');
-        Route::match(['get','put'],'/sale-cycles/{cycle}/expenses/{expense}/sale-allocations','costs')->whereNumber(['cycle','expense']);
+    Route::get('/dashboard/{section}', DashboardSectionController::class);
+    Route::controller(SaleController::class)->group(function () {
+        Route::get('/sale-cycles', 'cycles');
+        Route::get('/sale-cycles/{cycle}/options', 'options')->whereNumber('cycle');
+        Route::post('/sale-cycles/{cycle}/preview', 'preview')->whereNumber('cycle');
+        Route::get('/sale-cycles/{cycle}/sales', 'index')->whereNumber('cycle');
+        Route::post('/sale-cycles/{cycle}/sales', 'store')->whereNumber('cycle');
+        Route::get('/sales/{id}', 'detail')->whereNumber('id');
+        Route::put('/sales/{id}', 'correct')->whereNumber('id');
+        Route::post('/sales/{id}/confirm-costs', 'confirm')->whereNumber('id');
+        Route::match(['get', 'put'], '/sale-cycles/{cycle}/expenses/{expense}/sale-allocations', 'costs')->whereNumber(['cycle', 'expense']);
     });
-    Route::get('/marketplace/listings/{id}/comparison', \App\Http\Controllers\Api\OfferComparisonController::class)->whereNumber('id');
+    Route::get('/marketplace/listings/{id}/comparison', OfferComparisonController::class)->whereNumber('id');
     Route::get('/marketplace/options', [MarketplaceListingController::class, 'options']);
     Route::get('/marketplace/offers', [MarketOfferController::class, 'index']);
     Route::get('/marketplace/offers/{id}', [MarketOfferController::class, 'index'])->whereNumber('id');

@@ -178,6 +178,127 @@ void main() {
       return AppLocalizations.of(t.element(find.byType(SaleScreen)));
     }
 
+    testWidgets(
+      '$lang M29 distinguishes unresolved estimates from confirmed costs',
+      (t) async {
+        var blocked = true, confirms = 0;
+        final base = {
+          ...sale,
+          'version': 3,
+          'editable': true,
+          'identified_expenses': [
+            {
+              'id': 4,
+              'category': 'transport',
+              'status': 'estimated',
+              'resolved': false,
+            },
+          ],
+          'missing_costs': 'Awaiting invoice',
+        };
+        final client = MockClient((req) async {
+          if (req.method == 'POST') {
+            confirms++;
+            expect(jsonDecode(req.body), {'version': 3, 'confirmed': true});
+          }
+          return http.Response(
+            jsonEncode({
+              'data': {
+                ...base,
+                if (!blocked) ...{
+                  'missing_costs': null,
+                  'identified_expenses': [],
+                },
+                if (confirms == 1) ...{
+                  'costs_complete': true,
+                  'costs_confirmed_at': '2026-12-10 12:30:00',
+                  'version': 4,
+                },
+              },
+            }),
+            200,
+          );
+        });
+        final l = await show(t, const SaleScreen(sale: 5), client);
+        final confirm = find.widgetWithText(FilledButton, l.confirmSaleCosts);
+        await t.ensureVisible(confirm);
+        expect(t.widget<FilledButton>(confirm).onPressed, isNull);
+        expect(find.textContaining('Awaiting invoice'), findsOneWidget);
+        blocked = false;
+        await t.pumpWidget(const SizedBox.shrink());
+        await show(t, const SaleScreen(sale: 5), client);
+        await t.ensureVisible(confirm);
+        await t.tap(confirm);
+        await t.pumpAndSettle();
+        expect(confirms, 0);
+        await t.tap(find.text(l.mkConfirm));
+        await t.pumpAndSettle();
+        expect(confirms, 1);
+        expect(find.textContaining('2026-12-10 12:30:00'), findsOneWidget);
+      },
+    );
+    testWidgets(
+      '$lang correction retains entered reason and maps rejected allocation',
+      (t) async {
+        final client = MockClient((req) async {
+          if (req.method == 'PUT') {
+            final v = jsonDecode(req.body) as Map;
+            expect(v['reason'], 'Scale ticket');
+            expect(v['version'], 7);
+            expect(v.containsKey('offer_id'), isFalse);
+            return http.Response(
+              '{"errors":{"batches.1.quantity":["Over limit"]}}',
+              422,
+            );
+          }
+          if (req.url.path.endsWith('/options')) {
+            return http.Response(
+              jsonEncode({
+                'data': {
+                  'crop': 'Wheat',
+                  'editable': true,
+                  'batches': [
+                    for (final id in [4, 7])
+                      {
+                        'id': id,
+                        'remaining_kg': '0.000',
+                        'allocation_limit_kg': '1500.000',
+                      },
+                  ],
+                  'offers': [],
+                  'listings': [],
+                  'costs': [],
+                },
+              }),
+              200,
+            );
+          }
+          if (req.url.path.endsWith('/sales')) {
+            return http.Response('{"data":[],"last":1}', 200);
+          }
+          return http.Response(
+            jsonEncode({
+              'data': {...sale, 'editable': true, 'version': 7},
+            }),
+            200,
+          );
+        });
+        final l = await show(
+          t,
+          const SaleScreen(sale: 5, correcting: true),
+          client,
+        );
+        await t.enterText(find.byKey(const ValueKey('reason')), 'Scale ticket');
+        final save = find.widgetWithText(FilledButton, l.correctSale);
+        await t.ensureVisible(save);
+        await t.tap(save);
+        await t.pumpAndSettle();
+        await t.tap(find.text(l.mkConfirm));
+        await t.pumpAndSettle();
+        expect(find.text(l.marketInvalid), findsOneWidget);
+        expect(find.text('Scale ticket'), findsOneWidget);
+      },
+    );
     testWidgets('$lang M29 shows actual basis and incomplete cost disclosure', (
       t,
     ) async {

@@ -91,6 +91,7 @@ GoRouter createRouter(SessionController session) => GoRouter(
     for (final path in [
       '/sales',
       '/sales/:sale',
+      '/sales/:sale/correct',
       '/sale-cycles/:cycle',
       '/sale-cycles/:cycle/new',
       '/sale-cycles/:cycle/expenses/:expense',
@@ -106,6 +107,7 @@ GoRouter createRouter(SessionController session) => GoRouter(
               expense: int.tryParse(s.pathParameters['expense'] ?? ''),
               offer: int.tryParse(s.uri.queryParameters['offer'] ?? ''),
               create: path.endsWith('/new'),
+              correcting: path.endsWith('/correct'),
             ),
           ),
         ),

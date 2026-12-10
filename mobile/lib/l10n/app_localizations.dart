@@ -95,6 +95,54 @@ abstract class AppLocalizations {
     Locale('ur'),
   ];
 
+  /// No description provided for @correctSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct completed sale'**
+  String get correctSale;
+
+  /// No description provided for @saleCorrectionReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for correction (required)'**
+  String get saleCorrectionReason;
+
+  /// No description provided for @missingSaleCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Known outstanding selling costs'**
+  String get missingSaleCosts;
+
+  /// No description provided for @saleCostApplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies to this sale'**
+  String get saleCostApplies;
+
+  /// No description provided for @confirmSaleCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm selling costs complete'**
+  String get confirmSaleCosts;
+
+  /// No description provided for @saleCostsConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Selling costs confirmed by the Farmer'**
+  String get saleCostsConfirmed;
+
+  /// No description provided for @saleCorrected.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale correction recorded.'**
+  String get saleCorrected;
+
+  /// No description provided for @saleStale.
+  ///
+  /// In en, this message translates to:
+  /// **'This sale changed. Reopen it to review the latest figures before correcting it.'**
+  String get saleStale;
+
   /// No description provided for @addCropCycle.
   ///
   /// In en, this message translates to:

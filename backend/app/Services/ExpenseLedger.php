@@ -44,7 +44,7 @@ class ExpenseLedger
             $this->conflict('archived_read_only');
         }
         if ($expense->exists) {
-            app(SaleCosts::class)->protectExpense($expense,$values);
+            app(SaleCosts::class)->protectExpense($expense, $values);
             $allocated = DB::table('expense_crop_shares')->where('expense_id', $expense->id)->sum('amount_pkr');
             if (BigDecimal::of($values['amount_pkr'])->isLessThan((string) $allocated)) {
                 $this->conflict('share_cap');
@@ -62,6 +62,9 @@ class ExpenseLedger
             }
         }
         $created = ! $expense->exists;
+        if (! $created && (! BigDecimal::of($expense->amount_pkr)->isEqualTo($values['amount_pkr']) || $expense->phase !== ($values['phase'] ?? $expense->phase) || $expense->category !== ($values['category'] ?? $expense->category))) {
+            app(SaleCosts::class)->expenseChanged($expense->id);
+        }
         if (! $created) {
             $this->audit($actor, $expense, $expense->only(array_keys($values)), $values);
             $expense->version++;

@@ -1,0 +1,17 @@
+{
+    "offers": {
+        "requests": 10,
+        "p50_ms": 1.12,
+        "p95_ms": 1.55
+    },
+    "listings": {
+        "requests": 10,
+        "p50_ms": 0.97,
+        "p95_ms": 1.36
+    },
+    "notifications": {
+        "requests": 10,
+        "p50_ms": 1.02,
+        "p95_ms": 1.76
+    }
+}

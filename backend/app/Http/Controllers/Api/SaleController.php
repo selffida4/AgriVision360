@@ -26,7 +26,9 @@ class SaleController
 
     public function options(Request $r, int $cycle)
     {
-        return response()->json(['data' => $this->ledger->options($r->user(), $cycle)]);
+        $v = $r->validate(['correcting_sale' => ['sometimes', 'integer', 'min:1']]);
+
+        return response()->json(['data' => $this->ledger->options($r->user(), $cycle, $v['correcting_sale'] ?? null)]);
     }
 
     public function index(Request $r, int $cycle)
@@ -42,7 +44,11 @@ class SaleController
     {
         abort_unless($r->user()->role === User::FARMER, 403);
 
-        return response()->json(['data' => $this->ledger->detail($r->user(), $id)]);
+        $data = $this->ledger->detail($r->user(), $id);
+        $data['corrections'] = DB::table('sale_audits')->where('sale_id', $id)->where('action', 'corrected')->orderByDesc('id')->get(['actor_id', 'created_at', 'reason', 'before_values', 'after_values'])
+            ->map(fn ($a) => ['actor_id' => $a->actor_id, 'at' => $a->created_at, 'reason' => $a->reason, 'before' => json_decode($a->before_values, true), 'after' => json_decode($a->after_values, true)]);
+
+        return response()->json(['data' => $data]);
     }
 
     public function store(SaleRequest $r, int $cycle)
@@ -50,6 +56,23 @@ class SaleController
         [$receipt,$created] = $this->ledger->record($r->user(), $cycle, $r->validated());
 
         return response()->json(['data' => $receipt], $created ? 201 : 200);
+    }
+
+    public function correct(SaleRequest $request, int $id)
+    {
+        $cycle = DB::table('sales')->where('farmer_id', $request->user()->id)->where('id', $id)->value('crop_cycle_id');
+        abort_unless($cycle, 404);
+        [$sale] = $this->ledger->record($request->user(), $cycle, $request->validated(), $id);
+
+        return response()->json(['data' => $sale]);
+    }
+
+    public function confirm(Request $request, int $id)
+    {
+        abort_unless($request->user()->role === User::FARMER, 403);
+        $v = $request->validate(['version' => ['required', 'integer', 'min:1'], 'confirmed' => ['required', 'accepted']]);
+
+        return response()->json(['data' => $this->ledger->confirm($request->user(), $id, (int) $v['version'])]);
     }
 
     public function preview(Request $r, int $cycle, CropPlanning $units)
@@ -74,6 +97,6 @@ class SaleController
         }
         $v = $r->validate(['version' => ['required', 'integer', 'min:1'], 'rows' => ['present', 'array', 'list'], 'rows.*.sale_id' => ['required', 'integer', 'distinct'], 'rows.*.amount_pkr' => ['required', 'string', 'regex:/^\d{1,18}(?:\.\d{1,2})?$/D']]);
 
-        return response()->json(['data' => $costs->replace($r->user(),$cycle,$expense,$v)]);
+        return response()->json(['data' => $costs->replace($r->user(), $cycle, $expense, $v)]);
     }
 }

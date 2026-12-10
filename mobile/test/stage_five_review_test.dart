@@ -54,6 +54,7 @@ void main() {
       'M25',
       'M28',
       'M29',
+      'M29-correction',
       'M32',
       'M28-validation',
       'M29-empty',
@@ -105,6 +106,10 @@ void main() {
           'M25-offline' ||
           'M25-incomplete' => const ComparisonScreen(),
           'M29' => SaleScreen(sale: fixture['sale']),
+          'M29-correction' => SaleScreen(
+            sale: fixture['sale'],
+            correcting: true,
+          ),
           'M29-empty' => SaleScreen(cycle: cycle),
           'M32' => SaleScreen(cycle: cycle, expense: fixture['expense']),
           _ => SaleScreen(cycle: cycle, create: true),

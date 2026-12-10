@@ -39,6 +39,23 @@ class SaleRecord {
     : id = j['id'],
       buyer = j['buyer'],
       crop = j['crop'] as String?,
+      version = j['version'] as int? ?? 1,
+      history = [
+        for (final a in j['corrections'] ?? [])
+          (reason: a['reason'] as String, at: a['at'] as String),
+      ],
+      editable = j['editable'] == true,
+      missing = j['missing_costs'] as String? ?? '',
+      confirmedAt = j['costs_confirmed_at'] as String?,
+      identified = [
+        for (final e in j['identified_expenses'] ?? [])
+          (
+            id: e['id'] as int,
+            category: e['category'] as String,
+            status: e['status'] as String,
+            resolved: e['resolved'] == true,
+          ),
+      ],
       date = j['sale_date'].toString().substring(0, 10),
       quantity = j['quantity'],
       unit = j['unit'],
@@ -64,6 +81,13 @@ class SaleRecord {
       ];
   final int id;
   final String? crop;
+  final int version;
+  final List<({String reason, String at})> history;
+  final bool editable;
+  final String missing;
+  final String? confirmedAt;
+  final List<({int id, String category, String status, bool resolved})>
+  identified;
   final int? offer, cycle;
   final bool complete;
   final String buyer, date, quantity, unit, gross;
@@ -113,10 +137,11 @@ class SaleRepository {
             '${r['farm']} · ${r['field']} · ${r['crop'] ?? ''} · ${r['season'] ?? ''}',
       ),
   ];
-  Future<SaleOptions> options(int cycle) async {
+  Future<SaleOptions> options(int cycle, {int? correcting}) async {
     final r = await api.send(
       'GET',
       '/sale-cycles/$cycle/options',
+      query: correcting == null ? null : {'correcting_sale': '$correcting'},
       authenticated: true,
     ) as Json;
     return (
@@ -124,7 +149,11 @@ class SaleRepository {
       editable: r['editable'] as bool,
       batches: [
         for (final b in r['batches'])
-          (id: b['id'] as int, remaining: b['remaining_kg'] as String),
+          (
+            id: b['id'] as int,
+            remaining:
+                (b['allocation_limit_kg'] ?? b['remaining_kg']) as String,
+          ),
       ],
       offers: [
         for (final o in r['offers'])
@@ -194,35 +223,58 @@ class SaleRepository {
     );
   }
 
-  Future<SaleRecord> record(int cycle, SaleDraft d, String key) async =>
-      SaleRecord.fromJson(
-        await api.send(
-          'POST',
-          '/sale-cycles/$cycle/sales',
-          authenticated: true,
-          idempotencyKey: key,
-          body: {
-            'confirmed': true,
-            'buyer': d.buyer,
-            'sale_date': d.date,
-            'quantity': d.quantity,
-            'unit': d.unit,
-            'price_pkr': d.price,
-            'price_basis': d.basis,
-            'offer_id': d.offer,
-            'listing_id': d.listing,
-            'costs_complete': d.complete,
-            'batches': [
-              for (final b in d.batches)
-                {'harvest_id': b.id, 'quantity': b.quantity, 'unit': b.unit},
-            ],
-            'costs': [
-              for (final c in d.costs)
-                {'expense_id': c.id, 'amount_pkr': c.amount},
-            ],
-          },
-        ) as Json,
-      );
+  Future<SaleRecord> confirmCosts(SaleRecord s) async => SaleRecord.fromJson(
+    await api.send(
+      'POST',
+      '/sales/${s.id}/confirm-costs',
+      authenticated: true,
+      body: {'confirmed': true, 'version': s.version},
+    ) as Json,
+  );
+  Future<SaleRecord> record(
+    int cycle,
+    SaleDraft d,
+    String key, {
+    SaleRecord? correcting,
+    String reason = '',
+    String missing = '',
+    List<int> identified = const [],
+  }) async => SaleRecord.fromJson(
+    await api.send(
+      correcting == null ? 'POST' : 'PUT',
+      correcting == null
+          ? '/sale-cycles/$cycle/sales'
+          : '/sales/${correcting.id}',
+      authenticated: true,
+      idempotencyKey: correcting == null ? key : null,
+      body: {
+        'confirmed': true,
+        'buyer': d.buyer,
+        'sale_date': d.date,
+        'quantity': d.quantity,
+        'unit': d.unit,
+        'price_pkr': d.price,
+        'price_basis': d.basis,
+        'missing_costs': missing,
+        'identified_expenses': identified,
+        if (correcting == null) ...{
+          'offer_id': d.offer,
+          'listing_id': d.listing,
+          'costs_complete': d.complete,
+        } else ...{
+          'reason': reason,
+          'version': correcting.version,
+        },
+        'batches': [
+          for (final b in d.batches)
+            {'harvest_id': b.id, 'quantity': b.quantity, 'unit': b.unit},
+        ],
+        'costs': [
+          for (final c in d.costs) {'expense_id': c.id, 'amount_pkr': c.amount},
+        ],
+      },
+    ) as Json,
+  );
   Future<CostState> costState(int cycle, int id) async => CostState.fromJson(
     await api.send(
       'GET',

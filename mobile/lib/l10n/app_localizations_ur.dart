@@ -10,6 +10,31 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
+  String get correctSale => 'مکمل فروخت درست کریں';
+
+  @override
+  String get saleCorrectionReason => 'درستی کی وجہ (لازمی)';
+
+  @override
+  String get missingSaleCosts => 'فروخت کے معلوم بقایا اخراجات';
+
+  @override
+  String get saleCostApplies => 'اس فروخت سے متعلق';
+
+  @override
+  String get confirmSaleCosts => 'فروخت کے اخراجات مکمل ہونے کی تصدیق کریں';
+
+  @override
+  String get saleCostsConfirmed => 'کسان نے فروخت کے اخراجات کی تصدیق کی';
+
+  @override
+  String get saleCorrected => 'فروخت کی درستی درج ہو گئی۔';
+
+  @override
+  String get saleStale =>
+      'فروخت تبدیل ہو چکی ہے۔ تازہ اعداد دیکھنے کے لیے اسے دوبارہ کھولیں۔';
+
+  @override
   String get addCropCycle => 'فصل کا دور شامل کریں';
 
   @override
