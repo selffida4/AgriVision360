@@ -10,6 +10,12 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get addCropCycle => 'Add crop cycle';
+
+  @override
+  String get costBreakdown => 'Estimated cost breakdown';
+
+  @override
   String get missingPlans => 'Cycles without a recorded budget';
 
   @override

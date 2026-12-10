@@ -80,6 +80,7 @@ class _SaleState extends State<SaleScreen> {
         s = vm.detail,
         c = vm.state;
     final locked = vm.busy || vm.unknown;
+    final agreement = o?.offers.where((r) => r.id == offer).firstOrNull;
     Widget selector<T>(
       String key,
       String label,
@@ -114,13 +115,14 @@ class _SaleState extends State<SaleScreen> {
       ValueChanged<String> change, {
       bool numeric = true,
       bool optional = false,
+      String? serverKey,
     }) => TextFormField(
       key: ValueKey(key),
       initialValue: initial,
       enabled: !locked,
       decoration: InputDecoration(
         labelText: label,
-        errorText: vm.error?.fields.containsKey(key) == true
+        errorText: vm.error?.fields.containsKey(serverKey ?? key) == true
             ? l.marketInvalid
             : null,
       ),
@@ -164,6 +166,7 @@ class _SaleState extends State<SaleScreen> {
             amounts[r.id] ?? r.amount ?? '',
             (v) => amounts[r.id] = v,
             optional: true,
+            serverKey: vm.allocationErrorKey(r.id),
           ),
         Text('${l.saleCostTotal} · ${money(l, c.allocated)}'),
         _Summary(l.saleCostLeft, money(l, c.available), l.cropShareCap),
@@ -192,14 +195,34 @@ class _SaleState extends State<SaleScreen> {
     } else if (widget.sale != null && s != null) {
       widgets.addAll([
         _Summary(l.saleNet, money(l, s.net), l.saleCostNote),
-        Text('${l.saleBuyer} · ${s.buyer}'),
-        Text('${l.saleDate} · ${s.date}'),
-        Text('${l.soldQuantity} · ${s.quantity} ${marketLabel(l, s.unit)}'),
-        Text(
-          '${l.achievedPrice} · ${money(l, s.price)} ${marketLabel(l, s.basis!)}',
+        FarmPanel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 8,
+            children: [
+              if (s.crop != null)
+                Text(s.crop!, style: Theme.of(context).textTheme.titleLarge),
+              Text('${l.saleBuyer} · ${s.buyer}'),
+              Text('${l.saleDate} · ${s.date}'),
+              Text(
+                '${l.soldQuantity} · ${s.quantity} ${marketLabel(l, s.unit)}',
+              ),
+              Text(
+                '${l.achievedPrice} · ${money(l, s.price)} ${marketLabel(l, s.basis!)}',
+              ),
+            ],
+          ),
         ),
-        Text('${l.saleRevenue} · ${money(l, s.gross)}'),
-        Text('${l.actualCosts} · ${money(l, s.allocated)}'),
+        FarmPanel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 8,
+            children: [
+              Text('${l.saleRevenue} · ${money(l, s.gross)}'),
+              Text('${l.actualCosts} · ${money(l, s.allocated)}'),
+            ],
+          ),
+        ),
         if (!s.complete) FarmNotice(l.costIncomplete, icon: Icons.info_outline),
         Text(l.saleBatches),
         for (final b in s.batches)
@@ -251,8 +274,9 @@ class _SaleState extends State<SaleScreen> {
                     firstDate: DateTime(1900),
                     lastDate: DateTime.now(),
                   );
-                  if (d != null)
+                  if (d != null) {
                     setState(() => date = d.toIso8601String().substring(0, 10));
+                  }
                 },
           child: Text('${l.saleDate} · $date'),
         ),
@@ -294,26 +318,36 @@ class _SaleState extends State<SaleScreen> {
                 children: [
                   selector('batches.$i.harvest_id', l.harvestBatch, b.id, {
                     for (final r in o.batches)
-                      r.id: '#${r.id} · ${r.remaining} ${l.unitKg}',
+                      r.id:
+                          '#${r.id} · ${r.remaining} ${l.unitKg}${agreement?.batch == r.id ? ' + ${agreement!.kg} ${l.unitKg} (${l.mkReserve})' : ''}',
                   }, (v) => setState(() => b.id = v)),
                   input(
                     'batches.$i.quantity',
                     l.soldQuantity,
                     b.qty,
-                    (v) => b.qty = v,
+                    (v) => setState(() {
+                      b.qty = v;
+                      vm.gross = null;
+                    }),
                   ),
                   selector(
                     'batches.$i.unit',
                     l.soldQuantity,
                     b.unit,
                     units,
-                    (v) => setState(() => b.unit = v!),
+                    (v) => setState(() {
+                      b.unit = v!;
+                      vm.gross = null;
+                    }),
                   ),
                   if (batches.length > 1)
                     IconButton(
                       onPressed: locked
                           ? null
-                          : () => setState(() => batches.remove(b)),
+                          : () => setState(() {
+                              batches.remove(b);
+                              vm.gross = null;
+                            }),
                       icon: const Icon(Icons.remove_circle_outline),
                       tooltip: l.removeRow,
                     ),
@@ -326,7 +360,10 @@ class _SaleState extends State<SaleScreen> {
         TextButton.icon(
           onPressed: locked
               ? null
-              : () => setState(() => batches.add(_BatchDraft())),
+              : () => setState(() {
+                  batches.add(_BatchDraft());
+                  vm.gross = null;
+                }),
           icon: const Icon(Icons.add),
           label: Text(l.addBatch),
         ),
@@ -340,7 +377,7 @@ class _SaleState extends State<SaleScreen> {
                   selector('costs.$i.expense_id', l.linkCost, e.id, {
                     for (final r in o.costs.where((r) => r.status == 'actual'))
                       r.id:
-                          '#${r.id} · ${expenseLabel(l, r.category)} · ${money(l, r.cap)}',
+                          '#${r.id} · ${expenseLabel(l, r.category)} · ${money(l, r.available)}',
                   }, (v) => setState(() => e.id = v)),
                   input(
                     'costs.$i.amount_pkr',
@@ -379,11 +416,18 @@ class _SaleState extends State<SaleScreen> {
         OutlinedButton(
           onPressed: locked
               ? null
-              : () => vm.preview(widget.cycle!, qty, unit, price, basis),
+              : () => vm.preview(widget.cycle!, qty, unit, price, basis, [
+                  for (final b in batches)
+                    (id: b.id ?? 0, quantity: b.qty, unit: b.unit),
+                ]),
           child: Text(l.grossPreview),
         ),
         if (vm.gross != null)
-          _Summary(l.grossPreview, money(l, vm.gross), l.saleCostNote),
+          _Summary(
+            l.grossPreview,
+            money(l, vm.gross),
+            '${l.saleBatches} · ${vm.previewAllocated} / ${vm.previewSold} ${l.unitKg}',
+          ),
         FilledButton(
           onPressed: vm.busy || !o.editable
               ? null
@@ -394,8 +438,9 @@ class _SaleState extends State<SaleScreen> {
                             context,
                             l.confirmSale,
                             l.confirmSaleMessage,
-                          )))
+                          ))) {
                     return;
+                  }
                   if (!context.mounted) return;
                   final draft = vm.pending != null && vm.unknown
                       ? vm.pending!
@@ -418,8 +463,10 @@ class _SaleState extends State<SaleScreen> {
                               (id: e.id!, amount: e.amount),
                           ],
                         );
-                  if (await vm.record(widget.cycle!, draft) && context.mounted)
+                  if (await vm.record(widget.cycle!, draft) &&
+                      context.mounted) {
                     context.replace('/sales/${vm.detail!.id}');
+                  }
                 },
           child: Text(vm.unknown ? l.retry : l.confirmSale),
         ),

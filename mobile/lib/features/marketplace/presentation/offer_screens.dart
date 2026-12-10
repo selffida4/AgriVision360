@@ -18,7 +18,7 @@ const costKeys = [
   'other',
 ];
 String offerLabel(AppLocalizations l, String key) => switch (key) {
-  'offer_completed'||'completed'=>l.saleCompleted,
+  'offer_completed' || 'completed' => l.saleCompleted,
   'proposed' => l.mkProposed,
   'accepted' || 'offer_accepted' => l.mkAccepted,
   'withdrawn' || 'offer_withdrawn' => l.mkWithdrawn,
@@ -263,7 +263,7 @@ class _HubState extends State<OfferHub> {
                   Text(l.mkCosts),
                   for (final k in costKeys)
                     Text(
-                      '${offerLabel(l, k)} · ${row.costs[k] ?? l.notRecorded}',
+                      '${offerLabel(l, k)} · ${k == "commission" && row.costs["commission_pct"] != null ? "${row.costs["commission_pct"]}%" : row.costs[k] ?? l.notRecorded}',
                     ),
                   Text(l.mkHistory),
                   for (final h in row.history)
@@ -290,6 +290,17 @@ class _HubState extends State<OfferHub> {
                               }
                             },
                       child: Text(offerLabel(l, a)),
+                    ),
+                  if (row.saleCycle != null)
+                    FilledButton.icon(
+                      onPressed: () async {
+                        await context.push(
+                          '/sale-cycles/${row.saleCycle}/new?offer=${row.id}',
+                        );
+                        if (mounted) load();
+                      },
+                      icon: const Icon(Icons.receipt_long),
+                      label: Text(l.recordSale),
                     ),
                   if (row.source == 'in_app')
                     TextButton(
@@ -420,7 +431,11 @@ class _EditorState extends State<OfferEditor> {
                 Text(l.mkCosts),
                 for (final k in costKeys)
                   field('estimated_costs.$k', offerLabel(l, k), number: true),
-                field('estimated_costs.commission_pct',l.commissionPct,number:true),
+                field(
+                  'estimated_costs.commission_pct',
+                  l.commissionPct,
+                  number: true,
+                ),
                 Text(l.mkWarning),
                 FilledButton(
                   onPressed:
@@ -453,7 +468,11 @@ class _EditorState extends State<OfferEditor> {
                                 : int.tryParse(fields['valid_minutes'] ?? '') ??
                                       0,
                             costs: {
-                                if((fields['estimated_costs.commission_pct']??'').isNotEmpty)'commission_pct':fields['estimated_costs.commission_pct'],
+                              if ((fields['estimated_costs.commission_pct'] ??
+                                      '')
+                                  .isNotEmpty)
+                                'commission_pct':
+                                    fields['estimated_costs.commission_pct'],
                               for (final k in costKeys)
                                 k: (fields['estimated_costs.$k'] ?? '').isEmpty
                                     ? null

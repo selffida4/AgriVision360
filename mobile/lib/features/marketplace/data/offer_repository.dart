@@ -22,6 +22,7 @@ typedef MarketNotice = ({
 class Offer {
   Offer.fromJson(Map<String, dynamic> r)
     : id = r['id'],
+      saleCycle = r['sale_cycle_id'] as int?,
       listing = r['listing_id'],
       title = r['title'],
       status = r['status'],
@@ -48,6 +49,7 @@ class Offer {
           if (r['can_$k'] == true) k,
       ];
   final int id, listing;
+  final int? saleCycle;
   final String title, status, source, quantity, unit, kg, price, basis;
   final String? remaining, reason, buyer, contact;
   final DateTime expires;

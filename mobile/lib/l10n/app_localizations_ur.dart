@@ -10,6 +10,12 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
+  String get addCropCycle => 'فصل کا دور شامل کریں';
+
+  @override
+  String get costBreakdown => 'تخمینی اخراجات کی تفصیل';
+
+  @override
   String get missingPlans => 'بجٹ کے بغیر فصل کے دور';
 
   @override

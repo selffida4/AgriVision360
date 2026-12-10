@@ -17,8 +17,15 @@ class SaleViewModel extends ChangeNotifier {
   List<SaleRecord> rows = [];
   int last = 1, page = 1;
   String? gross;
+  String? previewSold, previewAllocated;
   SaleDraft? pending;
   String? _key;
+  List<int> allocationRowIds = [];
+  String? allocationErrorKey(int saleId) {
+    final index = allocationRowIds.indexOf(saleId);
+    return index < 0 ? null : 'rows.$index.amount_pkr';
+  }
+
   Future<bool> run(Future<void> Function() action) async {
     if (busy) return false;
     busy = true;
@@ -54,6 +61,7 @@ class SaleViewModel extends ChangeNotifier {
   });
   Future<bool> saveCosts(int cycle, int id, List<CostLine> rows) =>
       run(() async {
+        allocationRowIds = [for (final row in rows) row.id];
         state = await repo.saveCosts(cycle, id, state!.version, rows);
       });
   Future<bool> preview(
@@ -62,13 +70,29 @@ class SaleViewModel extends ChangeNotifier {
     String unit,
     String price,
     String basis,
+    List<BatchLine> lines,
   ) => run(() async {
-    gross = await repo.preview(cycle, qty, unit, price, basis);
+    final r = await repo.preview(cycle, qty, unit, price, basis, lines);
+    gross = r.gross;
+    previewSold = r.sold;
+    previewAllocated = r.allocated;
   });
   Future<bool> record(int cycle, SaleDraft draft) async {
     if (busy) return false;
     if (!unknown) {
-      pending = draft;
+      pending = (
+        buyer: draft.buyer,
+        date: draft.date,
+        quantity: draft.quantity,
+        unit: draft.unit,
+        price: draft.price,
+        basis: draft.basis,
+        offer: draft.offer,
+        listing: draft.listing,
+        complete: draft.complete,
+        batches: List<BatchLine>.unmodifiable(draft.batches),
+        costs: List<CostLine>.unmodifiable(draft.costs),
+      );
       final random = Random.secure();
       final bytes = List.generate(16, (_) => random.nextInt(256));
       bytes[6] = 64 | (bytes[6] & 15);
@@ -82,8 +106,21 @@ class SaleViewModel extends ChangeNotifier {
         detail = await repo.record(cycle, pending!, _key!);
         unknown = false;
       } on ApiFailure catch (e) {
-        unknown = e.status == 0 || e.status >= 500;
+        unknown =
+            e.status == 0 ||
+            e.status == 408 ||
+            e.status >= 500 ||
+            (e.status >= 200 && e.status < 300);
         rethrow;
+      } on FormatException {
+        unknown = true;
+        throw const ApiFailure(0, code: 'unconfirmed_receipt');
+      } on TypeError {
+        unknown = true;
+        throw const ApiFailure(0, code: 'unconfirmed_receipt');
+      } on RangeError {
+        unknown = true;
+        throw const ApiFailure(0, code: 'unconfirmed_receipt');
       }
     });
   }

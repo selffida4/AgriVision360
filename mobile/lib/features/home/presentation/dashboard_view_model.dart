@@ -6,6 +6,8 @@ import '../data/dashboard_repository.dart';
 class DashboardViewModel extends ChangeNotifier {
   DashboardViewModel(this.repo);
   final DashboardRepository repo;
+  Future<List<({String label, String path})>> targets(String action) =>
+      repo.targets(action);
   final data = <String, List<SummaryLine>>{},
       errors = <String, ApiFailure>{},
       _versions = <String, int>{};

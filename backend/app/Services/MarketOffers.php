@@ -174,6 +174,9 @@ class MarketOffers
         $data['estimated_costs'] = (object) json_decode($row->estimated_costs ?? '{}', true);
         $data['remaining_kg'] = $stock['remaining_kg'] ?? null;
         $owner = $row->owner_id === $actor->id;
+        if ($owner && $batch && $row->status === 'accepted' && $row->source === 'in_app') {
+            $data['sale_cycle_id'] = $batch->crop_cycle_id;
+        }
         $data['can_accept'] = $owner && $eligible && in_array($row->listing_status, ['active', 'partially_available'], true)
             && $row->listing_expires > now()->format('Y-m-d H:i:s') && $stock && $this->editableBatch($batch)
             && User::whereKey($row->provider_id)->where('account_status', 'active')->exists()

@@ -148,10 +148,26 @@ class _OfferCard extends StatelessWidget {
               Text('${l.netPerMaund} · ${money(l, o.perMaund)}'),
             Text('${l.proposedGross} · ${money(l, o.gross)}'),
             Text('${l.knownCosts} · ${money(l, o.known)}'),
-            for (final e in o.costs.entries)
+            if (o.rank == null)
               Text(
-                '${offerLabel(l, e.key)} · ${e.value == null ? l.notRecorded : money(l, e.value)}${e.key == 'commission' && o.percent != null ? ' (${o.percent}%)' : ''}',
+                o.costs.entries
+                    .where((e) => e.value == null)
+                    .map((e) => offerLabel(l, e.key))
+                    .join(' · '),
               ),
+            Material(
+              type: MaterialType.transparency,
+              child: ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                title: Text(l.costBreakdown),
+                children: [
+                  for (final e in o.costs.entries)
+                    Text(
+                      '${offerLabel(l, e.key)} · ${e.value == null ? l.notRecorded : money(l, e.value)}${e.key == 'commission' && o.percent != null ? ' (${o.percent}%)' : ''}',
+                    ),
+                ],
+              ),
+            ),
             if (o.couldLead) Text(l.missingCouldLead),
             TextButton(
               onPressed: () => context.push('/offers/${o.id}'),

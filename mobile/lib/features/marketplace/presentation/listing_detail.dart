@@ -70,7 +70,13 @@ class _DetailState extends State<ListingDetail> {
             if (row.stale) Text(l.marketStale),
             if (row.status == 'unavailable') Text(l.mkUnavailable),
             if (row.category == 'crop') ...[
-                if(own)OutlinedButton.icon(onPressed:()=>context.push('/marketplace/listing/${row.id}/compare'),icon:const Icon(Icons.compare_arrows),label:Text(l.compareOffers)),
+              if (own)
+                OutlinedButton.icon(
+                  onPressed: () =>
+                      context.push('/marketplace/listing/${row.id}/compare'),
+                  icon: const Icon(Icons.compare_arrows),
+                  label: Text(l.compareOffers),
+                ),
               if (own)
                 OutlinedButton(
                   onPressed: () => context.push('/offers?listing=${row.id}'),

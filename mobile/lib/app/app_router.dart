@@ -75,8 +75,9 @@ GoRouter createRouter(SessionController session) => GoRouter(
     }
     if (path == '/session' || public.contains(path)) return '/home';
     if ((path.startsWith('/sales') || path.startsWith('/sale-cycles')) &&
-        session.account!.role != AccountRole.farmer)
+        session.account!.role != AccountRole.farmer) {
       return '/home';
+    }
     if ((path == '/farm' ||
             path.startsWith('/farm/') ||
             path == '/activities' ||

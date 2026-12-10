@@ -3,7 +3,13 @@ import '../../../core/network/api_client.dart';
 typedef Json = Map<String, dynamic>;
 typedef SaleBatch = ({int id, String remaining});
 typedef SaleLink = ({int id, int batch, String kg});
-typedef CostOption = ({int id, String category, String status, String cap});
+typedef CostOption = ({
+  int id,
+  String category,
+  String status,
+  String cap,
+  String available,
+});
 typedef SaleOptions = ({
   String crop,
   bool editable,
@@ -32,6 +38,7 @@ class SaleRecord {
   SaleRecord.fromJson(Json j)
     : id = j['id'],
       buyer = j['buyer'],
+      crop = j['crop'] as String?,
       date = j['sale_date'].toString().substring(0, 10),
       quantity = j['quantity'],
       unit = j['unit'],
@@ -56,6 +63,7 @@ class SaleRecord {
           (id: r['expense_id'] as int, amount: r['amount_pkr'] as String),
       ];
   final int id;
+  final String? crop;
   final int? offer, cycle;
   final bool complete;
   final String buyer, date, quantity, unit, gross;
@@ -134,6 +142,7 @@ class SaleRepository {
             category: e['category'] as String,
             status: e['status'] as String,
             cap: e['cap_pkr'] as String,
+            available: e['available_pkr'] as String,
           ),
       ],
     );
@@ -156,25 +165,35 @@ class SaleRepository {
   Future<SaleRecord> detail(int id) async => SaleRecord.fromJson(
     await api.send('GET', '/sales/$id', authenticated: true) as Json,
   );
-  Future<String> preview(
+  Future<({String gross, String sold, String allocated})> preview(
     int cycle,
     String qty,
     String unit,
     String price,
     String basis,
-  ) async =>
-      (await api.send(
-            'POST',
-            '/sale-cycles/$cycle/preview',
-            authenticated: true,
-            body: {
-              'quantity': qty,
-              'unit': unit,
-              'price_pkr': price,
-              'price_basis': basis,
-            },
-          ) as Json)['gross_pkr']
-          as String;
+    List<BatchLine> lines,
+  ) async {
+    final r = await api.send(
+      'POST',
+      '/sale-cycles/$cycle/preview',
+      authenticated: true,
+      body: {
+        'quantity': qty,
+        'unit': unit,
+        'price_pkr': price,
+        'price_basis': basis,
+        'batches': [
+          for (final b in lines) {'quantity': b.quantity, 'unit': b.unit},
+        ],
+      },
+    ) as Json;
+    return (
+      gross: r['gross_pkr'] as String,
+      sold: r['sold_kg'] as String,
+      allocated: r['allocated_kg'] as String,
+    );
+  }
+
   Future<SaleRecord> record(int cycle, SaleDraft d, String key) async =>
       SaleRecord.fromJson(
         await api.send(

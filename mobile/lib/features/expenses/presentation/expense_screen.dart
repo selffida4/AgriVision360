@@ -310,6 +310,13 @@ class _ExpenseScreenState extends State<ExpenseScreen> {
             icon: const Icon(Icons.splitscreen_outlined),
             label: Text(l.expAllocate),
           ),
+        if (row.input.phase == 'selling')
+          OutlinedButton.icon(
+            onPressed: () =>
+                open('/sale-cycles/${widget.cycle}/expenses/${row.id}'),
+            icon: const Icon(Icons.receipt_long),
+            label: Text(l.sellingAlloc),
+          ),
         if (opts.editable && row.input.status == 'estimated')
           FilledButton.icon(
             onPressed: vm.busy ? null : () => confirm(row),

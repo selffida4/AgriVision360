@@ -1,0 +1,284 @@
+{
+    "cycle": 9,
+    "expense": 7,
+    "listing": 8,
+    "sale": 11,
+    "farmer": {
+        "\/marketplace\/listings\/8\/comparison": {
+            "data": {
+                "listing_id": 8,
+                "title": "Wheat",
+                "eligible_ids": [
+                    14,
+                    15,
+                    16
+                ],
+                "complete": [
+                    {
+                        "id": 15,
+                        "source": "manual",
+                        "quantity": "15",
+                        "unit": "maund",
+                        "price_pkr": "1850.20",
+                        "price_basis": "per_maund",
+                        "gross_pkr": "27753.00",
+                        "costs": {
+                            "transport": "175.00",
+                            "packaging": "0.00",
+                            "commission": "0.00",
+                            "loading_unloading": "0.00",
+                            "other": "0.00"
+                        },
+                        "commission_pct": null,
+                        "known_cost_pkr": "175.00",
+                        "missing": [],
+                        "net_pkr": "27578.00",
+                        "net_per_maund_pkr": "1838.53",
+                        "maximum_pkr": null,
+                        "rank": 1,
+                        "tied": false
+                    },
+                    {
+                        "id": 14,
+                        "source": "manual",
+                        "quantity": "12.5",
+                        "unit": "maund",
+                        "price_pkr": "2180.10",
+                        "price_basis": "per_maund",
+                        "gross_pkr": "27251.25",
+                        "costs": {
+                            "transport": "45.25",
+                            "packaging": "0.00",
+                            "commission": "0.00",
+                            "loading_unloading": "0.00",
+                            "other": "0.00"
+                        },
+                        "commission_pct": null,
+                        "known_cost_pkr": "45.25",
+                        "missing": [],
+                        "net_pkr": "27206.00",
+                        "net_per_maund_pkr": "2176.48",
+                        "maximum_pkr": null,
+                        "rank": 2,
+                        "tied": false
+                    }
+                ],
+                "incomplete": [
+                    {
+                        "id": 16,
+                        "source": "manual",
+                        "quantity": "20",
+                        "unit": "maund",
+                        "price_pkr": "1975.90",
+                        "price_basis": "per_maund",
+                        "gross_pkr": "39518.00",
+                        "costs": {
+                            "transport": null,
+                            "packaging": "0.00",
+                            "commission": "0.00",
+                            "loading_unloading": "0.00",
+                            "other": "0.00"
+                        },
+                        "commission_pct": null,
+                        "known_cost_pkr": "0.00",
+                        "missing": [
+                            "transport"
+                        ],
+                        "net_pkr": null,
+                        "net_per_maund_pkr": null,
+                        "maximum_pkr": "39518.00",
+                        "rank": null,
+                        "tied": false,
+                        "could_match_or_lead": true
+                    }
+                ]
+            }
+        },
+        "\/sale-cycles\/9\/options": {
+            "data": {
+                "crop": "Wheat",
+                "editable": true,
+                "batches": [
+                    {
+                        "id": 14,
+                        "harvested_kg": "4000.000",
+                        "remaining_kg": "1400.000",
+                        "remaining_maund": "35",
+                        "loss_kg": "200.000",
+                        "sold_kg": "0.000",
+                        "reserved_kg": "2400.000"
+                    },
+                    {
+                        "id": 15,
+                        "harvested_kg": "2000.000",
+                        "remaining_kg": "2000.000",
+                        "remaining_maund": "50",
+                        "loss_kg": "0.000",
+                        "sold_kg": "0.000",
+                        "reserved_kg": "0.000"
+                    }
+                ],
+                "offers": [
+                    {
+                        "id": 13,
+                        "listing_id": 8,
+                        "harvest_id": 14,
+                        "quantity_kg": "2400.000"
+                    }
+                ],
+                "listings": [
+                    {
+                        "id": 8,
+                        "title": "Wheat"
+                    }
+                ],
+                "costs": [
+                    {
+                        "id": 7,
+                        "category": "transport",
+                        "status": "actual",
+                        "cap_pkr": "15000.00",
+                        "available_pkr": "15000.00"
+                    }
+                ]
+            }
+        },
+        "\/sale-cycles\/9\/sales": {
+            "data": [],
+            "crop": "Wheat",
+            "page": 1,
+            "last": 1
+        },
+        "\/sales\/11": {
+            "data": {
+                "id": 11,
+                "crop_cycle_id": 9,
+                "listing_id": 8,
+                "offer_id": 13,
+                "sale_date": "2026-12-10",
+                "buyer": "Canal grain shop",
+                "quantity": "11.75",
+                "unit": "maund",
+                "quantity_kg": "470.000",
+                "price_pkr": "2265.80",
+                "price_basis": "per_maund",
+                "gross_pkr": "26623.15",
+                "costs_complete": false,
+                "version": 1,
+                "created_at": "2026-12-09 23:43:42",
+                "updated_at": "2026-12-09 23:43:42",
+                "allocated_pkr": "1525.90",
+                "net_pkr": "25097.25",
+                "batches": [
+                    {
+                        "harvest_id": 14,
+                        "quantity": "7.25",
+                        "unit": "maund",
+                        "quantity_kg": "290.000"
+                    },
+                    {
+                        "harvest_id": 15,
+                        "quantity": "4.5",
+                        "unit": "maund",
+                        "quantity_kg": "180.000"
+                    }
+                ],
+                "crop": "Wheat",
+                "costs": [
+                    {
+                        "expense_id": 7,
+                        "amount_pkr": "1525.90",
+                        "category": "transport"
+                    }
+                ]
+            }
+        },
+        "\/sale-cycles\/9\/expenses\/7\/sale-allocations": {
+            "data": {
+                "id": 7,
+                "version": 2,
+                "status": "actual",
+                "category": "transport",
+                "original_pkr": "15000.00",
+                "crop_cap_pkr": "15000.00",
+                "unallocated_crop_pkr": "0.00",
+                "allocated_pkr": "1525.90",
+                "available_pkr": "13474.10",
+                "sales": [
+                    {
+                        "id": 11,
+                        "buyer": "Canal grain shop",
+                        "sale_date": "2026-12-10",
+                        "allocated_pkr": "1525.90"
+                    }
+                ]
+            }
+        },
+        "\/dashboard\/budget": {
+            "data": {
+                "planned_pkr": "100000.00",
+                "missing_plans": 0,
+                "actual_pkr": "15000.00",
+                "estimated_pkr": "0.00"
+            }
+        },
+        "\/dashboard\/stock": {
+            "data": {
+                "harvested_kg": "6000.000",
+                "remaining_kg": "5330.000",
+                "remaining_maund": "133.25",
+                "loss_kg": "200.000",
+                "sold_kg": "470.000",
+                "reserved_kg": "0.000"
+            }
+        },
+        "\/dashboard\/offers": {
+            "data": {
+                "statuses": {
+                    "proposed": 3,
+                    "completed": 1
+                }
+            }
+        },
+        "\/dashboard\/activities": {
+            "data": {
+                "due": 0,
+                "overdue": 0
+            }
+        },
+        "\/dashboard\/notifications": {
+            "data": {
+                "unread": 2
+            }
+        },
+        "\/dashboard\/enquiries": {
+            "data": {
+                "incoming": 0
+            }
+        }
+    },
+    "provider": {
+        "\/dashboard\/listings": {
+            "data": {
+                "statuses": []
+            }
+        },
+        "\/dashboard\/discovery": {
+            "data": {
+                "eligible": 1
+            }
+        },
+        "\/dashboard\/offers": {
+            "data": {
+                "statuses": {
+                    "completed": 1
+                }
+            }
+        },
+        "\/dashboard\/notifications": {
+            "data": {
+                "unread": 2
+            }
+        }
+    }
+}

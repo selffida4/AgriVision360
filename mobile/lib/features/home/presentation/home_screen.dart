@@ -6,6 +6,8 @@ import '../../../app/session_controller.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/models/account.dart';
 import 'dashboard_view_model.dart';
+import '../../../core/network/api_client.dart';
+import '../../auth/presentation/form_elements.dart';
 import '../../marketplace/presentation/offer_screens.dart' show offerLabel;
 import '../../expenses/presentation/expense_screen.dart' show money;
 
@@ -194,6 +196,49 @@ class _HomeState extends State<HomeScreen> {
                           ],
                         ),
                 ),
+              ),
+            if (account.role == AccountRole.farmer)
+              Wrap(
+                children: [
+                  for (final a in [
+                    ('crop', l.addCropCycle),
+                    ('expenses', l.expCreate),
+                    ('harvests', l.recordHarvest),
+                  ])
+                    TextButton.icon(
+                      icon: const Icon(Icons.add),
+                      label: Text(a.$2),
+                      onPressed: () async {
+                        try {
+                          final targets = await vm.targets(a.$1);
+                          if (!context.mounted) return;
+                          final path = await showDialog<String>(
+                            context: context,
+                            builder: (c) => SimpleDialog(
+                              title: Text(a.$2),
+                              children: [
+                                if (targets.isEmpty)
+                                  SimpleDialogOption(
+                                    onPressed: () => Navigator.pop(c, '/farm'),
+                                    child: Text(l.myFarm),
+                                  ),
+                                for (final t in targets)
+                                  SimpleDialogOption(
+                                    onPressed: () => Navigator.pop(c, t.path),
+                                    child: Text(t.label),
+                                  ),
+                              ],
+                            ),
+                          );
+                          if (context.mounted && path != null) await open(path);
+                        } on ApiFailure catch (e) {
+                          if (context.mounted) {
+                            showStatus(context, requestError(l, e));
+                          }
+                        }
+                      },
+                    ),
+                ],
               ),
             if (account.role == AccountRole.farmer)
               OutlinedButton.icon(

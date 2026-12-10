@@ -1,4 +1,6 @@
 {
+  "addCropCycle": "Add crop cycle",
+  "costBreakdown": "Estimated cost breakdown",
   "missingPlans": "Cycles without a recorded budget",
   "dashboardEmpty": "No records yet",
   "removeRow": "Remove allocation row",

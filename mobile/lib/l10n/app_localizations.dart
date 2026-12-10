@@ -95,6 +95,18 @@ abstract class AppLocalizations {
     Locale('ur'),
   ];
 
+  /// No description provided for @addCropCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add crop cycle'**
+  String get addCropCycle;
+
+  /// No description provided for @costBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated cost breakdown'**
+  String get costBreakdown;
+
   /// No description provided for @missingPlans.
   ///
   /// In en, this message translates to:
