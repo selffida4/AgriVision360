@@ -45,12 +45,13 @@ class RecoveryController
         $data = $request->validate(['identifier' => 'required|string|max:254', 'password' => 'required|string|max:72']);
         $admin = $this->auth->authenticate($data['identifier'], $data['password'], false);
         if ($admin === null) {
-            throw ValidationException::withMessages(['identifier' => 'Invalid credentials.']);
+            throw ValidationException::withMessages(['identifier' => __('Invalid credentials.')]);
         }
         Auth::login($admin);
         $request->session()->regenerate();
+        $request->session()->put('password_hash_web', Auth::guard('web')->hashPasswordForCookie($admin->getAuthPassword()));
 
-        return redirect()->route('admin.recovery');
+        return redirect()->route($admin->must_change_password ? 'admin.password' : 'admin.overview');
     }
 
     public function adminLogout(Request $request)

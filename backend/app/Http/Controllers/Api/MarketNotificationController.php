@@ -12,7 +12,10 @@ class MarketNotificationController
     {
         $offers->expire();
 
-        return DB::table('market_notifications')->where('recipient_id', $request->user()->id)->orderByDesc('id')->paginate(25);
+        return DB::table('market_notifications as n')
+            ->leftJoin('portal_events as e',fn ($join)=>$join->on('e.id','=','n.target_id')->where('n.target_type','moderation'))
+            ->where('n.recipient_id',$request->user()->id)->orderByDesc('n.id')
+            ->paginate(25,['n.*','e.action as moderation_action']);
     }
 
     public function read(Request $request, int $id)

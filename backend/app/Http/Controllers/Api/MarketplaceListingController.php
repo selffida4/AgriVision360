@@ -24,7 +24,8 @@ class MarketplaceListingController
 
     public function options()
     {
-        return response()->json(['data' => ['billing_units' => Listing::BILLING, 'report_reasons' => MarketReportIntake::REASONS]]);
+        $categories = DB::table('listing_categories')->where('active',true)->orderBy('id')->get(['id','family','legacy_key','name_en','name_ur']);
+        return response()->json(['data' => ['billing_units' => Listing::BILLING, 'report_reasons' => MarketReportIntake::REASONS,'categories'=>$categories]]);
     }
 
     public function index(Request $request)
@@ -32,6 +33,7 @@ class MarketplaceListingController
         $query = $request->boolean('mine') ? Listing::where('user_id', $request->user()->id) : Listing::discoverable($request->user());
         $filters = $request->validate([
             'q' => ['nullable', 'string', 'max:255'], 'category' => ['nullable', 'string', 'max:32'],
+            'listing_category_id' => ['nullable','integer','min:1'],
             'crop' => ['nullable', 'string', 'max:255'], 'location' => ['nullable', 'string', 'max:255'],
             'availability' => ['nullable', 'string', 'max:255'],
         ]);
@@ -43,6 +45,7 @@ class MarketplaceListingController
         if (isset($filters['crop'])) {
             $query->where('category', 'crop');
         }
+        if (isset($filters['listing_category_id'])) { $query->where('listing_category_id',$filters['listing_category_id']); }
         if (isset($filters['category'])) {
             $query->where('category', $filters['category']);
         }
@@ -104,7 +107,7 @@ class MarketplaceListingController
             }
 
             return array_merge($this->projection($row, $saved->has($row->id)), [
-                'status' => $status, 'remaining_kg' => $balance['remaining_kg'] ?? null,
+                'status' => $row->moderation_state ?? $status, 'remaining_kg' => $balance['remaining_kg'] ?? null,
                 'harvest_id' => $row->user_id === $request->user()->id ? $row->harvest_id : null,
                 'stale_price' => $row->category === 'crop' && $row->price_pkr !== null && $row->price_updated_at?->addDays(14)->lte(now()),
                 'image_ids' => $images->get($row->id, collect())->pluck('id'),
@@ -114,7 +117,7 @@ class MarketplaceListingController
 
     private function projection(Listing $row, bool $saved): array
     {
-        return $row->only(['id', 'user_id', 'category', 'title', 'location', 'description', 'availability', 'status',
+        return $row->only(['id', 'user_id', 'category', 'listing_category_id', 'title', 'location', 'description', 'availability', 'status',
             'advertised_quantity', 'quantity_unit', 'price_pkr', 'billing_unit', 'price_updated_at', 'expires_at'])
             + ['favourite' => $saved];
     }
@@ -143,7 +146,9 @@ class MarketplaceListingController
             $row = $id === null ? new Listing : Listing::where('user_id', $request->user()->id)->lockForUpdate()->findOrFail($id);
             abort_if($row->exists && (! in_array($row->status, ['draft', 'active', 'paused'], true) || $row->expires_at?->isPast()), 409);
             $row->user_id = $request->user()->id;
-            $row->fill($request->safe()->except('publish'));
+            $row->listing_category_id = \App\Services\ListingCategories::choose($row,$request->validated('category'),$request->validated('listing_category_id'));
+            abort_if($request->boolean('publish') && $row->moderation_state,409);
+            $row->fill($request->safe()->except(['publish','listing_category_id']));
             if ($row->isDirty(['price_pkr', 'billing_unit'])) {
                 $row->price_updated_at = now();
             }

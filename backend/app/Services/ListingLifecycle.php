@@ -16,7 +16,7 @@ class ListingLifecycle
         $listing = Listing::where('user_id', $owner->id)->findOrFail($id);
         $transition = function (?Harvest $batch = null) use ($owner, $id, $action) {
             $row = Listing::where('user_id', $owner->id)->lockForUpdate()->findOrFail($id);
-            abort_if($row->expires_at?->lte(now()), 409);
+            abort_if($row->expires_at?->lte(now()) || ($action === 'resume' && $row->moderation_state !== null), 409);
             $newStatus = match ($action) {
                 'pause' => in_array($row->status, ['active', 'partially_available', 'unavailable'], true) ? 'paused' : null,
                 'resume' => $row->status === 'paused' ? 'active' : null,
@@ -24,6 +24,7 @@ class ListingLifecycle
                 default => null,
             };
             abort_unless($newStatus !== null, 409);
+            if ($action === 'resume') { ListingCategories::choose($row,$row->category,$row->listing_category_id); }
             if ($batch && $action === 'resume') {
                 abort_if(BigDecimal::of(app(HarvestStock::class)->batch($batch)['remaining_kg'])->isZero(), 409);
                 abort_if(Listing::where('harvest_id', $batch->id)->where('id', '!=', $row->id)->whereIn('status', ['active', 'partially_available', 'unavailable'])

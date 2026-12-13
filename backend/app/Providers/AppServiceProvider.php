@@ -13,6 +13,10 @@ class AppServiceProvider extends ServiceProvider
     {
         RateLimiter::for('sign-in', fn (Request $request) => Limit::perMinute(8)->by($request->ip()));
         RateLimiter::for('registration', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
+        RateLimiter::for('admin-actions', fn (Request $request) => [
+            Limit::perMinute(15)->by('actor:'.$request->user()?->id),
+            Limit::perMinute(5)->by('target:'.$request->route('id').':'.$request->route('action')),
+        ]);
         RateLimiter::for('recovery', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
     }
 }

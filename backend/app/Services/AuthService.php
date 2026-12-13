@@ -153,6 +153,9 @@ class AuthService
                 throw ValidationException::withMessages(['password' => 'Choose a different password.']);
             }
             $this->setPassword($account, $replacement);
+            if ($account->role === User::ADMIN) {
+                $this->audit($account, $account, 'admin_password_changed', 'Own password changed.');
+            }
         });
     }
 

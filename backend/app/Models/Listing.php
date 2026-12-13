@@ -22,6 +22,7 @@ class Listing extends Model
     public function scopeDiscoverable(Builder $query, User $viewer): Builder
     {
         return $query->whereIn('category', $viewer->role === User::PROVIDER ? [...array_keys(self::BILLING), 'crop'] : array_keys(self::BILLING))
+            ->whereNull('moderation_state')
             ->whereIn('status', ['active', 'partially_available'])
             ->where('expires_at', '>', now())
             ->where(fn ($q) => $q->where('category', '!=', 'crop')->orWhereIn('harvest_id',

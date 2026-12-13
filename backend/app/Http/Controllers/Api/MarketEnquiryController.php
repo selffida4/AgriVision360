@@ -50,7 +50,7 @@ class MarketEnquiryController
         $hash = hash('sha256', json_encode($values, JSON_THROW_ON_ERROR));
 
         return DB::transaction(function () use ($actor, $id, $input, $values, $hash, $stock, $planning) {
-            User::whereKey($actor->id)->lockForUpdate()->firstOrFail();
+            User::whereKey($actor->id)->where('account_status','active')->lockForUpdate()->firstOrFail();
             $prior = DB::table('market_enquiries')->where('sender_id', $actor->id)->where('submission_key', $input['submission_key'])->lockForUpdate()->first();
             if ($prior) {
                 abort_unless(hash_equals($prior->submission_hash, $hash), 409);

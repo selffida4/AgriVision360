@@ -93,6 +93,7 @@ class MarketOffers
             } else {
                 abort_unless($actor->role === User::PROVIDER && $l->user_id !== $actor->id, 403);
             }
+            abort_unless(User::whereKey($actor->id)->where('account_status','active')->lockForUpdate()->first(),403);
             ksort($v);
             $hash = hash('sha256', json_encode([$actor->id, $v], JSON_THROW_ON_ERROR));
             $existing = DB::table('crop_offers')->where('listing_id', $l->id)->where('submission_key', $v['submission_key'])->lockForUpdate()->first();
@@ -102,6 +103,7 @@ class MarketOffers
                 return [$existing->id, false];
             }
             abort_unless(in_array($l->status, ['active', 'partially_available'], true) && $l->expires_at?->isFuture() && ($manual || Listing::discoverable($actor)->whereKey($l->id)->exists()), 409);
+            abort_if($l->moderation_state !== null, 409);
             abort_unless($this->editableBatch($batch), 409);
             abort_if($this->stock->batch($batch)['remaining_kg'] === '0.000', 409);
             $at = now();
@@ -124,6 +126,7 @@ class MarketOffers
         abort_unless($listing, 404);
         $this->write($listing, function ($batch, $l) use ($actor, $id, $action) {
             $offer = DB::table('crop_offers')->where('id', $id)->lockForUpdate()->firstOrFail();
+            abort_unless(User::whereKey($actor->id)->where('account_status','active')->lockForUpdate()->first(),403);
             $owner = $l->user_id === $actor->id;
             $provider = $offer->provider_id === $actor->id;
             abort_unless($owner || $provider, 404);
@@ -140,6 +143,8 @@ class MarketOffers
             } else {
                 abort_unless($offer->status === 'proposed' && $offer->expires_at > now()->format('Y-m-d H:i:s'), 409);
                 if ($action === 'accept') {
+                    abort_if($l->moderation_state !== null, 409);
+                    abort_unless(User::whereIntegerInRaw('id',[$l->user_id,$offer->provider_id])->where('account_status','active')->orderBy('id')->lockForUpdate()->get(['id'])->count()===2,409);
                     abort_unless(in_array($l->status, ['active', 'partially_available'], true) && $l->expires_at?->isFuture() && $this->editableBatch($batch) && User::whereKey($offer->provider_id)->where('account_status', 'active')->exists(), 409);
                     abort_if(BigDecimal::of($this->stock->batch($batch)['remaining_kg'])->isLessThan($offer->quantity_kg), 409);
                 }
@@ -161,7 +166,7 @@ class MarketOffers
         return DB::table('crop_offers as o')->join('listings as l', 'l.id', '=', 'o.listing_id')
             ->where(fn ($q) => $q->where('l.user_id', $actor->id)->orWhere('o.provider_id', $actor->id))
             ->select(['o.id', 'o.listing_id', 'o.provider_id', 'o.source', 'o.status', 'o.quantity', 'o.unit', 'o.quantity_kg', 'o.price_pkr', 'o.price_basis', 'o.estimated_costs',
-                'o.buyer_name', 'o.buyer_contact', 'o.expires_at', 'o.ended_reason', 'o.created_at', 'l.user_id as owner_id', 'l.title', 'l.status as listing_status', 'l.harvest_id', 'l.expires_at as listing_expires']);
+                'o.buyer_name', 'o.buyer_contact', 'o.expires_at', 'o.ended_reason', 'o.created_at', 'l.user_id as owner_id', 'l.title', 'l.status as listing_status', 'l.moderation_state', 'l.harvest_id', 'l.expires_at as listing_expires']);
     }
 
     public function project(object $row, User $actor): array
@@ -178,6 +183,7 @@ class MarketOffers
             $data['sale_cycle_id'] = $batch->crop_cycle_id;
         }
         $data['can_accept'] = $owner && $eligible && in_array($row->listing_status, ['active', 'partially_available'], true)
+            && $row->moderation_state === null
             && $row->listing_expires > now()->format('Y-m-d H:i:s') && $stock && $this->editableBatch($batch)
             && User::whereKey($row->provider_id)->where('account_status', 'active')->exists()
             && BigDecimal::of($stock['remaining_kg'])->isGreaterThanOrEqualTo($row->quantity_kg);

@@ -27,6 +27,7 @@ class ProviderListingRequest extends FormRequest
             'location' => ['required', 'string', 'max:255'],
             'availability' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
+            'listing_category_id' => ['sometimes','integer','min:1'],
             'publish' => ['sometimes', 'boolean'],
         ];
     }

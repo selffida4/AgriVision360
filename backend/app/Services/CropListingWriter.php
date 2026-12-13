@@ -30,6 +30,8 @@ class CropListingWriter
             $row = $listingId === null ? new Listing : Listing::where('user_id', $owner->id)->where('harvest_id', $batch->id)->lockForUpdate()->findOrFail($listingId);
             abort_if($row->exists && (! in_array($row->status, ['draft', 'active', 'paused'], true) || $row->expires_at?->isPast()), 409);
             $publish = ($input['publish'] ?? false) && (! $row->exists || $row->status === 'draft');
+            $row->listing_category_id = ListingCategories::choose($row,'crop',$input['listing_category_id']??null);
+            abort_if($publish && $row->moderation_state,409);
             $kg = $this->planning->kilograms($input['advertised_quantity'], $input['quantity_unit'], 'advertised_quantity');
             $quantityChanged = $row->exists && ($row->quantity_unit !== $input['quantity_unit']
                 || ! BigDecimal::of($row->advertised_quantity)->isEqualTo($input['advertised_quantity']));

@@ -38,21 +38,34 @@ Artisan::command('agrivision:create-admin', function (): int {
     }
 
     return Cache::lock('first-admin-provisioning', 30)->block(5, function () use ($input): int {
-        if (User::where('role', User::ADMIN)->exists()) {
-            $this->error('An administrator already exists.');
-
-            return 1;
-        }
-        DB::transaction(function () use ($input): void {
+        $initial = ! User::where('role', User::ADMIN)->exists();
+        DB::transaction(function () use ($input, $initial): void {
             $admin = User::create([
                 'name' => $input['name'], 'phone' => $input['phone'], 'email' => $input['email'],
                 'password' => Hash::make($input['password']), 'role' => User::ADMIN,
                 'must_change_password' => true,
             ]);
-            app(AuthService::class)->audit($admin, $admin, 'first_admin_provisioned', 'Provisioned from the protected deployment command.');
+            app(AuthService::class)->audit($admin, $admin, $initial ? 'first_admin_provisioned' : 'admin_provisioned', 'Provisioned from the protected deployment command.');
         });
-        $this->info('First administrator created. Change the initial password at first sign-in.');
+        $this->info('Administrator created. Initial password rotation is required.');
 
         return 0;
     });
-})->purpose('Provision the first administrator with interactive credentials');
+})->purpose('Provision an administrator with interactive credentials');
+
+Artisan::command('agrivision:recover-admin', function (): int {
+    $phone = Identity::phone((string) $this->ask('Registered administrator phone'));
+    $values = ['password'=>$this->secret('Temporary password'), 'password_confirmation'=>$this->secret('Confirm temporary password'),
+        'reason'=>trim((string) $this->ask('Deployment recovery reason'))];
+    $check = Validator::make($values, ['password'=>AccountRequest::passwordRules(), 'reason'=>'required|string|max:255']);
+    if ($check->fails()) { $this->error('Invalid password, confirmation or reason.'); return 1; }
+    return DB::transaction(function () use ($phone,$values) {
+        $account = User::where('role',User::ADMIN)->where('account_status','active')->where('phone',$phone)->lockForUpdate()->first();
+        if (!$account) { $this->error('Eligible administrator not found.'); return 1; }
+        $account->update(['password'=>Hash::make($values['password']), 'must_change_password'=>true]);
+        $account->tokens()->delete();
+        app(AuthService::class)->audit($account,$account,'deployment_admin_recovery',$values['reason']);
+        $this->info('Credential replaced by deployment operator. Rotation required.');
+        return 0;
+    });
+})->purpose('Recover an administrator through the controlled deployment console');

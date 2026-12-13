@@ -23,6 +23,7 @@ class CropListingRequest extends FormRequest
             'quantity_unit' => ['required', Rule::in(['kg', 'maund'])],
             'price_pkr' => ['nullable', 'string', 'regex:/^\d{1,18}(?:\.\d{1,2})?$/D'],
             'billing_unit' => ['required_with:price_pkr', 'nullable', Rule::in(['per_kg', 'per_maund'])],
+            'listing_category_id' => ['sometimes','integer','min:1'],
             'publish' => ['sometimes', 'boolean'],
         ];
     }
