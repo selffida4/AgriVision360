@@ -1,0 +1,1836 @@
+[
+  {
+    "id": "S01",
+    "path": "mockups/desktop/S01_admin-login.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S01d",
+    "path": "mockups/states/S01d_login-throttled.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S01f",
+    "path": "mockups/desktop/S01f_own-password-change.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S01c",
+    "path": "mockups/states/S01c_login-rejection.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S01b",
+    "path": "mockups/desktop/S01b_initial-own-password-change.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S01e",
+    "path": "mockups/states/S01e_login-connection-error.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S02",
+    "path": "mockups/desktop/S02_overview-dashboard.png",
+    "qa": {
+      "width": 1440,
+      "height": 1166,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 1146,
+          "client": 1146
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S03",
+    "path": "mockups/desktop/S03_users-directory.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 1146,
+          "client": 1146
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S03a",
+    "path": "mockups/desktop/S03a_active-account-detail.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 684,
+          "client": 684
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S03b",
+    "path": "mockups/desktop/S03b_suspended-account-detail.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 684,
+          "client": 684
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S03c",
+    "path": "mockups/dialogs/S03c_suspend-account.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 504,
+          "client": 504
+        }
+      ],
+      "tables": [
+        {
+          "scroll": 684,
+          "client": 684
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S04",
+    "path": "mockups/desktop/S04_pending-moderation-queue.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 1146,
+          "client": 1146
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S03d",
+    "path": "mockups/dialogs/S03d_reinstate-account.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 504,
+          "client": 504
+        }
+      ],
+      "tables": [
+        {
+          "scroll": 684,
+          "client": 684
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S03e",
+    "path": "mockups/dialogs/S03e_assisted-recovery-verification.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 633,
+          "client": 633
+        }
+      ],
+      "tables": [
+        {
+          "scroll": 684,
+          "client": 684
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S03f",
+    "path": "mockups/dialogs/S03f_recovery-one-time-result.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 549,
+          "client": 549
+        }
+      ],
+      "tables": [
+        {
+          "scroll": 684,
+          "client": 684
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S04a",
+    "path": "mockups/desktop/S04a_resolved-reports.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 1146,
+          "client": 1146
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S04c",
+    "path": "mockups/desktop/S04c_all-reports.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 1146,
+          "client": 1146
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S04b",
+    "path": "mockups/desktop/S04b_previously-moderated-listings.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 1146,
+          "client": 1146
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S05a",
+    "path": "mockups/desktop/S05a_offer-report-review.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S05",
+    "path": "mockups/desktop/S05_listing-report-review.png",
+    "qa": {
+      "width": 1440,
+      "height": 1016,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S05b",
+    "path": "mockups/desktop/S05b_user-report-review.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S05c",
+    "path": "mockups/dialogs/S05c_dismiss-report-decision.png",
+    "qa": {
+      "width": 1440,
+      "height": 1016,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 446,
+          "client": 446
+        }
+      ],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S05d",
+    "path": "mockups/dialogs/S05d_hide-listing-decision.png",
+    "qa": {
+      "width": 1440,
+      "height": 1016,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 446,
+          "client": 446
+        }
+      ],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S05e",
+    "path": "mockups/dialogs/S05e_remove-listing-decision.png",
+    "qa": {
+      "width": 1440,
+      "height": 1016,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 502,
+          "client": 502
+        }
+      ],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S05f",
+    "path": "mockups/dialogs/S05f_reinstate-listing-decision.png",
+    "qa": {
+      "width": 1440,
+      "height": 1053,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 446,
+          "client": 446
+        }
+      ],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S05h",
+    "path": "mockups/dialogs/S05h_suspend-account-decision.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 446,
+          "client": 446
+        }
+      ],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S05i",
+    "path": "mockups/dialogs/S05i_reinstate-account-decision.png",
+    "qa": {
+      "width": 1440,
+      "height": 1053,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 446,
+          "client": 446
+        }
+      ],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S05g",
+    "path": "mockups/desktop/S05g_resolved-report-follow-up.png",
+    "qa": {
+      "width": 1440,
+      "height": 1053,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S05j",
+    "path": "mockups/states/S05j_unavailable-report-target.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S05k",
+    "path": "mockups/desktop/S05k_moderated-listing-without-report.png",
+    "qa": {
+      "width": 1440,
+      "height": 1053,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S06",
+    "path": "mockups/desktop/S06_knowledge-directory.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 1146,
+          "client": 1146
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S07a",
+    "path": "mockups/desktop/S07a_edit-article-draft.png",
+    "qa": {
+      "width": 1440,
+      "height": 1055,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S07",
+    "path": "mockups/desktop/S07_create-article.png",
+    "qa": {
+      "width": 1440,
+      "height": 1055,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S07b",
+    "path": "mockups/desktop/S07b_protected-preview.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S07c",
+    "path": "mockups/dialogs/S07c_review-and-publish.png",
+    "qa": {
+      "width": 1440,
+      "height": 1055,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 596,
+          "client": 596
+        }
+      ],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S07d",
+    "path": "mockups/dialogs/S07d_unpublish-article.png",
+    "qa": {
+      "width": 1440,
+      "height": 1055,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 499,
+          "client": 499
+        }
+      ],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S07f",
+    "path": "mockups/dialogs/S07f_published-edit-warning.png",
+    "qa": {
+      "width": 1440,
+      "height": 1055,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 354,
+          "client": 354
+        }
+      ],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S07g",
+    "path": "mockups/dialogs/S07g_review-only.png",
+    "qa": {
+      "width": 1440,
+      "height": 1055,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 518,
+          "client": 518
+        }
+      ],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S07e",
+    "path": "mockups/dialogs/S07e_remove-article.png",
+    "qa": {
+      "width": 1440,
+      "height": 1055,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 499,
+          "client": 499
+        }
+      ],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S07h",
+    "path": "mockups/dialogs/S07h_publish-reviewed-version.png",
+    "qa": {
+      "width": 1440,
+      "height": 1055,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 398,
+          "client": 398
+        }
+      ],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S07i",
+    "path": "mockups/desktop/S07i_published-article-editor.png",
+    "qa": {
+      "width": 1440,
+      "height": 1055,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S07j",
+    "path": "mockups/desktop/S07j_reviewed-unpublished-editor.png",
+    "qa": {
+      "width": 1440,
+      "height": 1055,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S08",
+    "path": "mockups/desktop/S08_settings-categories-and-fixed-rules.png",
+    "qa": {
+      "width": 1440,
+      "height": 1398,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 1146,
+          "client": 1146
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S08a",
+    "path": "mockups/dialogs/S08a_create-category.png",
+    "qa": {
+      "width": 1440,
+      "height": 1398,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 544,
+          "client": 544
+        }
+      ],
+      "tables": [
+        {
+          "scroll": 1146,
+          "client": 1146
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S08b",
+    "path": "mockups/dialogs/S08b_edit-category.png",
+    "qa": {
+      "width": 1440,
+      "height": 1398,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 626,
+          "client": 626
+        }
+      ],
+      "tables": [
+        {
+          "scroll": 1146,
+          "client": 1146
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S08d",
+    "path": "mockups/dialogs/S08d_activate-category.png",
+    "qa": {
+      "width": 1440,
+      "height": 1398,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 560,
+          "client": 560
+        }
+      ],
+      "tables": [
+        {
+          "scroll": 1146,
+          "client": 1146
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S08e",
+    "path": "mockups/states/S08e_category-deactivation-blocked.png",
+    "qa": {
+      "width": 1440,
+      "height": 1471,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 380,
+          "client": 380
+        }
+      ],
+      "tables": [
+        {
+          "scroll": 1146,
+          "client": 1146
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S08c",
+    "path": "mockups/dialogs/S08c_deactivate-category.png",
+    "qa": {
+      "width": 1440,
+      "height": 1398,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 560,
+          "client": 560
+        }
+      ],
+      "tables": [
+        {
+          "scroll": 1146,
+          "client": 1146
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S09",
+    "path": "mockups/desktop/S09_activity-log.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 1146,
+          "client": 1146
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S09a",
+    "path": "mockups/desktop/S09a_audit-event-detail.png",
+    "qa": {
+      "width": 1440,
+      "height": 1063,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 684,
+          "client": 684
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S08f",
+    "path": "mockups/dialogs/S08f_approved-setting-form-conditional.png",
+    "qa": {
+      "width": 1440,
+      "height": 1398,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 677,
+          "client": 677
+        }
+      ],
+      "tables": [
+        {
+          "scroll": 1146,
+          "client": 1146
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "G01",
+    "path": "mockups/states/G01_shared-loading-state.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "G02",
+    "path": "mockups/states/G02_shared-empty-state.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "G03",
+    "path": "mockups/states/G03_shared-error-state.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "G06",
+    "path": "mockups/states/G06_denied-access.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "G04",
+    "path": "mockups/states/G04_field-validation-state.png",
+    "qa": {
+      "width": 1440,
+      "height": 1103,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "G07",
+    "path": "mockups/states/G07_expired-session.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "G05",
+    "path": "mockups/states/G05_stale-decision-conflict.png",
+    "qa": {
+      "width": 1440,
+      "height": 1016,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 263,
+          "client": 263
+        }
+      ],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "G08",
+    "path": "mockups/states/G08_confirmed-success.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "G09",
+    "path": "mockups/dialogs/G09_unsaved-changes-dialog.png",
+    "qa": {
+      "width": 1440,
+      "height": 1055,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 246,
+          "client": 246
+        }
+      ],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "G10",
+    "path": "mockups/states/G10_assisted-recovery-not-eligible.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 263,
+          "client": 263
+        }
+      ],
+      "tables": [
+        {
+          "scroll": 684,
+          "client": 684
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "G11",
+    "path": "mockups/states/G11_recovery-outcome-unconfirmed.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 263,
+          "client": 263
+        }
+      ],
+      "tables": [
+        {
+          "scroll": 684,
+          "client": 684
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S05l",
+    "path": "mockups/dialogs/S05l_protected-evidence-preview.png",
+    "qa": {
+      "width": 1440,
+      "height": 1032,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 462,
+          "client": 462
+        }
+      ],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S07k",
+    "path": "mockups/desktop/S07k_retired-article-detail.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S05m",
+    "path": "mockups/desktop/S05m_decision-action-selector.png",
+    "qa": {
+      "width": 1440,
+      "height": 1016,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S05n",
+    "path": "mockups/dialogs/S05n_removal-ready-to-confirm.png",
+    "qa": {
+      "width": 1440,
+      "height": 1016,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 502,
+          "client": 502
+        }
+      ],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S08g",
+    "path": "mockups/dialogs/S08g_inactive-category-edit.png",
+    "qa": {
+      "width": 1440,
+      "height": 1398,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 626,
+          "client": 626
+        }
+      ],
+      "tables": [
+        {
+          "scroll": 1146,
+          "client": 1146
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "G12",
+    "path": "mockups/states/G12_mutation-in-progress.png",
+    "qa": {
+      "width": 1440,
+      "height": 1016,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 246,
+          "client": 246
+        }
+      ],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "G13",
+    "path": "mockups/states/G13_sign-out-failure.png",
+    "qa": {
+      "width": 1440,
+      "height": 1227,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 1146,
+          "client": 1146
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S01g",
+    "path": "mockups/states/S01g_required-login-fields.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S09b",
+    "path": "mockups/desktop/S09b_authorized-financial-correction-audit.png",
+    "qa": {
+      "width": 1440,
+      "height": 1063,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 684,
+          "client": 684
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S01-mobile",
+    "path": "mockups/responsive/S01-mobile_admin-login.png",
+    "qa": {
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S03-mobile",
+    "path": "mockups/responsive/S03-mobile_users-directory.png",
+    "qa": {
+      "width": 390,
+      "height": 1375,
+      "viewport": 390,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 360,
+          "client": 360
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S05-mobile",
+    "path": "mockups/responsive/S05-mobile_listing-report-review.png",
+    "qa": {
+      "width": 390,
+      "height": 1420,
+      "viewport": 390,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S04-mobile",
+    "path": "mockups/responsive/S04-mobile_pending-moderation-queue.png",
+    "qa": {
+      "width": 390,
+      "height": 1479,
+      "viewport": 390,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 360,
+          "client": 360
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S02-mobile",
+    "path": "mockups/responsive/S02-mobile_overview-dashboard.png",
+    "qa": {
+      "width": 390,
+      "height": 1878,
+      "viewport": 390,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 360,
+          "client": 360
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S06-mobile",
+    "path": "mockups/responsive/S06-mobile_knowledge-directory.png",
+    "qa": {
+      "width": 390,
+      "height": 1388,
+      "viewport": 390,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 360,
+          "client": 360
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S09-mobile",
+    "path": "mockups/responsive/S09-mobile_activity-log.png",
+    "qa": {
+      "width": 390,
+      "height": 1686,
+      "viewport": 390,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 360,
+          "client": 360
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S08-mobile",
+    "path": "mockups/responsive/S08-mobile_settings-categories-and-fixed-rules.png",
+    "qa": {
+      "width": 390,
+      "height": 2294,
+      "viewport": 390,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 360,
+          "client": 360
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S03a-mobile",
+    "path": "mockups/responsive/S03a-mobile_active-account-detail.png",
+    "qa": {
+      "width": 390,
+      "height": 1994,
+      "viewport": 390,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 360,
+          "client": 360
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S07-mobile",
+    "path": "mockups/responsive/S07-mobile_create-article.png",
+    "qa": {
+      "width": 390,
+      "height": 1703,
+      "viewport": 390,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S03e-mobile",
+    "path": "mockups/responsive/S03e-mobile_assisted-recovery-verification.png",
+    "qa": {
+      "width": 390,
+      "height": 1994,
+      "viewport": 390,
+      "modals": [
+        {
+          "scroll": 640,
+          "client": 640
+        }
+      ],
+      "tables": [
+        {
+          "scroll": 360,
+          "client": 360
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S02-mobile-menu",
+    "path": "mockups/responsive/S02-mobile-menu_overview-dashboard-menu.png",
+    "qa": {
+      "width": 390,
+      "height": 2239,
+      "viewport": 390,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 360,
+          "client": 360
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S05e-mobile",
+    "path": "mockups/responsive/S05e-mobile_remove-listing-decision.png",
+    "qa": {
+      "width": 390,
+      "height": 1420,
+      "viewport": 390,
+      "modals": [
+        {
+          "scroll": 535,
+          "client": 535
+        }
+      ],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S09a-mobile",
+    "path": "mockups/responsive/S09a-mobile_audit-event-detail.png",
+    "qa": {
+      "width": 390,
+      "height": 2191,
+      "viewport": 390,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 360,
+          "client": 360
+        }
+      ],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S01-ur",
+    "path": "mockups/rtl/S01-ur_admin-login.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "rtl"
+    },
+    "errors": []
+  },
+  {
+    "id": "S07c-mobile",
+    "path": "mockups/responsive/S07c-mobile_review-and-publish.png",
+    "qa": {
+      "width": 390,
+      "height": 1773,
+      "viewport": 390,
+      "modals": [
+        {
+          "scroll": 580,
+          "client": 580
+        }
+      ],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "ltr"
+    },
+    "errors": []
+  },
+  {
+    "id": "S04-ur",
+    "path": "mockups/rtl/S04-ur_pending-moderation-queue.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 1146,
+          "client": 1146
+        }
+      ],
+      "missingImages": 0,
+      "dir": "rtl"
+    },
+    "errors": []
+  },
+  {
+    "id": "S03-ur",
+    "path": "mockups/rtl/S03-ur_users-directory.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 1146,
+          "client": 1146
+        }
+      ],
+      "missingImages": 0,
+      "dir": "rtl"
+    },
+    "errors": []
+  },
+  {
+    "id": "S06-ur",
+    "path": "mockups/rtl/S06-ur_knowledge-directory.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 1146,
+          "client": 1146
+        }
+      ],
+      "missingImages": 0,
+      "dir": "rtl"
+    },
+    "errors": []
+  },
+  {
+    "id": "S02-ur",
+    "path": "mockups/rtl/S02-ur_overview-dashboard.png",
+    "qa": {
+      "width": 1440,
+      "height": 1213,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 1146,
+          "client": 1146
+        }
+      ],
+      "missingImages": 0,
+      "dir": "rtl"
+    },
+    "errors": []
+  },
+  {
+    "id": "S05-ur",
+    "path": "mockups/rtl/S05-ur_listing-report-review.png",
+    "qa": {
+      "width": 1440,
+      "height": 1105,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "rtl"
+    },
+    "errors": []
+  },
+  {
+    "id": "S07-ur",
+    "path": "mockups/rtl/S07-ur_create-article.png",
+    "qa": {
+      "width": 1440,
+      "height": 1109,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "rtl"
+    },
+    "errors": []
+  },
+  {
+    "id": "S03a-ur",
+    "path": "mockups/rtl/S03a-ur_active-account-detail.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 684,
+          "client": 684
+        }
+      ],
+      "missingImages": 0,
+      "dir": "rtl"
+    },
+    "errors": []
+  },
+  {
+    "id": "S09-ur",
+    "path": "mockups/rtl/S09-ur_activity-log.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 1146,
+          "client": 1146
+        }
+      ],
+      "missingImages": 0,
+      "dir": "rtl"
+    },
+    "errors": []
+  },
+  {
+    "id": "S09a-ur",
+    "path": "mockups/rtl/S09a-ur_audit-event-detail.png",
+    "qa": {
+      "width": 1440,
+      "height": 1073,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 684,
+          "client": 684
+        }
+      ],
+      "missingImages": 0,
+      "dir": "rtl"
+    },
+    "errors": []
+  },
+  {
+    "id": "S08-ur",
+    "path": "mockups/rtl/S08-ur_settings-categories-and-fixed-rules.png",
+    "qa": {
+      "width": 1440,
+      "height": 1454,
+      "viewport": 1440,
+      "modals": [],
+      "tables": [
+        {
+          "scroll": 1146,
+          "client": 1146
+        }
+      ],
+      "missingImages": 0,
+      "dir": "rtl"
+    },
+    "errors": []
+  },
+  {
+    "id": "S08a-ur",
+    "path": "mockups/rtl/S08a-ur_create-category.png",
+    "qa": {
+      "width": 1440,
+      "height": 1454,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 582,
+          "client": 582
+        }
+      ],
+      "tables": [
+        {
+          "scroll": 1146,
+          "client": 1146
+        }
+      ],
+      "missingImages": 0,
+      "dir": "rtl"
+    },
+    "errors": []
+  },
+  {
+    "id": "S03e-ur",
+    "path": "mockups/rtl/S03e-ur_assisted-recovery-verification.png",
+    "qa": {
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 632,
+          "client": 632
+        }
+      ],
+      "tables": [
+        {
+          "scroll": 684,
+          "client": 684
+        }
+      ],
+      "missingImages": 0,
+      "dir": "rtl"
+    },
+    "errors": []
+  },
+  {
+    "id": "S05e-ur",
+    "path": "mockups/rtl/S05e-ur_remove-listing-decision.png",
+    "qa": {
+      "width": 1440,
+      "height": 1105,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 539,
+          "client": 539
+        }
+      ],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "rtl"
+    },
+    "errors": []
+  },
+  {
+    "id": "S07c-ur",
+    "path": "mockups/rtl/S07c-ur_review-and-publish.png",
+    "qa": {
+      "width": 1440,
+      "height": 1109,
+      "viewport": 1440,
+      "modals": [
+        {
+          "scroll": 598,
+          "client": 598
+        }
+      ],
+      "tables": [],
+      "missingImages": 0,
+      "dir": "rtl"
+    },
+    "errors": []
+  }
+]
