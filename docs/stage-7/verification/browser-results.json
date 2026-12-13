@@ -1,0 +1,1082 @@
+[
+  {
+    "capture": "S01-en-1280.png",
+    "title": "Administrator sign-in · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S01g-en-1280.png",
+    "title": "Administrator sign-in · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S01c-en-1280.png",
+    "title": "Administrator sign-in · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S01e-en-1280.png",
+    "title": "Administrator sign-in · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S01-en-390.png",
+    "title": "Administrator sign-in · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S01b-en-1280.png",
+    "title": "Change password · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S02-en-1280.png",
+    "title": "Overview · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S03-en-1280.png",
+    "title": "Users · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S03a-en-1280.png",
+    "title": "Account details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S03c-en-1280.png",
+    "title": "Account details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S03e-en-1280.png",
+    "title": "Account details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S03b-en-1280.png",
+    "title": "Account details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S03d-en-1280.png",
+    "title": "Account details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "G10-en-1280.png",
+    "title": "Account details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S04-en-1280.png",
+    "title": "Moderation · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S05-en-1280.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S05c-en-1280.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S05d-en-1280.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S05e-en-1280.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S05h-en-1280.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S05l-en-1280.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S05m-en-1280.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S05n-en-1280.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S05b-en-1280.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S06-en-1280.png",
+    "title": "Knowledge · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S07-en-1280.png",
+    "title": "New article · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "G09-en-1280.png",
+    "title": "New article · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S07a-en-1280.png",
+    "title": "Article details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S07g-en-1280.png",
+    "title": "Article details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S07c-en-1280.png",
+    "title": "Article details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S07b-en-1280.png",
+    "title": "Protected preview · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S08-en-1280.png",
+    "title": "Settings · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S08a-en-1280.png",
+    "title": "Settings · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S08b-en-1280.png",
+    "title": "Settings · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S08c-en-1280.png",
+    "title": "Settings · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S08d-en-1280.png",
+    "title": "Settings · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S08g-en-1280.png",
+    "title": "Settings · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S09-en-1280.png",
+    "title": "Activity log · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S09a-en-1280.png",
+    "title": "Audit event · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S01f-en-1280.png",
+    "title": "Change password · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S04a-en-1280.png",
+    "title": "Moderation · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S04b-en-1280.png",
+    "title": "Moderation · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S04c-en-1280.png",
+    "title": "Moderation · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S05a-en-1280.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S05j-en-1280.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S05k-en-1280.png",
+    "title": "Moderated listing · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S07j-en-1280.png",
+    "title": "Article details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S07h-en-1280.png",
+    "title": "Article details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S07k-en-1280.png",
+    "title": "Article details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S09b-en-1280.png",
+    "title": "Audit event · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "G02-en-1280.png",
+    "title": "Users · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S02-en-390.png",
+    "title": "Overview · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S02-mobile-menu-en-390.png",
+    "title": "Overview · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S03-en-390.png",
+    "title": "Users · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S03a-en-390.png",
+    "title": "Account details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S03c-en-390.png",
+    "title": "Account details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S03e-en-390.png",
+    "title": "Account details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S03b-en-390.png",
+    "title": "Account details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S03d-en-390.png",
+    "title": "Account details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "G10-en-390.png",
+    "title": "Account details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S04-en-390.png",
+    "title": "Moderation · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S05-en-390.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S05c-en-390.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S05d-en-390.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S05e-en-390.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S05h-en-390.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S05l-en-390.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S05m-en-390.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S05n-en-390.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S05b-en-390.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S06-en-390.png",
+    "title": "Knowledge · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S07-en-390.png",
+    "title": "New article · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "G09-en-390.png",
+    "title": "New article · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S07a-en-390.png",
+    "title": "Article details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S07g-en-390.png",
+    "title": "Article details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S07c-en-390.png",
+    "title": "Article details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S07b-en-390.png",
+    "title": "Protected preview · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S08-en-390.png",
+    "title": "Settings · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S08a-en-390.png",
+    "title": "Settings · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S08b-en-390.png",
+    "title": "Settings · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S08c-en-390.png",
+    "title": "Settings · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S08d-en-390.png",
+    "title": "Settings · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S08g-en-390.png",
+    "title": "Settings · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S09-en-390.png",
+    "title": "Activity log · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S09a-en-390.png",
+    "title": "Audit event · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S01f-en-390.png",
+    "title": "Change password · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S04a-en-390.png",
+    "title": "Moderation · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S04b-en-390.png",
+    "title": "Moderation · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S04c-en-390.png",
+    "title": "Moderation · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S05a-en-390.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S05j-en-390.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S05k-en-390.png",
+    "title": "Moderated listing · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S07j-en-390.png",
+    "title": "Article details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S07h-en-390.png",
+    "title": "Article details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S07k-en-390.png",
+    "title": "Article details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S09b-en-390.png",
+    "title": "Audit event · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "G02-en-390.png",
+    "title": "Users · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S07i-en-390.png",
+    "title": "Article details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "G08-en-390.png",
+    "title": "Account details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "Category-audit-en-390.png",
+    "title": "Activity log · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "G06-en-1280.png",
+    "title": "Access denied · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S05i-en-1280.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S08e-en-1280.png",
+    "title": "Settings · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "G04-en-1280.png",
+    "title": "New article · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "G01-en-1280.png",
+    "title": "Users · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "G03-en-1280.png",
+    "title": "Users · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "G11-en-1280.png",
+    "title": "Account details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S03f-en-1280.png",
+    "title": "Temporary password · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "G12-en-1280.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S05g-en-1280.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "G08-en-1280.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S05f-en-1280.png",
+    "title": "Report review · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S07i-en-1280.png",
+    "title": "Article details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S07f-en-1280.png",
+    "title": "Article details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S07d-en-1280.png",
+    "title": "Article details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "S07e-en-1280.png",
+    "title": "Article details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "G05-en-1280.png",
+    "title": "Article details · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 1
+  },
+  {
+    "capture": "G13-en-1280.png",
+    "title": "Overview · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "G07-en-1280.png",
+    "title": "Administrator sign-in · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  },
+  {
+    "capture": "S01d-en-1280.png",
+    "title": "Administrator sign-in · AgriVision360",
+    "lang": "en",
+    "hasLocaleControl": false,
+    "dir": "ltr",
+    "overflow": false,
+    "dialogs": 0
+  }
+]
