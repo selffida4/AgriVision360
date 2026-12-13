@@ -29,8 +29,9 @@ class StageSevenAccessTest extends TestCase
         $this->get('/admin/password')->assertOk()->assertSee('Current password');
         $admin->update(['must_change_password'=>false]);
         $this->get('/admin')->assertOk()->assertSee('Published language versions');
-        $this->post('/admin/locale',['locale'=>'ur']);
-        $this->get('/admin')->assertOk()->assertSee('dir="rtl"',false);
+        $this->withSession(['admin_locale'=>'ur'])->get('/admin')->assertOk()
+            ->assertSee('lang="en" dir="ltr"', false)->assertDontSee('/admin/locale', false);
+        $this->post('/admin/locale')->assertNotFound();
     }
 
     public function test_account_suspension_stale_recovery_and_one_time_password(): void

@@ -97,6 +97,25 @@ class StageSevenOperationsTest extends TestCase
         $this->post('/admin/settings',['kg_per_maund'=>'50'])->assertMethodNotAllowed();
     }
 
+    public function test_english_portal_preserves_original_urdu_content_and_review_language(): void
+    {
+        $form=['title'=>'فصل کی کٹائی','topic'=>'منصوبہ بندی','crop'=>'گندم','language'=>'ur',
+            'body'=>'کٹائی کی تاریخ درج کریں۔','source'=>'کسان کی تحریر'];
+        $this->get('/admin/knowledge/create')->assertOk()->assertSee('New article')->assertSee('Urdu')
+            ->assertDontSee('name="locale"',false);
+        $this->post('/admin/knowledge',$form)->assertRedirect();
+        $article=KnowledgeVersion::where('title',$form['title'])->firstOrFail();
+        $this->get("/admin/knowledge/$article->id/preview")->assertOk()->assertSee('Protected preview')
+            ->assertSee('lang="en" dir="ltr"',false)->assertSee($form['body'])->assertSee($form['source']);
+        $this->post("/admin/knowledge/$article->id/review_publish",[
+            'confirm'=>1,'review_date'=>today()->toDateString(),'revision'=>$article->revision,
+        ])->assertRedirect();
+        $this->assertDatabaseHas('knowledge_versions', $form+['status'=>'published']);
+        $invalid=$this->postJson('/admin/knowledge',['language'=>'ur']);
+        $invalid->assertUnprocessable()->assertJsonValidationErrors('title');
+        $this->assertStringContainsString('required',$invalid->json('errors.title.0'));
+    }
+
     public function test_review_integrity_escaping_retirement_and_safe_activity_projection(): void
     {
         $form=['title'=>'Stage seven review','topic'=>'Harvesting','crop'=>'Rice','language'=>'en','body'=>'A literal <tag>','source'=>'QA source document'];

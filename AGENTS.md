@@ -16,7 +16,7 @@ Use the project briefing, the approved requirements traceability matrix, and the
 - **Flutter architecture** — Feature-first MVVM with `ChangeNotifier` and `provider`, `go_router` for navigation, `http` for REST requests, and secure storage for the session token.
 - **Backend** — Laravel REST API under `/api/v1`, with Laravel Sanctum for mobile bearer tokens.
 - **Database** — MySQL. Laravel is the only application that accesses it directly.
-- **Web** — Laravel Blade and Bootstrap for the protected Admin dashboard and public website.
+- **Web** — Laravel Blade and Bootstrap for the protected Admin dashboard and public website. The Stage 7 Admin interface and its tests use English only. Preserve both category labels, language-specific reviewed articles and original user-entered content. The Flutter application supports English and Urdu.
 - **Reports** — P1 print-friendly reports are presented in Flutter, with in-app print/save through the device print system. Server-generated PDF and CSV exports are P2. The print package is an implementation choice.
 
 ## 3. Flutter coding standards

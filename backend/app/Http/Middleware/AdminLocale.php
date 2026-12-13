@@ -9,7 +9,7 @@ class AdminLocale
 {
     public function handle(Request $request, Closure $next)
     {
-        app()->setLocale($request->session()->get('admin_locale') === 'ur' ? 'ur' : 'en');
+        app()->setLocale('en');
         $response = $next($request);
         $target = match ($request->route()?->getName()) {
             'admin.users.change' => 'user', 'admin.reports.decide' => 'report', 'admin.reports.restore' => 'listing',

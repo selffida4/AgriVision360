@@ -1,3 +1,15 @@
+// Browser-generated validation bubbles can otherwise follow the device language.
+document.addEventListener('invalid', event => {
+    const field=event.target;
+    if (!field.validity) return;
+    const validity=field.validity;
+    const message=validity.valueMissing
+        ? (field.type==='checkbox' ? 'Confirm this action to continue.' : 'Complete this field.')
+        : (validity.rangeUnderflow || validity.rangeOverflow ? 'Enter a value within the permitted range.' : 'Enter a valid value.');
+    field.setCustomValidity(message);
+}, true);
+document.addEventListener('input', event => event.target.setCustomValidity?.(''));
+document.addEventListener('change', event => event.target.setCustomValidity?.(''));
 document.addEventListener('click', event => {
     const toggle = event.target.closest('.menu-toggle');
     if (toggle) toggle.setAttribute('aria-expanded', document.querySelector('#portal-menu').classList.toggle('open'));
@@ -14,15 +26,15 @@ document.addEventListener('click', event => {
     if (copy) {
         const credential=document.querySelector('#temporary');
         const status=document.querySelector('[data-copy-status]');
-        const ur=document.documentElement.lang==='ur';
-        const selectText=()=>{
+
+    const selectText=()=>{
             const range=document.createRange();range.selectNodeContents(credential);
             const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
-            status.textContent=ur?'منتخب پاس ورڈ دستی طور پر نقل کریں۔':'Copy the selected password manually.';
+            status.textContent='Copy the selected password manually.';
         };
         if (navigator.clipboard) {
             navigator.clipboard.writeText(credential.textContent).then(()=>{
-                status.textContent=ur?'پاس ورڈ نقل ہو گیا۔':'Password copied.';
+                status.textContent='Password copied.';
             },selectText);
         } else { selectText(); }
     }
@@ -36,7 +48,8 @@ document.addEventListener('submit', async event => {
     url.search=new URLSearchParams(new FormData(filter));
     const status=document.createElement('p');status.dataset.feedback='true';status.setAttribute('role','status');
     filter.querySelectorAll('[data-feedback]').forEach(n=>n.remove());
-    const ur=document.documentElement.lang==='ur';status.textContent=ur?'ریکارڈ لوڈ ہو رہے ہیں…':'Loading records…';
+
+    status.textContent='Loading records…';
     filter.append(status);filter.dataset.busy='true';filter.setAttribute('aria-busy','true');
     try {
         const response=await fetch(url);
@@ -51,7 +64,7 @@ document.addEventListener('submit', async event => {
         document.title=next.title;
         history.pushState({filter:true},'',response.url);
     } catch {
-        status.textContent=ur?'ریکارڈ لوڈ نہیں ہو سکے۔ دوبارہ کوشش کریں۔':'Records could not be loaded. Retry with the current filters.';
+        status.textContent='Records could not be loaded. Retry with the current filters.';
     } finally {delete filter.dataset.busy;filter.removeAttribute('aria-busy');}
 });
 document.addEventListener('submit', async event => {
@@ -77,13 +90,12 @@ document.addEventListener('submit', async event => {
     }
     const data = new FormData(form);
     if (event.submitter?.name) data.set(event.submitter.name, event.submitter.value);
-    const ur = document.documentElement.lang === 'ur';
-    const tell = (en, translation) => ur ? translation : en;
+
     const message = document.createElement('div');
     form.querySelectorAll('[data-feedback]').forEach(node => node.remove());
     message.dataset.feedback = 'true';
     message.setAttribute('role','status');
-    message.textContent = tell('Submitting…','جمع کیا جا رہا ہے…');
+    message.textContent = 'Submitting…';
     form.append(message);
     form.dataset.busy = 'true';
     form.setAttribute('aria-busy','true');
@@ -106,21 +118,21 @@ document.addEventListener('submit', async event => {
         }
         if (!response.ok) {
             const notices={
-                403:tell('Access denied.','رسائی کی اجازت نہیں۔'),419:tell('Session expired. Sign in again.','سیشن ختم ہو گیا۔ دوبارہ سائن اِن کریں۔'),
-                409:tell('This record changed. Refresh before deciding again.','ریکارڈ تبدیل ہو گیا ہے۔ دوبارہ فیصلہ کرنے سے پہلے تازہ کریں۔'),
-                429:tell('Too many requests. Wait before trying again.','کوششوں کی حد پوری ہو گئی۔ کچھ دیر بعد دوبارہ کوشش کریں۔')
+                403:'Access denied.',419:'Session expired. Sign in again.',
+                409:'This record changed. Refresh before deciding again.',
+                429:'Too many requests. Wait before trying again.'
             };
             if ([401,403,419].includes(response.status)) {
                 const panel=document.createElement('main');panel.className='content card';
                 const heading=document.createElement('h1');heading.textContent=notices[response.status]||notices[419];
-                const login=document.createElement('a');login.href='/admin/login';login.className='btn';login.textContent=tell('Sign in','سائن اِن');
+                const login=document.createElement('a');login.href='/admin/login';login.className='btn';login.textContent='Sign in';
                 panel.append(heading,login);document.body.replaceChildren(panel);return;
             }
             if (!notices[response.status]) throw Error('Unconfirmed');
             message.textContent=notices[response.status];
             const link=document.createElement('a');
             link.className='btn'; link.href=[419,403].includes(response.status)?'/admin/login':location.href;
-            link.textContent=tell('Continue','جاری رکھیں');message.append(' ',link);return;
+            link.textContent='Continue';message.append(' ',link);return;
         }
         if (recovery && response.headers.get('content-type')?.includes('text/html')) {
             // The only HTML accepted here is the same-origin authenticated one-time result.
@@ -139,9 +151,9 @@ document.addEventListener('submit', async event => {
         if(url.origin!==location.origin)throw Error('Unexpected redirect');
         dirty=false;location.assign(url.href);
     } catch {
-        message.textContent=recovery?tell('Recovery outcome unconfirmed. Refresh the account before issuing a new credential.','بحالی کی تصدیق نہیں ہوئی۔ نیا پاس ورڈ جاری کرنے سے پہلے اکاؤنٹ کی حالت دیکھیں۔')
-          :endpoint.endsWith('/logout')?tell('Sign-out could not be confirmed. Check the connection and retry.','سائن آؤٹ کی تصدیق نہیں ہوئی۔ رابطہ چیک کرکے دوبارہ کوشش کریں۔')
-          :tell('The server result could not be confirmed. Check the connection and current record.','سرور سے تصدیق نہیں ہوئی۔ رابطہ اور موجودہ ریکارڈ کی جانچ کریں۔');
+        message.textContent=recovery?'Recovery outcome unconfirmed. Refresh the account before issuing a new credential.'
+          :endpoint.endsWith('/logout')?'Sign-out could not be confirmed. Check the connection and retry.'
+          :'The server result could not be confirmed. Check the connection and current record.';
     } finally {
         delete form.dataset.busy;form.removeAttribute('aria-busy');buttons.forEach(b=>b.disabled=false);
     }

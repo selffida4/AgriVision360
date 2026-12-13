@@ -24,6 +24,12 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->render(function (Throwable $error, Request $request) {
+            if ($request->is('admin', 'admin/*')) {
+                app()->setLocale('en');
+            }
+            return null;
+        });
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request, Throwable $error): bool => $request->is('api/*') || $request->expectsJson(),
         );
