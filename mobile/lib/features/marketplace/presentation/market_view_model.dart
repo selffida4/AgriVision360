@@ -137,10 +137,12 @@ class MarketViewModel extends ChangeNotifier {
   });
   List<({int id, String label, String kg})>? batches;
   Future<bool> loadBatches() => _run(() async {
+    options = await repo.options();
     batches = await repo.batches();
   });
   Future<bool> saveCrop({
     int? id,
+    int? categoryId,
     required int harvest,
     required String location,
     required String description,
@@ -153,6 +155,7 @@ class MarketViewModel extends ChangeNotifier {
     () => repo.saveCrop(
       id: id,
       harvest: harvest,
+      categoryId: categoryId,
       location: location,
       description: description,
       quantity: quantity,
@@ -270,8 +273,12 @@ class MarketViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<bool> save(ProviderDraft draft, int? id, bool publish) =>
-      _run(() => repo.save(draft, id, publish));
+  Future<bool> save(
+    ProviderDraft draft,
+    int? id,
+    bool publish, {
+    int? categoryId,
+  }) => _run(() => repo.save(draft, id, publish, categoryId: categoryId));
   Future<bool> report(String type, int id, String reason, String explanation) =>
       _run(() async {
         final payload = (type, id, reason, explanation);

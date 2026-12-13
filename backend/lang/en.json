@@ -28,5 +28,19 @@
   "result_state": "Resulting state",
   "before_values": "Previously recorded",
   "after_values": "Corrected figures",
-  "report_intake": "Report intake"
+  "report_intake": "Report intake",
+  "quantity_kg": "Quantity",
+  "sold_kg": "Sold quantity",
+  "amount_pkr": "Amount",
+  "gross_pkr": "Gross proceeds",
+  "allocated_pkr": "Allocated amount",
+  "net_pkr": "Net proceeds",
+  "loss_kg": "Loss",
+  "admin.users.change": "Account operation",
+  "admin.reports.decide": "Report decision",
+  "admin.reports.restore": "Listing restoration",
+  "admin.knowledge.save": "Save article",
+  "admin.knowledge.transition": "Change publication status",
+  "admin.settings.save": "Save category",
+  "admin.settings.transition": "Change category status"
 }

@@ -12,7 +12,12 @@ Route::prefix('admin')->name('admin.')->middleware(AdminLocale::class)->group(fu
     Route::post('locale', function (Request $request) {
         $request->session()->put('admin_locale', $request->validate(['locale'=>'required|in:en,ur'])['locale']);
         $path = parse_url(url()->previous(), PHP_URL_PATH);
-        return redirect(is_string($path) && preg_match('~^/admin(?:/[a-zA-Z0-9/-]+)?$~D', $path) ? $path : '/admin/login');
+        if (!is_string($path) || !preg_match('~^/admin(?:/[a-zA-Z0-9/-]+)?$~D', $path)) {
+            return redirect('/admin/login');
+        }
+        parse_str(parse_url(url()->previous(), PHP_URL_QUERY) ?? '', $query);
+        $filters = array_intersect_key($query, array_flip(['q','role','status','page','state','target_type','target_id','actor_id','action','from','to','outcome','language','family']));
+        return redirect($path.($filters ? '?'.http_build_query($filters) : ''));
     })->name('locale');
     Route::middleware(['admin.account','auth.session'])->group(function () {
         Route::get('/', OverviewController::class)->name('overview');

@@ -23,7 +23,7 @@ class CategoriesController
 
     public function save(Request $request,?int $id=null)
     {
-        $rules=['name_en'=>['required','string','max:100',Rule::unique('listing_categories')->ignore($id)],
+        $rules=['name_en'=>['required','string','max:100',Rule::unique('listing_categories','name_en')->ignore($id)],
             'name_ur'=>['required','string','max:100',Rule::unique('listing_categories')->ignore($id)],
             'family'=>$id?'prohibited':['required',Rule::in(ListingCategories::FAMILIES)],'active'=>$id?'prohibited':'required|boolean',
             'revision'=>$id?'required|integer|min:0':'prohibited'];

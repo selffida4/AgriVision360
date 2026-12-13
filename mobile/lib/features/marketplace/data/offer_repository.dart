@@ -16,6 +16,7 @@ typedef MarketNotice = ({
   String type,
   int target,
   bool read,
+  String? reportReason,
   DateTime at,
 });
 
@@ -131,9 +132,12 @@ class OfferRepository {
         for (final v in r['data'] as List)
           (
             id: v['id'] as int,
-            event: v['event'] as String,
-            type: v['target_type'] as String,
-            target: v['target_id'] as int,
+            event: v['moderation_action'] is String
+                ? "moderation_${v['moderation_action']}"
+                : v['event'] as String,
+            type: (v['destination_type'] ?? v['target_type']) as String,
+            target: (v['destination_id'] ?? v['target_id']) as int,
+            reportReason: v['report_reason'] as String?,
             read: v['read_at'] != null,
             at: DateTime.parse(
               '${(v['created_at'] as String).replaceFirst(' ', 'T')}Z',

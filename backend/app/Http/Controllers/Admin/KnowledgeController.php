@@ -71,6 +71,10 @@ class KnowledgeController
                 foreach (['title','crop','topic','language','body','source'] as $field) {
                     if (blank($a->$field)) { throw ValidationException::withMessages([$field=>__('Complete all article fields before review.')]); }
                 }
+                if (preg_match('/^(javascript|data|file|vbscript):/i',trim($a->source))
+                    || (preg_match('~^https?://~i',$a->source) && !filter_var($a->source,FILTER_VALIDATE_URL))) {
+                    throw ValidationException::withMessages(['source'=>__('Enter a source citation or a valid HTTP or HTTPS address.')]);
+                }
                 $a->review_hash=$a->contentHash();
                 $a->reviewer_id=$request->user()->id; $a->reviewed_at=now(); $a->review_date=$v['review_date'];
             }
@@ -80,6 +84,11 @@ class KnowledgeController
                 'unpublish'=>$before==='published'?'unpublished':abort(409),'retire'=>'retired',
             };
             $a->revision++; $a->save();
+            if ($review) {
+                DB::table('knowledge_reviews')->insert(['version_id'=>$a->id,'revision'=>$a->revision,
+                    'reviewer_id'=>$a->reviewer_id,'content_hash'=>$a->review_hash,'review_date'=>$a->review_date,'created_at'=>$a->reviewed_at,
+                    'content'=>json_encode($a->only(['title','crop','topic','language','source','body']),JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE)]);
+            }
             return PortalAudit::record($request->user(),'article_'.$action,'article',$id,$v['reason']??null,$before,$a->status);
         },3);
         return redirect()->route('admin.knowledge.edit',$id)->with('success','Action recorded')->with('event',$event);

@@ -1,4 +1,5 @@
 {
+  "Enter a source citation or a valid HTTP or HTTPS address.": "ماخذ کا حوالہ یا درست ویب پتہ درج کریں۔",
   "Review listing evidence": "اشتہار کی رپورٹ اور ثبوت دیکھیں",
   "Moderated listing": "زیر کارروائی اشتہار",
   "Choose action": "کارروائی منتخب کریں",
@@ -119,7 +120,7 @@
   "Edit category": "زمرہ تبدیل کریں",
   "English name": "انگریزی نام",
   "Urdu name": "اردو نام",
-  "Family": "بنیادی قسم",
+  "Family": "گروپ",
   "Save": "محفوظ کریں",
   "Listings": "اشتہارات",
   "inactive": "غیر فعال",
@@ -247,5 +248,21 @@
   "Sign in to continue.": "جاری رکھنے کے لیے سائن اِن کریں۔",
   "Return to overview": "جائزے پر واپس جائیں",
   "The current password is incorrect.": "موجودہ پاس ورڈ درست نہیں۔",
-  "Choose a different password.": "مختلف پاس ورڈ منتخب کریں۔"
+  "Choose a different password.": "مختلف پاس ورڈ منتخب کریں۔",
+  "Conflict": "متصادم تبدیلی",
+  "Denied": "اجازت نہیں دی گئی",
+  "quantity_kg": "مقدار",
+  "sold_kg": "فروخت شدہ مقدار",
+  "amount_pkr": "رقم",
+  "gross_pkr": "مجموعی آمدنی",
+  "allocated_pkr": "مختص رقم",
+  "net_pkr": "خالص آمدنی",
+  "loss_kg": "نقصان",
+  "admin.users.change": "اکاؤنٹ کی کارروائی",
+  "admin.reports.decide": "رپورٹ کا فیصلہ",
+  "admin.reports.restore": "اشتہار کی بحالی",
+  "admin.knowledge.save": "مضمون محفوظ کرنا",
+  "admin.knowledge.transition": "مضمون کی حیثیت تبدیل کرنا",
+  "admin.settings.save": "زمرہ محفوظ کرنا",
+  "admin.settings.transition": "زمرے کی حیثیت تبدیل کرنا"
 }

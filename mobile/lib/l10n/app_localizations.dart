@@ -95,6 +95,36 @@ abstract class AppLocalizations {
     Locale('ur'),
   ];
 
+  /// No description provided for @modDismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Report dismissed'**
+  String get modDismissed;
+
+  /// No description provided for @modHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing hidden'**
+  String get modHidden;
+
+  /// No description provided for @modRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing moderation restriction cleared'**
+  String get modRestored;
+
+  /// No description provided for @modSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Account suspended'**
+  String get modSuspended;
+
+  /// No description provided for @modReinstated.
+  ///
+  /// In en, this message translates to:
+  /// **'Account reinstated'**
+  String get modReinstated;
+
   /// No description provided for @decisionReason.
   ///
   /// In en, this message translates to:

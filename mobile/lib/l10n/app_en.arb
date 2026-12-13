@@ -1,4 +1,9 @@
 {
+  "modDismissed": "Report dismissed",
+  "modHidden": "Listing hidden",
+  "modRestored": "Listing moderation restriction cleared",
+  "modSuspended": "Account suspended",
+  "modReinstated": "Account reinstated",
   "decisionReason": "Reason (required)",
   "closureConflict": "The record or checklist has changed. Reload and check the blockers.",
   "resolveEstimate": "Did not occur",

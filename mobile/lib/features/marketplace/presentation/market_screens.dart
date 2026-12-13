@@ -9,6 +9,7 @@ import '../../auth/presentation/form_elements.dart';
 import '../data/market_repository.dart';
 import 'market_labels.dart';
 import 'listing_photos.dart';
+import 'listing_category_field.dart';
 import 'market_view_model.dart';
 
 class MarketIndexScreen extends StatefulWidget {
@@ -27,15 +28,13 @@ class _MarketIndexState extends State<MarketIndexScreen> {
         context.read<SessionController>().account?.role.value ==
         'service_provider';
     final showCrops = widget.mine ? !provider : provider;
-    final categories = [
-      if (showCrops) 'crop',
-      if (provider || !widget.mine) ...[
-        'machinery_sales',
-        'machinery_rental',
-        'labour',
-        'agricultural_services',
-      ],
-    ];
+    if (!await vm.loadOptions() || !mounted) return;
+    final categories = vm.options!.categories
+        .where((c) => c.family == 'crop' ? showCrops : provider || !widget.mine)
+        .toList();
+    final language = Localizations.localeOf(context).languageCode;
+    final selected = values['listing_category_id'];
+    values.remove('category');
     final chosen = await showDialog<Map<String, String>>(
       context: context,
       builder: (c) => AlertDialog(
@@ -45,18 +44,20 @@ class _MarketIndexState extends State<MarketIndexScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               DropdownButtonFormField<String>(
-                initialValue: values['category'] ?? '',
+                initialValue: categories.any((c) => c.id.toString() == selected)
+                    ? selected
+                    : '',
                 isExpanded: true,
                 decoration: InputDecoration(labelText: l.marketCategory),
                 items: [
                   DropdownMenuItem(value: '', child: Text(l.marketAll)),
-                  for (final key in categories)
+                  for (final category in categories)
                     DropdownMenuItem(
-                      value: key,
-                      child: Text(marketLabel(l, key)),
+                      value: category.id.toString(),
+                      child: Text(category.label(language)),
                     ),
                 ],
-                onChanged: (v) => values['category'] = v ?? '',
+                onChanged: (v) => values['listing_category_id'] = v ?? '',
               ),
               for (final field in [
                 // Free-text availability describes machinery and service schedules.
@@ -367,6 +368,7 @@ class _MarketFormState extends State<MarketFormScreen> {
     text: widget.listing?.description,
   );
   String? reason;
+  late int? categoryId = widget.listing?.categoryId;
   bool get reporting => widget.type != null;
   @override
   void initState() {
@@ -416,6 +418,7 @@ class _MarketFormState extends State<MarketFormScreen> {
             ),
             widget.listing?.id,
             publish,
+            categoryId: categoryId,
           );
     if (!mounted || !ok) return;
     final l = AppLocalizations.of(context);
@@ -440,7 +443,7 @@ class _MarketFormState extends State<MarketFormScreen> {
       key: ValueKey(
         key == 'billing_unit' ? 'billing_unit-${vm.category}' : key,
       ),
-      initialValue: value,
+      initialValue: codes.contains(value) ? value : null,
       isExpanded: true,
       decoration: InputDecoration(
         labelText: label,
@@ -529,9 +532,23 @@ class _MarketFormState extends State<MarketFormScreen> {
                           'category',
                           l.marketCategory,
                           vm.category,
-                          opts.units.keys,
-                          vm.chooseCategory,
+                          opts.units.keys.where(
+                            (type) =>
+                                opts.categories.any((c) => c.supports(type)),
+                          ),
+                          (value) {
+                            categoryId = null;
+                            vm.chooseCategory(value);
+                          },
                         ),
+                        if (vm.category != null)
+                          ListingCategoryField(
+                            options: opts,
+                            type: vm.category!,
+                            selected: categoryId,
+                            error: serverError('listing_category_id'),
+                            onChanged: (id) => setState(() => categoryId = id),
+                          ),
                         input('title', l.marketTitle, title),
                         if (widget.listing != null)
                           ListingPhotoEditor(widget.listing!),

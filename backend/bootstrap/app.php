@@ -14,6 +14,9 @@ return Application::configure(basePath: dirname(__DIR__))
         apiPrefix: 'api/v1',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->web(replace: [
+            \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class => \App\Http\Middleware\PortalRequestForgery::class,
+        ]);
         $middleware->redirectGuestsTo(fn () => route('admin.login'));
         $middleware->alias([
             'mobile.account' => \App\Http\Middleware\MobileAccount::class,

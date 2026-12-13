@@ -7,6 +7,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/form_elements.dart';
 import '../data/market_repository.dart';
 import 'listing_photos.dart';
+import 'listing_category_field.dart';
 import 'market_labels.dart';
 import 'market_view_model.dart';
 
@@ -20,6 +21,7 @@ class CropListingEditor extends StatefulWidget {
 class _CropListingEditorState extends State<CropListingEditor> {
   final form = GlobalKey<FormState>();
   late int? batch = widget.row?.harvest;
+  late int? categoryId = widget.row?.categoryId;
   late String quantity = widget.row?.advertised ?? '',
       unit = widget.row?.quantityUnit ?? 'kg',
       price = widget.row?.amount ?? '',
@@ -39,6 +41,7 @@ class _CropListingEditorState extends State<CropListingEditor> {
     final success = await context.read<MarketViewModel>().saveCrop(
       id: widget.row?.id,
       harvest: batch!,
+      categoryId: categoryId,
       location: location.trim(),
       description: description.trim(),
       quantity: quantity.trim(),
@@ -107,6 +110,18 @@ class _CropListingEditorState extends State<CropListingEditor> {
                         : null,
                     validator: (id) => id == null ? l.requiredField : null,
                   ),
+                  if (vm.options != null)
+                    ListingCategoryField(
+                      options: vm.options!,
+                      type: 'crop',
+                      selected: categoryId,
+                      error:
+                          vm.error?.fields.containsKey('listing_category_id') ==
+                              true
+                          ? l.marketInvalid
+                          : null,
+                      onChanged: (id) => setState(() => categoryId = id),
+                    ),
                   if (match != null)
                     Text('${l.remainingQuantity} · ${match.kg} ${l.unitKg}'),
                   TextFormField(

@@ -10,6 +10,21 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
+  String get modDismissed => 'رپورٹ خارج کر دی گئی';
+
+  @override
+  String get modHidden => 'اشتہار چھپا دیا گیا';
+
+  @override
+  String get modRestored => 'اشتہار پر انتظامی پابندی ہٹا دی گئی';
+
+  @override
+  String get modSuspended => 'اکاؤنٹ معطل کر دیا گیا';
+
+  @override
+  String get modReinstated => 'اکاؤنٹ بحال کر دیا گیا';
+
+  @override
   String get decisionReason => 'وجہ (لازمی)';
 
   @override

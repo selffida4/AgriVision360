@@ -40,7 +40,12 @@ String offerLabel(AppLocalizations l, String key) => switch (key) {
   'offer_expired' || 'validity_expired' => l.mkExpiredOffer,
   'listing_expired' => l.mkExpiredListing,
   'listing_closed' => l.mkListingClosed,
-  'listing_removed' => l.mkListingRemoved,
+  'listing_removed' || 'moderation_remove' => l.mkListingRemoved,
+  'moderation_dismiss' => l.modDismissed,
+  'moderation_hide' => l.modHidden,
+  'moderation_restore_listing' => l.modRestored,
+  'moderation_suspend' => l.modSuspended,
+  'moderation_reinstate' => l.modReinstated,
   'enquiry_received' => l.mkEnquiryReceived,
   'enquiry_response' => l.mkEnquiryResponse,
   _ => marketLabel(l, key),
@@ -150,7 +155,12 @@ class _HubState extends State<OfferHub> {
                   ),
                   title: Text(offerLabel(l, n.event)),
                   subtitle: Text(
-                    '${n.read ? l.mkRead : l.mkUnread} · ${date(n.at)}',
+                    [
+                      if (n.reportReason != null)
+                        marketLabel(l, n.reportReason!),
+                      n.read ? l.mkRead : l.mkUnread,
+                      date(n.at),
+                    ].join(' · '),
                   ),
                   onTap: vm.busy
                       ? null

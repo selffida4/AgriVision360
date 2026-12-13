@@ -10,6 +10,21 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get modDismissed => 'Report dismissed';
+
+  @override
+  String get modHidden => 'Listing hidden';
+
+  @override
+  String get modRestored => 'Listing moderation restriction cleared';
+
+  @override
+  String get modSuspended => 'Account suspended';
+
+  @override
+  String get modReinstated => 'Account reinstated';
+
+  @override
   String get decisionReason => 'Reason (required)';
 
   @override

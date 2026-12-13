@@ -22,6 +22,7 @@ class UsersController
 
     public function show(int $id)
     {
+        abort_if(auth()->id()===$id,403);
         $account = User::whereIn('role',[User::FARMER,User::PROVIDER])->findOrFail($id);
         $reports = DB::table('market_reports')->where(['target_type'=>'user','target_id'=>$id])->count();
         return view('admin.account',compact('account','reports'));

@@ -14,7 +14,7 @@ class OverviewController
             'Farmers' => fn () => User::where('role', User::FARMER)->whereIn('account_status', ['active','suspended'])->count(),
             'Service providers' => fn () => User::where('role', User::PROVIDER)->whereIn('account_status', ['active','suspended'])->count(),
             'Pending reports' => fn () => DB::table('market_reports')->whereNull('resolved_at')->count(),
-            'Published language versions' => fn () => DB::table('knowledge_versions')->where('status','published')->whereNotNull('review_hash')->count(),
+            'Published language versions' => fn () => \App\Models\KnowledgeVersion::published()->count(),
         ];
         foreach ($metrics as $name => $query) {
             try { $metrics[$name] = $query(); }

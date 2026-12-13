@@ -10,15 +10,71 @@ document.addEventListener('click', event => {
         input.type = input.type === 'password' ? 'text' : 'password';
         show.setAttribute('aria-pressed', input.type === 'text');
     }
-    if (event.target.closest('[data-copy]')) navigator.clipboard?.writeText(document.querySelector('#temporary').textContent);
+    const copy=event.target.closest('[data-copy]');
+    if (copy) {
+        const credential=document.querySelector('#temporary');
+        const status=document.querySelector('[data-copy-status]');
+        const ur=document.documentElement.lang==='ur';
+        const selectText=()=>{
+            const range=document.createRange();range.selectNodeContents(credential);
+            const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+            status.textContent=ur?'منتخب پاس ورڈ دستی طور پر نقل کریں۔':'Copy the selected password manually.';
+        };
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(credential.textContent).then(()=>{
+                status.textContent=ur?'پاس ورڈ نقل ہو گیا۔':'Password copied.';
+            },selectText);
+        } else { selectText(); }
+    }
+});
+document.addEventListener('submit', async event => {
+    const filter=event.target;
+    if(filter.method.toLowerCase()!=='get')return;
+    event.preventDefault();
+    if(filter.dataset.busy)return;
+    const url=new URL(filter.getAttribute('action')||location.pathname,location.origin);
+    url.search=new URLSearchParams(new FormData(filter));
+    const status=document.createElement('p');status.dataset.feedback='true';status.setAttribute('role','status');
+    filter.querySelectorAll('[data-feedback]').forEach(n=>n.remove());
+    const ur=document.documentElement.lang==='ur';status.textContent=ur?'ریکارڈ لوڈ ہو رہے ہیں…':'Loading records…';
+    filter.append(status);filter.dataset.busy='true';filter.setAttribute('aria-busy','true');
+    try {
+        const response=await fetch(url);
+        if(!response.ok)throw Error('Unavailable');
+        const page=await response.text();
+        const next=new DOMParser().parseFromString(page,'text/html');
+        const content=next.querySelector('main.content');
+        if(!content || next.documentElement.lang!==document.documentElement.lang || new URL(response.url).pathname!==url.pathname){
+            location.assign(response.url);return;
+        }
+        document.querySelector('main.content').replaceWith(content);
+        document.title=next.title;
+        history.pushState({filter:true},'',response.url);
+    } catch {
+        status.textContent=ur?'ریکارڈ لوڈ نہیں ہو سکے۔ دوبارہ کوشش کریں۔':'Records could not be loaded. Retry with the current filters.';
+    } finally {delete filter.dataset.busy;filter.removeAttribute('aria-busy');}
 });
 document.addEventListener('submit', async event => {
     const form = event.target;
-    if (form.method.toLowerCase() !== 'post' || form.dataset.busy) {
-        if (form.dataset.busy) event.preventDefault();
+    if (form.method.toLowerCase() !== 'post') return;
+    if (form.dataset.busy) {
+        event.preventDefault();
         return;
     }
     event.preventDefault();
+    if (dirty && !form.matches('[data-draft]')) {
+        const warning=document.querySelector('#discard-draft');
+        if (warning) {
+            const submitter=event.submitter;
+            warning.showModal();
+            warning.querySelector('[data-discard]').onclick=()=>{
+                dirty=false;
+                warning.close();
+                form.requestSubmit(submitter ?? undefined);
+            };
+            return;
+        }
+    }
     const data = new FormData(form);
     if (event.submitter?.name) data.set(event.submitter.name, event.submitter.value);
     const ur = document.documentElement.lang === 'ur';
@@ -54,6 +110,12 @@ document.addEventListener('submit', async event => {
                 409:tell('This record changed. Refresh before deciding again.','ریکارڈ تبدیل ہو گیا ہے۔ دوبارہ فیصلہ کرنے سے پہلے تازہ کریں۔'),
                 429:tell('Too many requests. Wait before trying again.','کوششوں کی حد پوری ہو گئی۔ کچھ دیر بعد دوبارہ کوشش کریں۔')
             };
+            if ([401,403,419].includes(response.status)) {
+                const panel=document.createElement('main');panel.className='content card';
+                const heading=document.createElement('h1');heading.textContent=notices[response.status]||notices[419];
+                const login=document.createElement('a');login.href='/admin/login';login.className='btn';login.textContent=tell('Sign in','سائن اِن');
+                panel.append(heading,login);document.body.replaceChildren(panel);return;
+            }
             if (!notices[response.status]) throw Error('Unconfirmed');
             message.textContent=notices[response.status];
             const link=document.createElement('a');
@@ -64,7 +126,13 @@ document.addEventListener('submit', async event => {
             // The only HTML accepted here is the same-origin authenticated one-time result.
             const page=await response.text();
             history.replaceState(null,'',endpoint.replace(/\/recover$/, ''));
-            document.open();document.write(page);document.close();return;
+            const next=new DOMParser().parseFromString(page,'text/html');
+            const content=next.querySelector('main.content');
+            if(!content?.querySelector('#temporary'))throw Error('Recovery result unavailable');
+            document.querySelector('dialog[open]')?.close();
+            document.querySelector('main.content').replaceWith(content);
+            document.title=next.title;
+            content.setAttribute('tabindex','-1');content.focus();return;
         }
         const result=await response.json();
         const url=new URL(result.redirect,location.origin);
@@ -78,6 +146,8 @@ document.addEventListener('submit', async event => {
         delete form.dataset.busy;form.removeAttribute('aria-busy');buttons.forEach(b=>b.disabled=false);
     }
 });
+window.addEventListener('popstate',()=>location.reload());
+window.addEventListener('pagehide',()=>{const credential=document.querySelector('#temporary');if(credential)credential.textContent='';});
 const decision = document.querySelector('[data-decision]');
 if (decision) {
     const select = decision.querySelector('select');

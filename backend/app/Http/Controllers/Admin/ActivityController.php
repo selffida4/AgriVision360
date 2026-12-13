@@ -18,15 +18,17 @@ class ActivityController
             ['record_corrections',"'correction',id,actor_id,'correction',record_type,record_id,null,created_at,null,null"],
             ['crop_decisions',"'cycle',id,actor_id,action,'cycle',crop_cycle_id,reason,created_at,null,null"],
         ] as [$table,$projection]) { $entries->unionAll(DB::table($table)->selectRaw($projection)); }
-        return DB::query()->fromSub($entries,'events');
+        $success=DB::query()->fromSub($entries,'accepted')->selectRaw("accepted.*, 'recorded' as outcome");
+        $success->unionAll(DB::table('portal_rejections')->selectRaw("'attempt',id,actor_id,action,target_type,target_id,null,created_at,null,null,outcome"));
+        return DB::query()->fromSub($success,'events');
     }
 
     public function index(Request $request)
     {
         $v=$request->validate(['actor_id'=>'nullable|integer|min:1','target_id'=>'nullable|integer|min:1','action'=>'nullable|string|max:60',
-            'target_type'=>'nullable|string|max:32','from'=>'nullable|date_format:Y-m-d','to'=>'nullable|date_format:Y-m-d','outcome'=>'nullable|in:recorded']);
+            'target_type'=>'nullable|string|max:32','from'=>'nullable|date_format:Y-m-d','to'=>'nullable|date_format:Y-m-d','outcome'=>'nullable|in:recorded,denied,conflict']);
         $q=$this->entries();
-        foreach (['actor_id','target_id','action','target_type'] as $field) {
+        foreach (['actor_id','target_id','action','target_type','outcome'] as $field) {
             if (filled($v[$field]??null)) { $q->where($field,$v[$field]); }
         }
         if ($v['from']??null) { $q->whereDate('created_at','>=',$v['from']); }

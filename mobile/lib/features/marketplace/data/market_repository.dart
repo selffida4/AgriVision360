@@ -3,7 +3,28 @@ import '../../../core/network/api_client.dart';
 import 'dart:typed_data';
 
 typedef _Json = Map<String, Object?>;
+
+class ListingCategory {
+  ListingCategory.fromJson(Map<String, Object?> row)
+    : id = row['id'] as int,
+      family = row['family'] as String,
+      legacy = row['legacy_key'] as String?,
+      english = row['name_en'] as String,
+      urdu = row['name_ur'] as String;
+  final int id;
+  final String family, english, urdu;
+  final String? legacy;
+  String label(String language) => language == 'ur' ? urdu : english;
+  bool supports(String type) => legacy != null
+      ? legacy == type
+      : family ==
+            (type == 'labour' || type == 'agricultural_services'
+                ? 'services'
+                : type);
+}
+
 typedef MarketOptions = ({
+  List<ListingCategory> categories,
   Map<String, List<String>> units,
   List<String> reasons,
 });
@@ -22,6 +43,7 @@ class MarketListing {
   MarketListing.fromJson(Map<String, Object?> row)
     : id = row['id'] as int,
       owner = row['user_id'] as int,
+      categoryId = row['listing_category_id'] as int?,
       canEnquire = row['can_enquire'] == true,
       canPropose = row['can_propose'] == true,
       contact = row['contact_phone'] as String?,
@@ -45,6 +67,7 @@ class MarketListing {
       availability = row['availability'] as String? ?? '',
       description = row['description'] as String? ?? '';
   final int id, owner;
+  final int? categoryId;
   final bool canEnquire;
   final bool canPropose;
   final String? contact;
@@ -188,6 +211,7 @@ class MarketRepository {
 
   Future<void> saveCrop({
     int? id,
+    int? categoryId,
     required int harvest,
     required String location,
     required String description,
@@ -203,6 +227,7 @@ class MarketRepository {
       authenticated: true,
       body: {
         'harvest_id': harvest,
+        'listing_category_id': ?categoryId,
         'location': location,
         'description': description,
         'advertised_quantity': quantity,
@@ -243,6 +268,10 @@ class MarketRepository {
     ) as _Json;
     final units = (json['billing_units'] as Map).cast<String, List>();
     return (
+      categories: (json['categories'] as List? ?? const [])
+          .cast<_Json>()
+          .map(ListingCategory.fromJson)
+          .toList(),
       units: units.map((key, v) => MapEntry(key, List<String>.from(v))),
       reasons: List<String>.from(json['report_reasons'] as List),
     );
@@ -287,13 +316,19 @@ class MarketRepository {
     );
   }
 
-  Future<void> save(ProviderDraft d, int? id, bool publish) async {
+  Future<void> save(
+    ProviderDraft d,
+    int? id,
+    bool publish, {
+    int? categoryId,
+  }) async {
     await api.send(
       id == null ? 'POST' : 'PUT',
       '/marketplace/provider-listings${id == null ? '' : '/$id'}',
       authenticated: true,
       body: {
         'category': d.category,
+        'listing_category_id': ?categoryId,
         'billing_unit': d.unit,
         'title': d.title,
         'price_pkr': d.amount,

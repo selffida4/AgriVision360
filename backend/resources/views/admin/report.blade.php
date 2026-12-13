@@ -1,6 +1,6 @@
 @extends('admin.layout',['title'=>'Report review'])
-@section('content')<a class="back" href="{{ route('admin.reports') }}">{{ __('Moderation') }}</a><div class="split">
-<section class="card stack"><h2>{{ __('Report') }} #{{ $report->id }}</h2><p>{{ __('Allegation submitted for review') }} · {{ __($report->reason) }}</p><p><bdi>{{ $report->explanation }}</bdi></p><p>{{ __('Submitted') }} · <bdi>{{ $report->created_at }}</bdi> · {{ __('Reporter') }} #{{ $report->reporter_id }}</p>
+@section('content')<a class="back" href="{{ route('admin.reports',request()->only('q','state','target_type','target_id','page')) }}">{{ __('Moderation') }}</a><div class="split">
+<section class="card stack"><h2>{{ __('Report') }} #{{ $report->id }}</h2><p>{{ __('Allegation submitted for review') }} · {{ __($report->reason) }}</p><p><bdi>{{ $report->explanation }}</bdi></p><p>{{ __('Submitted') }} · <x-portal-time :value="$report->created_at" /> · {{ __('Reporter') }} #{{ $report->reporter_id }}</p>
 @if($intake)<p>{{ __('Report intake') }} #{{ $intake->id }}</p>@endif
 <h2>{{ __($report->target_type) }} #{{ $report->target_id }}</h2>
 @if($listing)<strong><bdi>{{ $listing->title }}</bdi></strong><p>{{ __($listing->category) }} · {{ __($listing->moderation_state??$listing->status) }} · <bdi>{{ $listing->expires_at }}</bdi></p>
