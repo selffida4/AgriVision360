@@ -95,10 +95,13 @@ class _AccountScreenState extends State<AccountScreen> {
     if (!mounted || !saved) return;
     if (_registration) {
       context.read<SessionController>().selectLanguage(_language);
-      showStatus(context, AppLocalizations.of(context).accountCreated);
+      showStatus(
+        context,
+        lookupAppLocalizations(Locale(_language)).accountCreated,
+      );
       context.go('/login');
     } else {
-      showStatus(context, AppLocalizations.of(context).saved);
+      showStatus(context, lookupAppLocalizations(Locale(_language)).saved);
     }
   }
 
