@@ -18,6 +18,8 @@ class KnowledgeVersion extends Model
 
     public function scopePublished(Builder $query): Builder
     {
-        return $query->where('status','published')->whereNotNull('reviewed_at')->whereNotNull('review_hash')->whereNotNull('reviewer_id');
+        return $query->where('status','published')->whereNotNull('reviewed_at')->whereNotNull('review_hash')
+            ->whereNotNull('reviewer_id')->whereNotNull('review_date')->whereNotNull('source')
+            ->whereNotNull('body')->whereNotNull('crop')->whereNotNull('topic');
     }
 }

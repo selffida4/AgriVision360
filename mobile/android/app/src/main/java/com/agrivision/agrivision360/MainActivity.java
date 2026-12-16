@@ -22,6 +22,22 @@ public class MainActivity extends FlutterActivity {
   @Override
   public void configureFlutterEngine(FlutterEngine engine) {
     super.configureFlutterEngine(engine);
+    new MethodChannel(engine.getDartExecutor().getBinaryMessenger(), "agrivision360/knowledge")
+        .setMethodCallHandler((call, result) -> {
+          if (!"open".equals(call.method)) { result.notImplemented(); return; }
+          Uri uri = Uri.parse((String) call.arguments);
+          if (!("https".equals(uri.getScheme()) || "http".equals(uri.getScheme()))
+              || uri.getHost() == null || uri.getUserInfo() != null) {
+            result.success(false);
+            return;
+          }
+          try {
+            startActivity(new Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE));
+            result.success(true);
+          } catch (android.content.ActivityNotFoundException | SecurityException error) {
+            result.success(false);
+          }
+        });
     new MethodChannel(engine.getDartExecutor().getBinaryMessenger(),"agrivision360/reports")
         .setMethodCallHandler((call,result)->{
           if(!"print".equals(call.method)){result.notImplemented();return;}

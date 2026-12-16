@@ -95,6 +95,96 @@ abstract class AppLocalizations {
     Locale('ur'),
   ];
 
+  /// No description provided for @librarySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search article titles'**
+  String get librarySearch;
+
+  /// No description provided for @libraryCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'All crops'**
+  String get libraryCrop;
+
+  /// No description provided for @libraryTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'All topics'**
+  String get libraryTopic;
+
+  /// No description provided for @libraryClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset filters'**
+  String get libraryClear;
+
+  /// No description provided for @libraryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviewed articles have been published yet.'**
+  String get libraryEmpty;
+
+  /// No description provided for @libraryNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No articles match these filters.'**
+  String get libraryNone;
+
+  /// No description provided for @libraryFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the library. Check your connection and retry.'**
+  String get libraryFailed;
+
+  /// No description provided for @libraryGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This article is no longer available.'**
+  String get libraryGone;
+
+  /// No description provided for @libraryLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'This article is unavailable in your selected language. Choose an available version below.'**
+  String get libraryLanguage;
+
+  /// No description provided for @libraryReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed'**
+  String get libraryReview;
+
+  /// No description provided for @librarySource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get librarySource;
+
+  /// No description provided for @librarySourceError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open this source.'**
+  String get librarySourceError;
+
+  /// No description provided for @libraryMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more articles'**
+  String get libraryMore;
+
+  /// No description provided for @libraryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'General educational information. For advice about your own crop, consult a qualified local specialist.'**
+  String get libraryNote;
+
+  /// No description provided for @libraryFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get libraryFind;
+
   /// No description provided for @modDismissed.
   ///
   /// In en, this message translates to:

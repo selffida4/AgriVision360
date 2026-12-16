@@ -10,6 +10,54 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get librarySearch => 'Search article titles';
+
+  @override
+  String get libraryCrop => 'All crops';
+
+  @override
+  String get libraryTopic => 'All topics';
+
+  @override
+  String get libraryClear => 'Reset filters';
+
+  @override
+  String get libraryEmpty => 'No reviewed articles have been published yet.';
+
+  @override
+  String get libraryNone => 'No articles match these filters.';
+
+  @override
+  String get libraryFailed =>
+      'Could not load the library. Check your connection and retry.';
+
+  @override
+  String get libraryGone => 'This article is no longer available.';
+
+  @override
+  String get libraryLanguage =>
+      'This article is unavailable in your selected language. Choose an available version below.';
+
+  @override
+  String get libraryReview => 'Reviewed';
+
+  @override
+  String get librarySource => 'Source';
+
+  @override
+  String get librarySourceError => 'Could not open this source.';
+
+  @override
+  String get libraryMore => 'Load more articles';
+
+  @override
+  String get libraryNote =>
+      'General educational information. For advice about your own crop, consult a qualified local specialist.';
+
+  @override
+  String get libraryFind => 'Search';
+
+  @override
   String get modDismissed => 'Report dismissed';
 
   @override

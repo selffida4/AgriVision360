@@ -10,6 +10,54 @@ class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
   @override
+  String get librarySearch => 'مضمون کا عنوان تلاش کریں';
+
+  @override
+  String get libraryCrop => 'تمام فصلیں';
+
+  @override
+  String get libraryTopic => 'تمام موضوعات';
+
+  @override
+  String get libraryClear => 'فلٹر ہٹائیں';
+
+  @override
+  String get libraryEmpty => 'ابھی تک کوئی جائزہ شدہ مضمون شائع نہیں ہوا۔';
+
+  @override
+  String get libraryNone => 'ان فلٹرز کے مطابق کوئی مضمون نہیں ملا۔';
+
+  @override
+  String get libraryFailed =>
+      'لائبریری لوڈ نہیں ہو سکی۔ رابطہ دیکھیں اور دوبارہ کوشش کریں۔';
+
+  @override
+  String get libraryGone => 'یہ مضمون اب دستیاب نہیں ہے۔';
+
+  @override
+  String get libraryLanguage =>
+      'یہ مضمون آپ کی منتخب زبان میں دستیاب نہیں۔ نیچے موجود زبان منتخب کریں۔';
+
+  @override
+  String get libraryReview => 'جائزے کی تاریخ';
+
+  @override
+  String get librarySource => 'ماخذ';
+
+  @override
+  String get librarySourceError => 'یہ ماخذ نہیں کھل سکا۔';
+
+  @override
+  String get libraryMore => 'مزید مضامین دکھائیں';
+
+  @override
+  String get libraryNote =>
+      'یہ عمومی تعلیمی معلومات ہیں۔ اپنی فصل سے متعلق مشورے کے لیے مقامی ماہر سے رابطہ کریں۔';
+
+  @override
+  String get libraryFind => 'تلاش کریں';
+
+  @override
   String get modDismissed => 'رپورٹ خارج کر دی گئی';
 
   @override

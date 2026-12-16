@@ -3,6 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../core/ui/farm_design.dart';
+import '../features/knowledge/data/knowledge_repository.dart';
+import '../features/knowledge/presentation/knowledge_view_model.dart';
+import '../features/knowledge/presentation/knowledge_screens.dart';
 import '../features/auth/data/auth_repository.dart';
 import '../features/auth/models/account.dart';
 import '../features/auth/presentation/account_screen.dart';
@@ -55,6 +58,19 @@ import '../features/marketplace/presentation/enquiry_screen.dart';
 import '../features/marketplace/presentation/offer_screens.dart';
 import '../features/marketplace/presentation/market_screens.dart';
 import '../features/marketplace/presentation/market_view_model.dart';
+
+Widget _knowledge(BuildContext context, {int? id}) {
+  final session = context.read<SessionController>();
+  return ChangeNotifierProvider(
+    create: (c) => KnowledgeViewModel(
+      KnowledgeRepository(c.read<ApiClient>()),
+      session.language,
+      session.handleProtectedFailure,
+      id: id,
+    )..load(),
+    child: const FarmDesign(child: KnowledgeScreen()),
+  );
+}
 
 Widget _market(Widget child) => ChangeNotifierProvider(
   create: (c) => MarketViewModel(MarketRepository(c.read<ApiClient>())),
@@ -404,6 +420,13 @@ GoRouter createRouter(SessionController session) => GoRouter(
               : MaterialPage(key: state.pageKey, child: child);
         },
       ),
+    GoRoute(
+      path: '/knowledge/:id',
+      builder: (context, state) => _knowledge(
+        context,
+        id: int.tryParse(state.pathParameters['id']!) ?? 0,
+      ),
+    ),
     GoRoute(path: '/session', builder: (_, _) => const _SessionScreen()),
     GoRoute(path: '/login', builder: (_, _) => _form(const LoginScreen())),
     GoRoute(path: '/register', builder: (_, _) => _form(const AccountScreen())),
@@ -438,8 +461,10 @@ GoRouter createRouter(SessionController session) => GoRouter(
               MarketIndexScreen(key: ValueKey(path), mine: path == '/listings'),
             ),
           ),
-        for (final path in ['/knowledge'])
-          GoRoute(path: path, builder: (_, _) => const DashboardEmpty()),
+        GoRoute(
+          path: '/knowledge',
+          builder: (context, _) => _knowledge(context),
+        ),
         GoRoute(
           path: '/profile',
           builder: (context, _) {

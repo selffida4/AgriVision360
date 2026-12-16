@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\ActivityController;
+use App\Http\Controllers\Api\KnowledgeController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CropAdviceController;
 use App\Http\Controllers\Api\CropDecisionController;
@@ -34,6 +35,8 @@ Route::post('/auth/password/reset', [AuthController::class, 'reset'])->middlewar
 Route::middleware(['auth:sanctum', 'mobile.account'])->name('mobile.')->group(function (): void {
     Route::post('/reports/crops/{id}/{action}', [CropDecisionController::class, 'transition'])->whereNumber('id')->whereIn('action', ['close', 'reopen']);
     Route::post('/reports/estimates/{id}/not-incurred', [CropDecisionController::class, 'notIncurred'])->whereNumber('id');
+    Route::get('/knowledge/articles', [KnowledgeController::class, 'index']);
+    Route::get('/knowledge/articles/{id}', [KnowledgeController::class, 'show'])->whereNumber('id');
     Route::get('/recommendations', CropAdviceController::class);
     Route::post('/recommendations/dismiss', CropAdviceController::class);
     Route::get('/reports/season', [CropReportController::class, 'season']);
