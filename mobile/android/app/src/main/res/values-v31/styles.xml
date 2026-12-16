@@ -1,0 +1,8 @@
+<resources>
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowSplashScreenBackground">@color/forest</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/tractor</item>
+        <item name="android:windowSplashScreenBrandingImage">@drawable/wordmark</item>
+        <item name="android:windowBackground">@color/forest</item>
+    </style>
+</resources>

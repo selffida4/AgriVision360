@@ -24,3 +24,9 @@ plugins {
 }
 
 include(":app")
+
+// The root assembleRelease aggregate also tries to package the SDK test runner.
+// Only the application needs a release artifact. Debug integration tests stay enabled.
+if (gradle.startParameter.taskNames.contains("assembleRelease")) {
+    gradle.startParameter.excludedTaskNames += ":integration_test:assembleRelease"
+}

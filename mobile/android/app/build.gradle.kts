@@ -1,8 +1,15 @@
+import java.util.Base64
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+val evaluation = providers.gradleProperty("dart-defines").orNull
+    ?.split(",")?.any { encoded ->
+        String(Base64.getDecoder().decode(encoded)).startsWith("FYP_EVALUATION_CA=")
+    } == true
 
 android {
     namespace = "com.agrivision.agrivision360"
@@ -17,6 +24,7 @@ android {
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.agrivision.agrivision360"
+        manifestPlaceholders["appLabel"] = if (evaluation) "AgriVision360 Evaluation" else "AgriVision360"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = 24

@@ -128,7 +128,11 @@ class _HomeState extends State<HomeScreen> {
         vm = context.watch<DashboardViewModel>();
     final config = {
       'activities': (l.dueActivities, Icons.event_outlined, '/activities'),
-      'recommendations':(l.cropAdvice,Icons.lightbulb_outline,'/crop-advice'),
+      'recommendations': (
+        l.cropAdvice,
+        Icons.lightbulb_outline,
+        '/crop-advice',
+      ),
       'budget': (l.budget, Icons.account_balance_wallet_outlined, '/farm'),
       'stock': (l.harvest, Icons.grass_outlined, '/farm'),
       'offers': (l.offers, Icons.local_offer_outlined, '/offers'),
@@ -155,7 +159,7 @@ class _HomeState extends State<HomeScreen> {
       'incoming' => l.marketIncoming,
       'eligible' => l.cropDiscovery,
       'unread' => l.mkUnread,
-      'current'=>l.cropAdvice,
+      'current' => l.cropAdvice,
       _ => offerLabel(l, key),
     };
     Future<void> open(String path) async {
@@ -256,17 +260,20 @@ class _HomeState extends State<HomeScreen> {
   }
 }
 
-class DashboardEmpty extends StatelessWidget {
-  const DashboardEmpty({super.key});
+class InvalidReportTarget extends StatelessWidget {
+  const InvalidReportTarget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Text(
-          AppLocalizations.of(context).stageOneEmpty,
-          textAlign: TextAlign.center,
+    return Scaffold(
+      appBar: AppBar(),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(
+            AppLocalizations.of(context).invalidReportTarget,
+            textAlign: TextAlign.center,
+          ),
         ),
       ),
     );

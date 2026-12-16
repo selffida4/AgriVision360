@@ -1,4 +1,8 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:http/io_client.dart';
 
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,7 +22,15 @@ import 'features/activities/data/reminder_coordinator.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   final tokens = TokenStorage();
-  final client = http.Client();
+  const evaluationCA = String.fromEnvironment('FYP_EVALUATION_CA');
+  final client = evaluationCA.isEmpty
+      ? http.Client()
+      : IOClient(
+          HttpClient(
+            context: SecurityContext(withTrustedRoots: false)
+              ..setTrustedCertificatesBytes(base64Decode(evaluationCA)),
+          ),
+        );
   const apiBase = String.fromEnvironment(
     'API_BASE_URL',
     defaultValue: kDebugMode ? 'http://127.0.0.1:8000/api/v1' : '',

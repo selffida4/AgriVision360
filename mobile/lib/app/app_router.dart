@@ -222,7 +222,7 @@ GoRouter createRouter(SessionController session) => GoRouter(
         final id = int.tryParse(s.pathParameters['id']!);
         if (id == null ||
             !{'listing', 'offer', 'user'}.contains(s.pathParameters['type'])) {
-          return const DashboardEmpty();
+          return const InvalidReportTarget();
         }
         return _market(
           MarketFormScreen.report(type: s.pathParameters['type'], id: id),

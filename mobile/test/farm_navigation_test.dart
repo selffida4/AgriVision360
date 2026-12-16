@@ -47,7 +47,9 @@ void main() {
           client: MockClient((req) async {
             final path = req.url.path;
             Object? data;
-            if (path.endsWith('/me')) {
+            if (path.contains('/dashboard/')) {
+              data = <String, dynamic>{};
+            } else if (path.endsWith('/me')) {
               data = account(language: language);
             } else if (req.method == 'DELETE') {
               deletions++;
@@ -76,6 +78,7 @@ void main() {
         await tester.pumpWidget(
           MultiProvider(
             providers: [
+              Provider.value(value: api),
               Provider.value(value: auth),
               Provider.value(value: FarmsRepository(api)),
               ChangeNotifierProvider.value(value: session),

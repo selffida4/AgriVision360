@@ -504,7 +504,7 @@
   "harvest": "Available harvest",
   "offers": "Offers",
   "cropDiscovery": "Crop discovery",
-  "stageOneEmpty": "This section will show data when its feature is available.",
+  "invalidReportTarget": "This report link is invalid. Open the listing, offer or profile and try again.",
   "visibility": "Contact visibility",
   "hidden": "Hidden",
   "dealContacts": "Deal contacts",

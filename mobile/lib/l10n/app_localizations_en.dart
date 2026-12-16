@@ -1580,8 +1580,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cropDiscovery => 'Crop discovery';
 
   @override
-  String get stageOneEmpty =>
-      'This section will show data when its feature is available.';
+  String get invalidReportTarget =>
+      'This report link is invalid. Open the listing, offer or profile and try again.';
 
   @override
   String get visibility => 'Contact visibility';

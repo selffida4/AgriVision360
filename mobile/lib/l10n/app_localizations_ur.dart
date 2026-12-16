@@ -1582,8 +1582,8 @@ class AppLocalizationsUr extends AppLocalizations {
   String get cropDiscovery => 'فصلیں تلاش کریں';
 
   @override
-  String get stageOneEmpty =>
-      'یہ حصہ متعلقہ سہولت دستیاب ہونے پر معلومات دکھائے گا۔';
+  String get invalidReportTarget =>
+      'رپورٹ کا لنک درست نہیں۔ اشتہار، پیشکش یا پروفائل کھول کر دوبارہ کوشش کریں۔';
 
   @override
   String get visibility => 'رابطے کی نمائش';

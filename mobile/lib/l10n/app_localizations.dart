@@ -3107,11 +3107,11 @@ abstract class AppLocalizations {
   /// **'Crop discovery'**
   String get cropDiscovery;
 
-  /// No description provided for @stageOneEmpty.
+  /// No description provided for @invalidReportTarget.
   ///
   /// In en, this message translates to:
-  /// **'This section will show data when its feature is available.'**
-  String get stageOneEmpty;
+  /// **'This report link is invalid. Open the listing, offer or profile and try again.'**
+  String get invalidReportTarget;
 
   /// No description provided for @visibility.
   ///

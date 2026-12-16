@@ -11,6 +11,16 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:provider/provider.dart';
 
+ApiClient emptyDashboard() => ApiClient(
+  baseUrl: 'https://example.test/api/v1',
+  token: () => 'test-token',
+  client: MockClient(
+    (request) async => request.url.path.startsWith('/api/v1/dashboard/')
+        ? http.Response('{"data":{}}', 200)
+        : http.Response('{}', 404),
+  ),
+);
+
 class MemoryTokens extends TokenStorage {
   String? saved;
   @override
@@ -91,6 +101,7 @@ void main() {
       await tester.pumpWidget(
         MultiProvider(
           providers: [
+            Provider<ApiClient>.value(value: emptyDashboard()),
             Provider<AuthRepository>.value(value: repository),
             ChangeNotifierProvider<SessionController>.value(value: session),
           ],
@@ -135,6 +146,7 @@ void main() {
     await tester.pumpWidget(
       MultiProvider(
         providers: [
+          Provider<ApiClient>.value(value: emptyDashboard()),
           Provider<AuthRepository>.value(value: repository),
           ChangeNotifierProvider<SessionController>.value(value: session),
         ],
@@ -189,6 +201,7 @@ void main() {
     await tester.pumpWidget(
       MultiProvider(
         providers: [
+          Provider<ApiClient>.value(value: emptyDashboard()),
           Provider<AuthRepository>.value(value: repository),
           ChangeNotifierProvider<SessionController>.value(value: session),
         ],
@@ -231,6 +244,7 @@ void main() {
     await tester.pumpWidget(
       MultiProvider(
         providers: [
+          Provider<ApiClient>.value(value: emptyDashboard()),
           Provider<AuthRepository>.value(value: repository),
           ChangeNotifierProvider<SessionController>.value(value: session),
         ],

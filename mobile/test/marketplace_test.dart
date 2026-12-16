@@ -133,9 +133,23 @@ void main() {
           MockClient(
             (_) async => http.Response(
               jsonEncode({
-                'data': {'billing_units': units, 'report_reasons': reasons},
+                'data': {
+                  'billing_units': units,
+                  'report_reasons': reasons,
+                  'categories': [
+                    for (final entry in units.keys.indexed)
+                      {
+                        'id': entry.$1 + 1,
+                        'legacy_key': entry.$2,
+                        'family': entry.$2,
+                        'name_en': 'Equipment',
+                        'name_ur': 'آلات',
+                      },
+                  ],
+                },
               }),
               200,
+              headers: {'content-type': 'application/json; charset=utf-8'},
             ),
           ),
         );
