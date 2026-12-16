@@ -3,7 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\User;
-use App\Services\AuthService;
+
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -102,12 +102,16 @@ class StageOneAuthTest extends TestCase
             'role' => 'admin', 'password' => Hash::make(self::PASSWORD),
         ]);
 
-        $this->get('/admin/recovery')->assertRedirect('/admin/login');
+        $target = User::where('phone', self::FARMER)->firstOrFail();
+        $path = "/admin/users/$target->id/recover";
+        $this->post($path)->assertRedirect('/admin/login');
         $this->postJson('/api/v1/auth/login', ['identifier' => $admin->phone, 'password' => self::PASSWORD])
             ->assertUnauthorized();
-        $temporary = app(AuthService::class)->assistedReset($admin->refresh(), self::FARMER);
+        $temporary = $this->actingAs($admin->refresh(), 'web')->post($path, [
+            'reason'=>'Verified by direct contact','verified'=>1,'confirm'=>1,'revision'=>0,
+        ])->assertOk()->viewData('temporary');
         $this->assertNotNull($temporary);
-        $this->assertDatabaseHas('admin_activity_logs', ['actor_id' => $admin->id, 'action' => 'assisted_password_reset']);
+        $this->assertDatabaseHas('portal_events', ['actor_id' => $admin->id, 'target_id'=>$target->id, 'action'=>'recover']);
         $this->tokenRequest('GET', '/api/v1/me', $old)->assertUnauthorized();
         $token = $this->signIn(self::FARMER, $temporary);
         $this->tokenRequest('GET', '/api/v1/me', $token)->assertOk()->assertJsonPath('data.must_change_password', true);
